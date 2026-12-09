@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to list Confluence pages that have all of several labels – Search Tables</title>
+<meta name="description" content="Label lists in Confluence often match pages with any of the labels. The CQL label = &quot;a&quot; AND label = &quot;b&quot; lists only pages that carry every label, and a Search Tables macro does it with one switch: Label match = All of these labels.">
+<link rel="canonical" href="https://datadock-labs.github.io/search-tables/pages-with-all-labels.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to list Confluence pages that have all of several labels", "about": "Confluence Cloud labels, CQL AND", "inLanguage": "en", "author": {"@type": "Organization", "name": "DataDock Labs", "url": "https://datadock-labs.github.io/"}, "dateModified": "2026-12-09", "mainEntityOfPage": "https://datadock-labs.github.io/search-tables/pages-with-all-labels.html"}</script>
+<style>body{max-width:760px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:28px}code{background:#f1f5f9;padding:1px 4px;border-radius:4px}pre{background:#f1f5f9;padding:10px 12px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}nav{display:flex;flex-wrap:wrap}nav a{margin-right:14px}.note{color:#475569;font-size:15px}.status{background:#fefce8;border:1px solid #fde68a;padding:8px 12px;border-radius:6px;font-size:15px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1f5f9}p code,li code{overflow-wrap:anywhere}td,th{overflow-wrap:anywhere}</style></head>
+<body><nav><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
+<h1>How to list Confluence pages that have all of several labels</h1>
+<p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
+<p><b>Short answer:</b> When you give a label list two labels, it usually shows pages that have <i>either</i> label (OR). To get only the pages that have <i>both</i>, repeat the label condition in CQL: <code>label = "policy" AND label = "approved"</code>. In a <a href="/search-tables/">Search Tables</a> macro you type the labels once and set <b>Label match</b> to <i>All of these labels</i>; the app writes the AND query for you.</p>
+
+<h2>The query</h2>
+<pre><code>type = page AND space = "ENG" AND label = "policy" AND label = "approved" ORDER BY title ASC</code></pre>
+<p>Note the difference: <code>label in ("policy", "approved")</code> is the OR version and returns pages with either label.</p>
+
+<h2>Step by step</h2>
+<ol>
+<li>Edit a page, type <code>/Search Tables</code> and stay on the <b>Filters</b> tab.</li>
+<li>Under <b>Spaces</b> pick your space and under <b>Content types</b> pick <i>Page</i>.</li>
+<li>In <b>Labels</b> type the labels separated by commas, for example <code>policy, approved</code>.</li>
+<li>Set <b>Label match</b> to <i>All of these labels</i>. (<i>Any of these labels</i> is the OR version.)</li>
+<li>Set <b>Sort by</b> to <i>Title (A to Z)</i>, choose the columns <b>Title</b>, <b>Space</b>, <b>Last modified</b> and <b>Labels</b>, and save.</li>
+</ol>
+
+<h2>What you get</h2>
+<p class="note">Real output from our test site, 17 Nov 2026: all 2 rows. Our test space has four pages with one or both of the labels st30-policy and st30-approved; with Any of these labels the same table shows all four. The test account&#39;s name is shown as &ldquo;Demo user&rdquo;; dates are shortened to YYYY-MM-DD.</p>
+<div class="wrap"><table>
+<tr><th>Title</th><th>Space</th><th>Last modified</th><th>Labels</th></tr>
+<tr><td>ST30 Policy: Expenses</td><td>Engineering</td><td>2026-11-17</td><td>st30-policy, st30-approved</td></tr>
+<tr><td>ST30 Policy: Remote work</td><td>Engineering</td><td>2026-11-17</td><td>st30-policy, st30-approved</td></tr>
+</table></div>
+
+<h2>FAQ</h2>
+<p><b>Can I combine three or more labels?</b> Yes. Type them all in <b>Labels</b> (up to 20); with <i>All of these labels</i> each one becomes its own <code>label = &hellip;</code> condition.</p>
+<p><b>Can I leave out pages that have a label?</b> Use the <b>CQL</b> tab: <code>label = "policy" AND label != "archived"</code>.</p>
+<p><b>Who sees what?</b> Each viewer sees only the pages they are allowed to see.</p>
+
+<p>Related: <a href="/search-tables/content-by-label-exclude-current-page.html">listing pages with a label but leaving out the current page</a> · <a href="/search-tables/recipes.html">10 ready-to-use searches</a>. Questions? Email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>. We aim to reply within 72 hours. Support hours: Monday–Friday, 09:00–17:00 Istanbul time (UTC+03:00).</p>
+</body></html>

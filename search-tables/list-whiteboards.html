@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to see a list of all Confluence whiteboards you can access – Search Tables</title>
+<meta name="description" content="Confluence whiteboards live in the page tree of each space, so there is no single list of them. The CQL type = whiteboard lists every whiteboard you can access, and a Search Tables macro shows them in one table with space, creator and date.">
+<link rel="canonical" href="https://datadock-labs.github.io/search-tables/list-whiteboards.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to see a list of all Confluence whiteboards you can access", "about": "Confluence Cloud whiteboards, CQL", "inLanguage": "en", "author": {"@type": "Organization", "name": "DataDock Labs", "url": "https://datadock-labs.github.io/"}, "dateModified": "2026-12-09", "mainEntityOfPage": "https://datadock-labs.github.io/search-tables/list-whiteboards.html"}</script>
+<style>body{max-width:760px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:28px}code{background:#f1f5f9;padding:1px 4px;border-radius:4px}pre{background:#f1f5f9;padding:10px 12px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}nav{display:flex;flex-wrap:wrap}nav a{margin-right:14px}.note{color:#475569;font-size:15px}.status{background:#fefce8;border:1px solid #fde68a;padding:8px 12px;border-radius:6px;font-size:15px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1f5f9}p code,li code{overflow-wrap:anywhere}td,th{overflow-wrap:anywhere}</style></head>
+<body><nav><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
+<h1>How to see a list of all Confluence whiteboards you can access</h1>
+<p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
+<p><b>Short answer:</b> Whiteboards sit in each space's content tree, mixed with pages. CQL can list them all at once: <code>type = whiteboard ORDER BY lastmodified DESC</code>. In a <a href="/search-tables/">Search Tables</a> macro that becomes one table of every whiteboard <i>you</i> can open, across spaces, with the space, who created it and when it last changed. Each viewer sees only the whiteboards they have access to.</p>
+
+<h2>The query</h2>
+<pre><code>type = whiteboard ORDER BY lastmodified DESC</code></pre>
+<p>Only one space: add <code>AND space = "ENG"</code>. Only the whiteboards you created: add <code>AND creator = currentUser()</code>.</p>
+
+<h2>Step by step</h2>
+<ol>
+<li>Edit a page, type <code>/Search Tables</code> and stay on the <b>Filters</b> tab.</li>
+<li>Under <b>Content types</b> keep only <i>Whiteboard</i>. Leave <b>Spaces</b> empty to search all spaces.</li>
+<li>Set <b>Sort by</b> to <i>Last modified (newest first)</i>.</li>
+<li>Choose the columns <b>Title</b>, <b>Space</b>, <b>Created by</b> and <b>Last modified</b>, and save.</li>
+<li>Optional: set <b>Created by</b> to <i>Me</i> for your own whiteboards only.</li>
+</ol>
+
+<h2>What you get</h2>
+<p class="note">Real output from our test site, 17 Nov 2026: all 2 rows (the test site has two whiteboards). The test account&#39;s name is shown as &ldquo;Demo user&rdquo;; dates are shortened to YYYY-MM-DD.</p>
+<div class="wrap"><table>
+<tr><th>Title</th><th>Space</th><th>Created by</th><th>Last modified</th></tr>
+<tr><td>ST30 Retro board</td><td>Engineering</td><td>Demo user</td><td>2026-11-17</td></tr>
+<tr><td>ST30 Q1 roadmap board</td><td>Engineering</td><td>Demo user</td><td>2026-11-17</td></tr>
+</table></div>
+
+<h2>FAQ</h2>
+<p><b>Does this work for databases and folders too?</b> Yes, they are separate choices under <b>Content types</b> (<i>Database</i>, <i>Folder</i>).</p>
+<p><b>Can I export the list?</b> Yes, with <b>Export CSV</b> (up to 2,000 rows).</p>
+<p><b>Can I see whiteboards I have no access to?</b> No. The table only shows what the viewer is allowed to see.</p>
+
+<p>Related: <a href="/search-tables/search-multiple-spaces.html">searching several spaces at once</a> · <a href="/search-tables/recipes.html">10 ready-to-use searches</a>. Questions? Email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>. We aim to reply within 72 hours. Support hours: Monday–Friday, 09:00–17:00 Istanbul time (UTC+03:00).</p>
+</body></html>

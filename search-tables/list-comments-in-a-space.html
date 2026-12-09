@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to list all comments in a Confluence space – Search Tables</title>
+<meta name="description" content="Confluence has no built-in list of every comment in a space. The CQL type = comment AND space = &quot;KEY&quot; lists them, and a Search Tables macro shows them as a table with the page each comment belongs to, the author and the date.">
+<link rel="canonical" href="https://datadock-labs.github.io/search-tables/list-comments-in-a-space.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to list all comments in a Confluence space", "about": "Confluence Cloud comments, CQL", "inLanguage": "en", "author": {"@type": "Organization", "name": "DataDock Labs", "url": "https://datadock-labs.github.io/"}, "dateModified": "2026-12-09", "mainEntityOfPage": "https://datadock-labs.github.io/search-tables/list-comments-in-a-space.html"}</script>
+<style>body{max-width:760px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:28px}code{background:#f1f5f9;padding:1px 4px;border-radius:4px}pre{background:#f1f5f9;padding:10px 12px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}nav{display:flex;flex-wrap:wrap}nav a{margin-right:14px}.note{color:#475569;font-size:15px}.status{background:#fefce8;border:1px solid #fde68a;padding:8px 12px;border-radius:6px;font-size:15px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1f5f9}p code,li code{overflow-wrap:anywhere}td,th{overflow-wrap:anywhere}</style></head>
+<body><nav><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
+<h1>How to list all comments in a Confluence space</h1>
+<p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
+<p><b>Short answer:</b> Confluence shows comments page by page; there is no built-in list for a whole space. CQL can find them: <code>type = comment AND space = "ENG"</code>. In a <a href="/search-tables/">Search Tables</a> macro each comment becomes a row titled &ldquo;Re: <i>page title</i>&rdquo;, with who wrote it and when, newest first. Click a title to open it.</p>
+
+<h2>The query</h2>
+<pre><code>type = comment AND space = "ENG" ORDER BY created DESC</code></pre>
+<p>Comments from the last week: add <code>AND created &gt;= now("-7d")</code>. Comments that mention a word: add <code>AND text ~ "per diem"</code>.</p>
+
+<h2>Step by step</h2>
+<ol>
+<li>Edit a page, type <code>/Search Tables</code> and stay on the <b>Filters</b> tab.</li>
+<li>Under <b>Spaces</b> pick your space; under <b>Content types</b> keep only <i>Comment</i>.</li>
+<li>Set <b>Sort by</b> to <i>Created (newest first)</i>.</li>
+<li>Choose the columns <b>Title</b>, <b>Type</b>, <b>Created by</b> and <b>Created</b>, and save.</li>
+</ol>
+
+<h2>What you get</h2>
+<p class="note">Real output from our test site, 17 Nov 2026: first 3 of 5 rows (all comments in the test space). Adding text ~ &quot;per diem&quot; on the CQL tab left 1 row. The test account&#39;s name is shown as &ldquo;Demo user&rdquo;; dates are shortened to YYYY-MM-DD.</p>
+<div class="wrap"><table>
+<tr><th>Title</th><th>Type</th><th>Created by</th><th>Created</th></tr>
+<tr><td>Re: ST30 Onboarding checklist</td><td>Comment</td><td>Demo user</td><td>2026-11-17</td></tr>
+<tr><td>Re: ST30 Policy: Travel</td><td>Comment</td><td>Demo user</td><td>2026-11-17</td></tr>
+<tr><td>Re: ST30 Policy: Travel</td><td>Comment</td><td>Demo user</td><td>2026-11-17</td></tr>
+</table></div>
+
+<h2>FAQ</h2>
+<p><b>Does the table show the comment text?</b> No. Each row shows the page the comment is on (&ldquo;Re: &hellip;&rdquo;), the author and the date; click the title to read it.</p>
+<p><b>Does it include inline comments?</b> We tested page (footer) comments. The list follows what Confluence search returns for <code>type = comment</code>.</p>
+<p><b>Can I list comments from several spaces?</b> Yes: pick more spaces under <b>Spaces</b>, or leave it empty, and add the <b>Space</b> column.</p>
+
+<p>Related: <a href="/search-tables/find-pages-where-you-are-mentioned.html">finding pages where you are @mentioned</a> · <a href="/search-tables/recipes.html">10 ready-to-use searches</a>. Questions? Email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>. We aim to reply within 72 hours. Support hours: Monday–Friday, 09:00–17:00 Istanbul time (UTC+03:00).</p>
+</body></html>

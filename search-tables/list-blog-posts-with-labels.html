@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to list the blog posts of a space with their labels – Search Tables</title>
+<meta name="description" content="The Confluence Blog Posts macro shows post excerpts, not a compact list with labels. A CQL query with type = blogpost gives a table of a space&#x27;s blog posts with author, date and labels, and a CSV export.">
+<link rel="canonical" href="https://datadock-labs.github.io/search-tables/list-blog-posts-with-labels.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to list the blog posts of a space with their labels", "about": "Confluence Cloud blog posts, labels, CQL", "inLanguage": "en", "author": {"@type": "Organization", "name": "DataDock Labs", "url": "https://datadock-labs.github.io/"}, "dateModified": "2026-12-09", "mainEntityOfPage": "https://datadock-labs.github.io/search-tables/list-blog-posts-with-labels.html"}</script>
+<style>body{max-width:760px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:28px}code{background:#f1f5f9;padding:1px 4px;border-radius:4px}pre{background:#f1f5f9;padding:10px 12px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}nav{display:flex;flex-wrap:wrap}nav a{margin-right:14px}.note{color:#475569;font-size:15px}.status{background:#fefce8;border:1px solid #fde68a;padding:8px 12px;border-radius:6px;font-size:15px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1f5f9}p code,li code{overflow-wrap:anywhere}td,th{overflow-wrap:anywhere}</style></head>
+<body><nav><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
+<h1>How to list the blog posts of a space with their labels</h1>
+<p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
+<p><b>Short answer:</b> Use CQL <code>type = blogpost AND space = "ENG" ORDER BY created DESC</code>. In a <a href="/search-tables/">Search Tables</a> macro this becomes a table with one row per blog post and a <b>Labels</b> column, so you can see at a glance which posts are release notes, team news and so on. The list can be exported to CSV.</p>
+
+<h2>The query</h2>
+<pre><code>type = blogpost AND space = "ENG" ORDER BY created DESC</code></pre>
+<p>Only posts with a label: add <code>AND label = "release"</code>. Only this year: add <code>AND created &gt;= startOfYear()</code>.</p>
+
+<h2>Step by step</h2>
+<ol>
+<li>Edit a page, type <code>/Search Tables</code> and stay on the <b>Filters</b> tab.</li>
+<li>Under <b>Spaces</b> pick your space; under <b>Content types</b> keep only <i>Blog post</i>.</li>
+<li>Set <b>Sort by</b> to <i>Created (newest first)</i>.</li>
+<li>Choose the columns <b>Title</b>, <b>Created by</b>, <b>Created</b> and <b>Labels</b>, and save.</li>
+<li>Optional: type a label in <b>Labels</b> to show only the posts that carry it.</li>
+</ol>
+
+<h2>What you get</h2>
+<p class="note">Real output from our test site, 17 Nov 2026: first 5 of 10 rows (all blog posts in the test space; posts without a label have an empty Labels cell). The test account&#39;s name is shown as &ldquo;Demo user&rdquo;; dates are shortened to YYYY-MM-DD.</p>
+<div class="wrap"><table>
+<tr><th>Title</th><th>Created by</th><th>Created</th><th>Labels</th></tr>
+<tr><td>ST30 Release 2.5 preview</td><td>Demo user</td><td>2026-11-17</td><td>st30-release, st30-preview</td></tr>
+<tr><td>ST30 Team offsite recap</td><td>Demo user</td><td>2026-11-17</td><td>st30-team-news</td></tr>
+<tr><td>ST30 Release 2.4 is out</td><td>Demo user</td><td>2026-11-17</td><td>st30-release</td></tr>
+<tr><td>ST421 Short blog</td><td>Demo user</td><td>2026-11-17</td><td></td></tr>
+<tr><td>ST42 Blog target</td><td>Demo user</td><td>2026-11-17</td><td></td></tr>
+</table></div>
+
+<h2>Compared with what Confluence offers built in</h2>
+<ul>
+<li><b>The space's Blog section:</b> lists posts by date, one space at a time, without labels.</li>
+<li><b>Blog Posts macro:</b> shows posts with their content or an excerpt; good for a news feed, long for an overview.</li>
+<li><b>Search Tables:</b> one compact row per post with author, date and labels, from one or several spaces, with CSV export (up to 2,000 rows).</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><b>Can I list blog posts from all spaces?</b> Yes: leave <b>Spaces</b> empty. Each viewer sees only what they are allowed to see.</p>
+<p><b>Can I show pages and blog posts together?</b> Yes: pick both under <b>Content types</b> and add the <b>Type</b> column.</p>
+
+<p>Related: <a href="/search-tables/export-confluence-search-to-csv.html">exporting Confluence search results to CSV</a> · <a href="/search-tables/recipes.html">10 ready-to-use searches</a>. Questions? Email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>. We aim to reply within 72 hours. Support hours: Monday–Friday, 09:00–17:00 Istanbul time (UTC+03:00).</p>
+</body></html>
