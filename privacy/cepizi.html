@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cepizi – Gizlilik Politikası / Privacy Policy</title>
+<meta name="description" content="Cepizi Android uygulaması için gizlilik politikası / Privacy policy for Cepizi offline personal finance app by DataDock Labs.">
+<link rel="canonical" href="https://datadock-labs.github.io/privacy/cepizi.html">
+<style>body{max-width:740px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:26px}nav a{margin-right:14px}.note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin:16px 0}</style></head>
+<body><nav><a href="/">&larr; DataDock Labs</a><a href="/support.html">Support</a></nav>
+<h1>Cepizi – Gizlilik Politikası / Privacy Policy</h1>
+<p>Son güncelleme / Last updated: 16 Aralık 2026 &middot; Yayıncı / Publisher: DataDock Labs &middot; İletişim / Contact: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>.</p>
+
+<div class="note"><strong>Özet / Summary:</strong> Cepizi %100 çevrimdışı çalışan bir kişisel, aile ve iş yeri bütçe defteridir. Hesap sistemi, sunucu, reklam, uygulama içi satın alma veya izleme/analitik SDK'sı içermez. Geliştirici verilerinizi toplamaz, görmez ve üçüncü taraflarla paylaşmaz.</div>
+
+<h2>1. Cihazınızda Tutulan Veriler (On-Device Storage)</h2>
+<p>Eklediğiniz hesap adları, bakiyeler, gelir/gider kayıtları, borç/alacak defteri, kredi kartı/kredi planları, bütçeler, birikim hedefleri ve ayarlar yalnızca telefonunuzdaki özel uygulama depolamasında (Room / DataStore) tutulur. Fiş fotoğrafları yalnızca cihazınızdaki özel <code>receipts/</code> klasöründe saklanır; dışa aktarım ve eşitleme paketlerine eklenmez.</p>
+<p>Android otomatik bulut yedeği güvenlik nedeniyle kapalıdır (<code>allowBackup="false"</code>).</p>
+
+<h2>2. İsteğe Bağlı Ağ İşlemleri (User-Triggered Network Features Only)</h2>
+<p>Cepizi arka planda internete bağlanmaz. Aşağıdaki üç özellik yalnızca siz açıkça dokunduğunuzda çalışır:</p>
+<ul>
+<li><strong>TCMB Güncel Döviz Kuru:</strong> "Güncelle" seçeneğine bastığınızda yalnızca <code>https://www.tcmb.gov.tr/kurlar/today.xml</code> adresinden kamuya açık günlük döviz kurlarını (USD, EUR, GBP) indirir; cihazınızdan kişisel ya da finansal veri gönderilmez.</li>
+<li><strong>Yerel Wi-Fi Eşitleme (LAN Sync):</strong> Yalnızca kendi başlattığınızda, aynı Wi-Fi ağındaki cihazınızla eşleştirme kodu ve <strong>AES-256-GCM</strong> şifrelemesiyle doğrudan yerel ağ üzerinden veri eşitler; internet veya haricî sunucu kullanmaz.</li>
+<li><strong>İsteğe Bağlı Bulut Eşitleme URL'si:</strong> Kendi belirlediğiniz bir <code>https://</code> uç noktası girerseniz, veri yalnızca cihazınızda parolanızla <strong>AES-256-GCM</strong> (PBKDF2-HMAC-SHA256) ile şifrelendikten sonra kendi girdiğiniz adrese gönderilir. Geliştirici bu adresi ve verileri görmez.</li>
+</ul>
+
+<h2>3. Şifreli Yedekleme ve Raporlar</h2>
+<p>Dışa aktardığınız şifreli yedek dosyaları (AES-256-GCM), CSV veya PDF aylık raporlar yalnızca telefonunuzun sistem paylaşım veya dosya seçicisi aracılığıyla sizin seçtiğiniz yere kaydedilir.</p>
+
+<h2>4. İzinler (Permissions)</h2>
+<p>Uygulama yalnızca isteğe bağlı ağ/LAN özellikleri için <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>; hatırlatmalar için (onay verirseniz) <code>POST_NOTIFICATIONS</code> ve <code>RECEIVE_BOOT_COMPLETED</code>; isteğe bağlı kilit ekranı için <code>USE_BIOMETRIC</code> izinlerini kullanır. Rehber, konum, SMS veya çağrı kaydına erişmez.</p>
+
+<h2>5. Bağımsızlık Bildirimi</h2>
+<p>Cepizi; herhangi bir banka, ödeme kuruluşu, BDDK veya TCMB ile bağlantılı değildir. Banka adları ve monogram etiketleri yalnızca kullanıcıların kendi kayıtlarını sınıflandırması içindir.</p>
+
+<h2>6. Verilerin Silinmesi</h2>
+<p>Sunucumuzda tutulan hiçbir veri olmadığı için Ayarlar içindeki sıfırlama seçeneğini kullanarak veya uygulamayı cihazınızdan kaldırarak tüm verileri tamamen silebilirsiniz. Sorular için: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>.</p>
+
+<hr>
+<h2>English Summary</h2>
+<p><strong>Cepizi</strong> is an offline-first personal finance tracker for Android (<code>io.github.datadocklabs.cepizi</code>). It has no user accounts, no developer backend, no ads, no in-app purchases, and no analytics or crash-reporting SDKs. All ledgers, budgets, and receipt images remain exclusively on your device (<code>allowBackup="false"</code>).</p>
+<p>Network access only occurs when explicitly initiated by the user: (1) fetching public FX XML rates from <code>tcmb.gov.tr</code> (no user data sent), (2) direct AES-256-GCM local Wi-Fi sync between your own devices, or (3) optional client-side AES-256-GCM encrypted sync to a user-provided <code>https://</code> URL. Because DataDock Labs collects no personal data, uninstalling the app removes all local records. Contact: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>.</p>
+</body></html>
