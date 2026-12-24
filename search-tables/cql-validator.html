@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Confluence CQL Validator, Builder &amp; Connect EOL Checklist – Search Tables</title>
+<meta name="description" content="Free client-side Confluence Cloud CQL syntax validator, visual query builder with admin templates, and Connect EOL (31 January 2027) migration readiness checklist. No data leaves your browser.">
+<link rel="canonical" href="https://datadock-labs.github.io/search-tables/cql-validator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Confluence CQL Validator, Builder &amp; Connect EOL Checklist">
+<meta property="og:description" content="Validate Confluence Cloud CQL syntax, build clean queries from templates, and score your Connect EOL (31 January 2027) migration readiness. 100% client-side.">
+<meta property="og:url" content="https://datadock-labs.github.io/search-tables/cql-validator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Confluence CQL Validator, Builder & Connect EOL Checklist","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://datadock-labs.github.io/search-tables/cql-validator.html","author":{"@type":"Organization","name":"DataDock Labs","url":"https://datadock-labs.github.io/"},"description":"Client-side Confluence Cloud CQL syntax validator, query builder, and Connect EOL (31 January 2027) readiness checklist."}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{max-width:860px;margin:32px auto;padding:0 20px 48px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a;background:#fff}
+h1{font-size:28px;line-height:1.25;margin:18px 0 8px}
+h2{font-size:19px;margin:24px 0 8px}
+h3{font-size:16px;margin:16px 0 6px}
+a{color:#0b5fff;text-decoration:underline;text-underline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;font-size:15px}
+code,pre,textarea,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:0.92em;overflow-wrap:anywhere}
+pre{background:#f1f5f9;border:1px solid #e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none;padding:0}
+td,th{overflow-wrap:anywhere;text-align:left;padding:7px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top;font-size:14px}
+.table-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse}
+.note{color:#475569;font-size:14.5px;margin:8px 0}
+.privacy-pill{display:inline-block;margin:6px 0 12px;padding:4px 10px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:13px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px;border-bottom:2px solid #e2e8f0;padding-bottom:8px}
+.tab-btn{appearance:none;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:8px 14px;border-radius:8px;font:600 14.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.tab-btn:hover{background:#f1f5f9}
+.tab-btn[aria-selected="true"]{background:#0f172a;border-color:#0f172a;color:#fff}
+.panel{display:none}
+.panel.active{display:block}
+label.field-label{display:block;font-weight:600;font-size:14px;margin-bottom:4px;color:#1e293b}
+textarea,input[type="text"],input[type="number"],select{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14.5px;color:#0f172a;background:#fff}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+textarea:focus,input:focus,select:focus,.tab-btn:focus-visible,.btn:focus-visible{outline:2px solid #0b5fff;outline-offset:1px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.btn{appearance:none;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.btn:hover{background:#f8fafc}
+.btn.primary{background:#0b5fff;border-color:#0b5fff;color:#fff}
+.btn.primary:hover{background:#094fd4}
+.btn.small{padding:5px 10px;font-size:13px}
+.chip-btn{appearance:none;padding:4px 9px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:12.5px;cursor:pointer}
+.chip-btn:hover{background:#e2e8f0}
+.status-banner{padding:11px 14px;border-radius:8px;border:1px solid transparent;margin:12px 0;font-size:14.5px}
+.status-banner.valid{background:#f0fdf4;border-color:#86efac;color:#14532d}
+.status-banner.invalid{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d}
+.status-banner.warn{background:#fffbeb;border-color:#fcd34d;color:#78350f}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;margin-right:6px}
+.badge.field{background:#e0f2fe;color:#075985}
+.badge.err{background:#fee2e2;color:#991b1b}
+.badge.warn{background:#fef3c7;color:#92400e}
+.badge.ok{background:#dcfce7;color:#166534}
+.badge.cat{background:#f1f5f9;color:#334155}
+.issue-list{list-style:none;padding:0;margin:8px 0 0}
+.issue-list li{padding:8px 11px;border-radius:7px;margin-bottom:6px;font-size:14px;overflow-wrap:anywhere}
+.issue-list li.err-item{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.issue-list li.warn-item{background:#fffbeb;border:1px solid #fde68a;color:#78350f}
+.feedback{font-size:13px;color:#065f46;font-weight:600;min-height:1.2em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid-full{grid-column:1 / -1}
+.preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 18px}
+.preset-card{border:1px solid #e2e8f0;border-radius:8px;padding:11px 12px;background:#f8fafc;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.preset-card h3{margin:0;font-size:14.5px}
+.preset-card p{margin:0;font-size:13px;color:#475569;line-height:1.45}
+.checkbox-group{display:flex;flex-wrap:wrap;gap:8px 14px;padding:6px 0}
+.checkbox-group label{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:400;cursor:pointer}
+.inline-helper{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.progress-wrap{margin:12px 0 16px}
+.progress-track{width:100%;height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;width:0%;background:#0b5fff;transition:width 180ms ease}
+.progress-fill.ready{background:#16a34a}
+.progress-fill.on-track{background:#0b5fff}
+.progress-fill.in-progress{background:#d97706}
+.progress-fill.at-risk{background:#dc2626}
+.checklist{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.check-item{display:flex;gap:10px;align-items:flex-start;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;background:#f8fafc}
+.check-item.done{background:#f0fdf4;border-color:#bbf7d0}
+.check-item input[type="checkbox"]{margin-top:4px;width:17px;height:17px;flex-shrink:0;cursor:pointer}
+.check-item-body{min-width:0;flex:1}
+.check-item-title{font-weight:600;font-size:14.5px;display:block;cursor:pointer}
+.check-item-desc{font-size:13.5px;color:#475569;margin:2px 0 0}
+.check-item-hint{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:14px;color:#475569}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  body{margin:20px auto;padding:0 14px 36px}
+  h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/">&larr; DataDock Labs</a>
+  <a href="/search-tables/">Documentation</a>
+  <a href="/search-tables/cql-validator.html">CQL Tool</a>
+  <a href="/search-tables/recipes.html">Recipes</a>
+  <a href="/search-tables/migrate-from-connect.html">Migrate from Connect</a>
+  <a href="/search-tables/privacy.html">Privacy</a>
+  <a href="/search-tables/terms.html">Terms</a>
+  <a href="/support.html">Support</a>
+</nav>
+
+<h1>Confluence CQL Validator, Builder &amp; Connect EOL Checklist</h1>
+<p>Check Confluence Cloud CQL syntax before pasting it into a page macro, build clean queries from admin templates, and score your readiness for Atlassian's Connect end of support on <b>31 January 2027</b>.</p>
+<div class="privacy-pill">100% client-side &middot; No data leaves your browser &middot; No trackers</div>
+<p class="note">Built by DataDock Labs for <a href="/search-tables/">Search Tables for Confluence</a> (currently in Atlassian Marketplace review; built on Forge with no external servers). Step-by-step migration guide: <a href="/search-tables/migrate-from-connect.html">Moving from a Connect app to Forge</a>.</p>
+
+<div class="tabs" role="tablist" aria-label="CQL and migration tools">
+  <button type="button" class="tab-btn" role="tab" id="tab-validator" aria-controls="panel-validator" aria-selected="true">1. CQL Validator &amp; Linter</button>
+  <button type="button" class="tab-btn" role="tab" id="tab-builder" aria-controls="panel-builder" aria-selected="false">2. Visual Builder &amp; Templates</button>
+  <button type="button" class="tab-btn" role="tab" id="tab-checklist" aria-controls="panel-checklist" aria-selected="false">3. Connect EOL Checklist</button>
+</div>
+
+<!-- PANEL 1: VALIDATOR -->
+<section class="panel active" id="panel-validator" role="tabpanel" aria-labelledby="tab-validator">
+  <label class="field-label" for="cql-input">Confluence Cloud CQL query</label>
+  <textarea id="cql-input" class="mono" spellcheck="false" placeholder='type = page AND space = currentSpace() AND lastModified >= now("-30d") ORDER BY lastModified DESC'>type = page AND space = currentSpace() AND lastModified &gt;= now("-30d") ORDER BY lastModified DESC</textarea>
+
+  <div class="btn-row">
+    <span class="note" style="margin:0">Quick tests:</span>
+    <button type="button" class="chip-btn" data-sample='type = page AND space = currentSpace() AND lastModified < now("-90d") ORDER BY lastModified ASC'>Stale &gt;90d</button>
+    <button type="button" class="chip-btn" data-sample='space = MY-TEAM AND text = "roadmap" and label = "q1"'>Pitfalls demo</button>
+    <button type="button" class="chip-btn" data-sample='macro = "old-macro-name" ORDER BY title ASC'>Macro audit</button>
+    <button type="button" class="chip-btn" data-sample='space = "ENG" AND AND (type = page'>Syntax error demo</button>
+  </div>
+
+  <div class="btn-row">
+    <button type="button" class="btn primary" id="btn-copy-raw">Copy query</button>
+    <button type="button" class="btn" id="btn-copy-normalized">Copy normalized</button>
+    <button type="button" class="btn" id="btn-clear-cql">Clear</button>
+    <span class="feedback" id="validator-feedback" role="status" aria-live="polite"></span>
+  </div>
+
+  <div id="validation-banner" class="status-banner valid" role="status" aria-live="polite"></div>
+  <div id="fields-row" class="note"></div>
+  <ul id="errors-list" class="issue-list"></ul>
+  <ul id="warnings-list" class="issue-list"></ul>
+
+  <div id="normalized-wrap" hidden>
+    <h3>Normalized CQL</h3>
+    <pre><code id="normalized-output"></code></pre>
+  </div>
+
+  <details style="margin-top:20px">
+    <summary style="cursor:pointer;font-weight:600;font-size:15px">Supported Confluence Cloud CQL reference</summary>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Element</th><th>Supported values</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fields</td><td><code id="ref-fields"></code></td></tr>
+          <tr><td>Operators</td><td><code>=</code>, <code>!=</code>, <code>~</code>, <code>!~</code>, <code>IN (...)</code>, <code>NOT IN (...)</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td></tr>
+          <tr><td>Logical &amp; sort</td><td><code>AND</code>, <code>OR</code>, <code>NOT</code>, parentheses <code>(...)</code>, <code>ORDER BY &lt;field&gt; [ASC|DESC]</code></td></tr>
+          <tr><td>Functions</td><td><code>currentUser()</code>, <code>currentSpace()</code>, <code>now("-30d")</code>, <code>startOfDay()</code>, <code>startOfWeek()</code>, <code>startOfMonth()</code>, <code>startOfYear()</code> (and <code>endOf*</code>)</td></tr>
+          <tr><td>Common pitfalls</td><td>Quote hyphenated space keys (<code>space = "MY-TEAM"</code>), use <code>text ~</code> instead of <code>text =</code>, wrap relative offsets in <code>now("-30d")</code>, and note how <code>status</code> filters behave in Cloud.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<!-- PANEL 2: BUILDER & TEMPLATES -->
+<section class="panel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder">
+  <h2 style="margin-top:4px">Admin templates</h2>
+  <p class="note">Click any template to populate the form below, then customize it or send it straight to the Validator.</p>
+  <div id="preset-grid" class="preset-grid"></div>
+
+  <h2>Query builder</h2>
+  <div class="grid">
+    <div>
+      <div class="inline-helper">
+        <label class="field-label" for="b-space" style="margin:0">Space key(s)</label>
+        <button type="button" class="chip-btn" id="btn-current-space">Use currentSpace()</button>
+      </div>
+      <input type="text" id="b-space" placeholder='e.g. ENG, MY-TEAM or currentSpace()'>
+    </div>
+
+    <div>
+      <div class="inline-helper">
+        <label class="field-label" for="b-creator" style="margin:0">Creator</label>
+        <button type="button" class="chip-btn" id="btn-current-user">Use currentUser()</button>
+      </div>
+      <input type="text" id="b-creator" placeholder='e.g. currentUser() or accountId'>
+    </div>
+
+    <div class="grid-full">
+      <label class="field-label">Content types</label>
+      <div class="checkbox-group" id="b-types">
+        <label><input type="checkbox" value="page" checked> page</label>
+        <label><input type="checkbox" value="blogpost"> blogpost</label>
+        <label><input type="checkbox" value="attachment"> attachment</label>
+        <label><input type="checkbox" value="comment"> comment</label>
+        <label><input type="checkbox" value="whiteboard"> whiteboard</label>
+        <label><input type="checkbox" value="database"> database</label>
+        <label><input type="checkbox" value="folder"> folder</label>
+      </div>
+    </div>
+
+    <div>
+      <label class="field-label" for="b-labels">Labels (comma-separated)</label>
+      <input type="text" id="b-labels" placeholder="e.g. release-notes, approved">
+    </div>
+
+    <div>
+      <label class="field-label" for="b-label-match">Label match mode</label>
+      <select id="b-label-match">
+        <option value="any">Any label (IN)</option>
+        <option value="all">All labels (AND)</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="field-label" for="b-title">Title contains</label>
+      <input type="text" id="b-title" placeholder="e.g. runbook">
+    </div>
+
+    <div>
+      <label class="field-label" for="b-macro">Macro name (Connect audit)</label>
+      <input type="text" id="b-macro" placeholder="e.g. old-macro-name">
+    </div>
+
+    <div>
+      <label class="field-label" for="b-days">Last modified (days ago)</label>
+      <input type="number" id="b-days" min="1" step="1" placeholder="e.g. 90">
+    </div>
+
+    <div>
+      <label class="field-label" for="b-days-mode">Date comparison</label>
+      <select id="b-days-mode">
+        <option value="within">Updated within last N days (&gt;=)</option>
+        <option value="older">Older than N days (&lt;)</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="field-label" for="b-status">Status (optional)</label>
+      <select id="b-status">
+        <option value="">Any (omit status filter)</option>
+        <option value="current">current</option>
+        <option value="archived">archived</option>
+        <option value="draft">draft</option>
+        <option value="trashed">trashed</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="field-label" for="b-order-by">Sort by / direction</label>
+      <div style="display:flex;gap:8px">
+        <select id="b-order-by" aria-label="Sort field">
+          <option value="lastModified">lastModified</option>
+          <option value="created">created</option>
+          <option value="title">title</option>
+          <option value="space">space</option>
+          <option value="type">type</option>
+          <option value="creator">creator</option>
+          <option value="">(no ORDER BY)</option>
+        </select>
+        <select id="b-order-dir" aria-label="Sort direction" style="max-width:110px">
+          <option value="DESC">DESC</option>
+          <option value="ASC">ASC</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-full">
+      <label class="field-label" for="b-custom">Custom CQL clause (optional, wrapped in parentheses)</label>
+      <input type="text" id="b-custom" class="mono" placeholder='e.g. ancestor = 123456 OR mention = currentUser()'>
+    </div>
+  </div>
+
+  <h3>Generated CQL</h3>
+  <pre><code id="builder-output"></code></pre>
+  <div id="builder-status" class="note"></div>
+  <div class="btn-row">
+    <button type="button" class="btn primary" id="btn-copy-built">Copy CQL</button>
+    <button type="button" class="btn" id="btn-send-validator">Open in Validator</button>
+    <button type="button" class="btn" id="btn-reset-builder">Reset form</button>
+    <span class="feedback" id="builder-feedback" role="status" aria-live="polite"></span>
+  </div>
+</section>
+
+<!-- PANEL 3: CONNECT EOL CHECKLIST -->
+<section class="panel" id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist">
+  <h2 style="margin-top:4px">Connect EOL (31 January 2027) readiness checklist</h2>
+  <p class="note">Atlassian ends support for the Connect app framework on <b>31 January 2027</b> (<a href="https://community.developer.atlassian.com/t/connect-end-of-support-extended-to-january-31-2027/102002">official announcement</a>). Check off each milestone to generate a shareable Markdown audit report. Progress is stored only in your browser's local storage.</p>
+
+  <div class="progress-wrap">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14.5px">
+      <strong id="readiness-score">0 / 8 completed (0%)</strong>
+      <span id="readiness-level" class="badge warn">At risk — action needed</span>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="readiness-bar" class="progress-fill at-risk"></div>
+    </div>
+  </div>
+
+  <div id="checklist-items" class="checklist"></div>
+
+  <h3>Markdown readiness report</h3>
+  <div class="btn-row">
+    <button type="button" class="btn primary" id="btn-copy-report">Copy Markdown report</button>
+    <button type="button" class="btn" id="btn-download-report">Download .md</button>
+    <button type="button" class="btn" id="btn-reset-checklist">Reset checklist</button>
+    <span class="feedback" id="checklist-feedback" role="status" aria-live="polite"></span>
+  </div>
+  <pre><code id="report-preview"></code></pre>
+</section>
+
+<footer>
+  <p>More guides: <a href="/search-tables/recipes.html">10 ready-to-use CQL searches</a> &middot; <a href="/search-tables/migrate-from-connect.html">Moving from a Connect app to Forge</a> &middot; <a href="/search-tables/">Search Tables documentation</a>.</p>
+  <p>Questions? Email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>.</p>
+</footer>
+
+<script type="module">
+import {
+  KNOWN_FIELDS,
+  PRESETS,
+  READINESS_ITEMS,
+  validateCql,
+  buildCql,
+  evaluateConnectReadiness,
+} from './cql-core.js';
+
+const STORAGE_KEY = 'datadock_connect_eol_checklist_v1';
+
+// Helper: safely clear element children
+function clearEl(el) {
+  while (el.firstChild) el.removeChild(el.firstChild);
+}
+
+// Helper: brief status feedback
+function flash(el, message) {
+  el.textContent = message;
+  window.setTimeout(() => {
+    if (el.textContent === message) el.textContent = '';
+  }, 2200);
+}
+
+// Helper: copy text with safe fallback
+async function copyText(text, feedbackEl, okLabel = 'Copied!') {
+  if (!text) {
+    flash(feedbackEl, 'Nothing to copy.');
+    return;
+  }
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const tmp = document.createElement('textarea');
+      tmp.value = text;
+      tmp.setAttribute('readonly', '');
+      tmp.style.position = 'fixed';
+      tmp.style.left = '-9999px';
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      document.body.removeChild(tmp);
+    }
+    flash(feedbackEl, okLabel);
+  } catch {
+    flash(feedbackEl, 'Copy blocked by browser.');
+  }
+}
+
+// Tabs
+const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+const panels = Array.from(document.querySelectorAll('.panel'));
+
+function activateTab(tabId) {
+  for (const t of tabs) {
+    const active = t.id === tabId;
+    t.setAttribute('aria-selected', active ? 'true' : 'false');
+  }
+  for (const p of panels) {
+    const active = `panel-${tabId.replace('tab-', '')}` === p.id;
+    p.classList.toggle('active', active);
+  }
+}
+
+for (const t of tabs) {
+  t.addEventListener('click', () => activateTab(t.id));
+}
+
+// Reference fields list
+document.getElementById('ref-fields').textContent = KNOWN_FIELDS.join(', ');
+
+// ---------- PANEL 1: VALIDATOR ----------
+const cqlInput = document.getElementById('cql-input');
+const validationBanner = document.getElementById('validation-banner');
+const fieldsRow = document.getElementById('fields-row');
+const errorsList = document.getElementById('errors-list');
+const warningsList = document.getElementById('warnings-list');
+const normalizedWrap = document.getElementById('normalized-wrap');
+const normalizedOutput = document.getElementById('normalized-output');
+const validatorFeedback = document.getElementById('validator-feedback');
+
+let lastResult = validateCql(cqlInput.value);
+
+function renderValidation() {
+  const result = validateCql(cqlInput.value);
+  lastResult = result;
+
+  validationBanner.textContent = result.summary;
+  validationBanner.className = 'status-banner ' + (
+    !result.valid ? 'invalid' : (result.warnings.length > 0 ? 'warn' : 'valid')
+  );
+
+  clearEl(fieldsRow);
+  if (result.fields.length > 0) {
+    const label = document.createElement('span');
+    label.textContent = 'Fields detected: ';
+    fieldsRow.appendChild(label);
+    for (const f of result.fields) {
+      const badge = document.createElement('span');
+      badge.className = 'badge field';
+      badge.textContent = f;
+      fieldsRow.appendChild(badge);
+    }
+  }
+
+  clearEl(errorsList);
+  for (const err of result.errors) {
+    const li = document.createElement('li');
+    li.className = 'err-item';
+    const b = document.createElement('span');
+    b.className = 'badge err';
+    b.textContent = err.code;
+    li.appendChild(b);
+    const txt = document.createTextNode(`${err.message} (char ${err.index})`);
+    li.appendChild(txt);
+    errorsList.appendChild(li);
+  }
+
+  clearEl(warningsList);
+  for (const warn of result.warnings) {
+    const li = document.createElement('li');
+    li.className = 'warn-item';
+    const b = document.createElement('span');
+    b.className = 'badge warn';
+    b.textContent = warn.code;
+    li.appendChild(b);
+    li.appendChild(document.createTextNode(warn.message));
+    warningsList.appendChild(li);
+  }
+
+  if (result.valid && result.normalized) {
+    normalizedWrap.hidden = false;
+    normalizedOutput.textContent = result.normalized;
+  } else {
+    normalizedWrap.hidden = true;
+    normalizedOutput.textContent = '';
+  }
+}
+
+cqlInput.addEventListener('input', renderValidation);
+document.querySelectorAll('[data-sample]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    cqlInput.value = btn.getAttribute('data-sample') || '';
+    renderValidation();
+    cqlInput.focus();
+  });
+});
+document.getElementById('btn-copy-raw').addEventListener('click', () => {
+  copyText(cqlInput.value.trim(), validatorFeedback, 'Query copied!');
+});
+document.getElementById('btn-copy-normalized').addEventListener('click', () => {
+  copyText(lastResult.valid ? lastResult.normalized : '', validatorFeedback, 'Normalized CQL copied!');
+});
+document.getElementById('btn-clear-cql').addEventListener('click', () => {
+  cqlInput.value = '';
+  renderValidation();
+  cqlInput.focus();
+});
+
+renderValidation();
+
+// ---------- PANEL 2: BUILDER & TEMPLATES ----------
+const presetGrid = document.getElementById('preset-grid');
+const bSpace = document.getElementById('b-space');
+const bCreator = document.getElementById('b-creator');
+const bLabels = document.getElementById('b-labels');
+const bLabelMatch = document.getElementById('b-label-match');
+const bTitle = document.getElementById('b-title');
+const bMacro = document.getElementById('b-macro');
+const bDays = document.getElementById('b-days');
+const bDaysMode = document.getElementById('b-days-mode');
+const bStatus = document.getElementById('b-status');
+const bOrderBy = document.getElementById('b-order-by');
+const bOrderDir = document.getElementById('b-order-dir');
+const bCustom = document.getElementById('b-custom');
+const bTypeBoxes = Array.from(document.querySelectorAll('#b-types input[type="checkbox"]'));
+const builderOutput = document.getElementById('builder-output');
+const builderStatus = document.getElementById('builder-status');
+const builderFeedback = document.getElementById('builder-feedback');
+
+function readBuilderOptions() {
+  return {
+    space: bSpace.value,
+    creator: bCreator.value,
+    type: bTypeBoxes.filter((cb) => cb.checked).map((cb) => cb.value),
+    labels: bLabels.value,
+    labelMatch: bLabelMatch.value,
+    titleContains: bTitle.value,
+    macro: bMacro.value,
+    updatedWithinDays: bDays.value,
+    updatedMode: bDaysMode.value,
+    status: bStatus.value,
+    orderBy: bOrderBy.value,
+    orderDir: bOrderDir.value,
+    customClause: bCustom.value,
+  };
+}
+
+function applyBuilderOptions(opts) {
+  bSpace.value = opts.space || '';
+  bCreator.value = opts.creator || '';
+  const selectedTypes = new Set(Array.isArray(opts.type) ? opts.type : []);
+  for (const cb of bTypeBoxes) {
+    cb.checked = selectedTypes.has(cb.value);
+  }
+  bLabels.value = opts.labels || '';
+  bLabelMatch.value = opts.labelMatch || 'any';
+  bTitle.value = opts.titleContains || '';
+  bMacro.value = opts.macro || '';
+  bDays.value = opts.updatedWithinDays ? String(opts.updatedWithinDays) : '';
+  bDaysMode.value = opts.updatedMode || 'within';
+  bStatus.value = opts.status || '';
+  bOrderBy.value = opts.orderBy !== undefined ? opts.orderBy : 'lastModified';
+  bOrderDir.value = opts.orderDir || 'DESC';
+  bCustom.value = opts.customClause || '';
+  renderBuilder();
+}
+
+let currentBuiltQuery = '';
+
+function renderBuilder() {
+  currentBuiltQuery = buildCql(readBuilderOptions());
+  clearEl(builderStatus);
+
+  if (!currentBuiltQuery) {
+    builderOutput.textContent = '(Select at least one filter above to generate CQL.)';
+    builderStatus.textContent = 'Waiting for filters.';
+    return;
+  }
+
+  builderOutput.textContent = currentBuiltQuery;
+  const check = validateCql(currentBuiltQuery);
+  const badge = document.createElement('span');
+  badge.className = 'badge ' + (!check.valid ? 'err' : (check.warnings.length ? 'warn' : 'ok'));
+  badge.textContent = !check.valid ? 'Invalid' : (check.warnings.length ? 'Valid (with note)' : 'Valid CQL');
+  builderStatus.appendChild(badge);
+  builderStatus.appendChild(document.createTextNode(check.summary));
+}
+
+// Render preset cards safely
+for (const preset of PRESETS) {
+  const card = document.createElement('div');
+  card.className = 'preset-card';
+
+  const top = document.createElement('div');
+  const cat = document.createElement('span');
+  cat.className = 'badge cat';
+  cat.textContent = preset.category;
+  const title = document.createElement('h3');
+  title.style.marginTop = '6px';
+  title.textContent = preset.title;
+  const desc = document.createElement('p');
+  desc.textContent = preset.description;
+  top.appendChild(cat);
+  top.appendChild(title);
+  top.appendChild(desc);
+
+  const actions = document.createElement('div');
+  actions.className = 'btn-row';
+  actions.style.margin = '0';
+
+  const loadBtn = document.createElement('button');
+  loadBtn.type = 'button';
+  loadBtn.className = 'btn small primary';
+  loadBtn.textContent = 'Load template';
+  loadBtn.addEventListener('click', () => {
+    applyBuilderOptions(preset.builderOptions);
+    flash(builderFeedback, `Loaded "${preset.title}".`);
+  });
+
+  const openBtn = document.createElement('button');
+  openBtn.type = 'button';
+  openBtn.className = 'btn small';
+  openBtn.textContent = 'Validate';
+  openBtn.addEventListener('click', () => {
+    cqlInput.value = preset.cql;
+    renderValidation();
+    activateTab('tab-validator');
+    cqlInput.focus();
+  });
+
+  actions.appendChild(loadBtn);
+  actions.appendChild(openBtn);
+  card.appendChild(top);
+  card.appendChild(actions);
+  presetGrid.appendChild(card);
+}
+
+for (const el of [bSpace, bCreator, bLabels, bLabelMatch, bTitle, bMacro, bDays, bDaysMode, bStatus, bOrderBy, bOrderDir, bCustom, ...bTypeBoxes]) {
+  el.addEventListener('input', renderBuilder);
+  el.addEventListener('change', renderBuilder);
+}
+
+document.getElementById('btn-current-space').addEventListener('click', () => {
+  bSpace.value = 'currentSpace()';
+  renderBuilder();
+});
+document.getElementById('btn-current-user').addEventListener('click', () => {
+  bCreator.value = 'currentUser()';
+  renderBuilder();
+});
+document.getElementById('btn-copy-built').addEventListener('click', () => {
+  copyText(currentBuiltQuery, builderFeedback, 'Generated CQL copied!');
+});
+document.getElementById('btn-send-validator').addEventListener('click', () => {
+  if (!currentBuiltQuery) {
+    flash(builderFeedback, 'Add at least one filter first.');
+    return;
+  }
+  cqlInput.value = currentBuiltQuery;
+  renderValidation();
+  activateTab('tab-validator');
+  cqlInput.focus();
+});
+document.getElementById('btn-reset-builder').addEventListener('click', () => {
+  applyBuilderOptions({ type: ['page'], orderBy: 'lastModified', orderDir: 'DESC' });
+});
+
+renderBuilder();
+
+// ---------- PANEL 3: CONNECT EOL CHECKLIST ----------
+const checklistWrap = document.getElementById('checklist-items');
+const readinessScore = document.getElementById('readiness-score');
+const readinessLevel = document.getElementById('readiness-level');
+const readinessBar = document.getElementById('readiness-bar');
+const reportPreview = document.getElementById('report-preview');
+const checklistFeedback = document.getElementById('checklist-feedback');
+
+function loadSavedChecklist() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveChecklist(state) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota or privacy-mode errors
+  }
+}
+
+const checklistState = loadSavedChecklist();
+let currentReport = '';
+
+function renderChecklist() {
+  const result = evaluateConnectReadiness(checklistState);
+  currentReport = result.markdownReport;
+
+  readinessScore.textContent = `${result.score} / ${result.total} completed (${result.percent}%)`;
+  readinessLevel.textContent = result.levelLabel;
+  readinessLevel.className = 'badge ' + (
+    result.level === 'ready' ? 'ok' : (result.level === 'on-track' ? 'field' : (result.level === 'in-progress' ? 'warn' : 'err'))
+  );
+  readinessBar.style.width = `${result.percent}%`;
+  readinessBar.className = `progress-fill ${result.level}`;
+  reportPreview.textContent = result.markdownReport;
+
+  for (const item of READINESS_ITEMS) {
+    const row = checklistWrap.querySelector(`[data-item-id="${item.id}"]`);
+    if (row) {
+      row.classList.toggle('done', Boolean(checklistState[item.id]));
+    }
+  }
+}
+
+for (const item of READINESS_ITEMS) {
+  const row = document.createElement('div');
+  row.className = 'check-item';
+  row.setAttribute('data-item-id', item.id);
+
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.id = `chk-${item.id}`;
+  cb.checked = Boolean(checklistState[item.id]);
+  cb.addEventListener('change', () => {
+    checklistState[item.id] = cb.checked;
+    saveChecklist(checklistState);
+    renderChecklist();
+  });
+
+  const body = document.createElement('div');
+  body.className = 'check-item-body';
+
+  const label = document.createElement('label');
+  label.className = 'check-item-title';
+  label.setAttribute('for', cb.id);
+  label.textContent = item.title;
+
+  const desc = document.createElement('p');
+  desc.className = 'check-item-desc';
+  desc.textContent = item.description;
+
+  body.appendChild(label);
+  body.appendChild(desc);
+
+  if (item.cqlHint) {
+    const hintRow = document.createElement('div');
+    hintRow.className = 'check-item-hint';
+    const code = document.createElement('code');
+    code.textContent = item.cqlHint;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip-btn';
+    btn.textContent = 'Open in Validator';
+    btn.addEventListener('click', () => {
+      cqlInput.value = item.cqlHint;
+      renderValidation();
+      activateTab('tab-validator');
+      cqlInput.focus();
+    });
+    hintRow.appendChild(code);
+    hintRow.appendChild(btn);
+    body.appendChild(hintRow);
+  }
+
+  row.appendChild(cb);
+  row.appendChild(body);
+  checklistWrap.appendChild(row);
+}
+
+document.getElementById('btn-copy-report').addEventListener('click', () => {
+  copyText(currentReport, checklistFeedback, 'Markdown report copied!');
+});
+
+document.getElementById('btn-download-report').addEventListener('click', () => {
+  const blob = new Blob([currentReport], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'confluence-connect-eol-readiness.md';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  flash(checklistFeedback, 'Downloaded .md report.');
+});
+
+document.getElementById('btn-reset-checklist').addEventListener('click', () => {
+  for (const item of READINESS_ITEMS) {
+    checklistState[item.id] = false;
+    const cb = document.getElementById(`chk-${item.id}`);
+    if (cb) cb.checked = false;
+  }
+  saveChecklist(checklistState);
+  renderChecklist();
+  flash(checklistFeedback, 'Checklist reset.');
+});
+
+renderChecklist();
+</script>
+</body>
+</html>
