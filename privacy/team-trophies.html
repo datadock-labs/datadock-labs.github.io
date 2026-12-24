@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Trophies &amp; Badges for Jira · Privacy Policy · DataDock Labs</title>
+<meta name="description" content="Privacy policy for Team Trophies & Badges for Jira, a 100% Runs on Atlassian Forge app by DataDock Labs with zero external data egress.">
+<link rel="canonical" href="https://datadock-labs.github.io/privacy/team-trophies.html">
+<style>body{max-width:740px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:26px}nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}.note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin:16px 0}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<nav><a href="/">&larr; DataDock Labs</a><a href="/support.html">Support</a></nav>
+<h1>Team Trophies &amp; Badges for Jira &ndash; Privacy Policy</h1>
+<p>Last updated: December 24, 2026 &middot; Publisher: DataDock Labs &middot; Contact: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a></p>
+<div class="note"><strong>Summary:</strong> Team Trophies &amp; Badges runs 100% on Atlassian Forge (<code>Runs on Atlassian</code>) with <strong>zero external egress</strong>, zero third-party servers, zero analytics/trackers, and zero display names or email addresses stored in app storage.</div>
+<h2>1. Architecture &amp; Data Flow</h2>
+<p>All Jira issue queries execute directly from your browser session using Atlassian's authenticated <code>requestJira</code> API as the current user (<code>asUser</code>), strictly respecting existing Jira project permissions. No external network domains are declared in the Forge manifest (zero <code>permissions.external</code>).</p>
+<h2>2. Data Stored Inside Atlassian Forge Storage</h2>
+<p>Only minimal configuration and award records are stored inside Atlassian-hosted Forge Key-Value Storage (<code>storage:app</code>): project trophy rules, anonymous Atlassian <code>accountId</code> opt-out flags, and bounded award metadata (<code>ruleId</code>, timestamp, count). Display names, email addresses, avatar URLs, and issue descriptions are never written to Forge storage.</p>
+<h2>3. User Opt-Out &amp; GDPR Personal Data Reporting</h2>
+<p>Any team member can toggle opt-out directly in the app to exclude themselves from leaderboards and immediately erase their stored award entries. A weekly Atlassian Personal Data Reporting scheduled trigger (<code>report:personal-data</code>) automatically removes stored records for closed or anonymized Atlassian accounts.</p>
+<h2>4. Minimum Permissions</h2>
+<p>The app requests only read-only and platform-storage scopes: <code>read:jira-work</code>, <code>read:jira-user</code>, <code>storage:app</code>, and <code>report:personal-data</code>. It cannot modify or delete Jira issues or project settings.</p>
+<h2>5. Data Deletion &amp; Contact</h2>
+<p>Uninstalling the app from your Jira Cloud site instructs Atlassian Forge to purge all tenant-isolated app storage. For security or privacy requests, email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a> (response within 72 hours).</p>
+</body>
+</html>

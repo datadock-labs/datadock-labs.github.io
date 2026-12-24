@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Rollup &amp; Subitem Totals for monday.com · Privacy Policy · DataDock Labs</title>
+<meta name="description" content="Privacy policy for Board Rollup & Subitem Totals for monday.com by DataDock Labs: stateless numeric aggregation with zero external database and zero PII collection.">
+<link rel="canonical" href="https://datadock-labs.github.io/privacy/monday-board-rollup.html">
+<style>body{max-width:740px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:26px}nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}.note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin:16px 0}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<nav><a href="/">&larr; DataDock Labs</a><a href="/support.html">Support</a></nav>
+<h1>Board Rollup &amp; Subitem Totals (monday.com) &ndash; Privacy Policy</h1>
+<p>Last updated: December 24, 2026 &middot; Publisher: DataDock Labs &middot; Contact: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a></p>
+<div class="note"><strong>Summary:</strong> Board Rollup &amp; Subitem Totals is stateless, runs on <code>monday code</code> infrastructure, uses <strong>no external database</strong>, collects <strong>zero personal data (PII)</strong>, and enforces a strict column allowlist that strips people, email, phone, and location columns before calculation.</div>
+<h2>1. What Data Is Processed</h2>
+<p>To compute cross-board and subitem totals, the app processes only numeric, status, date/timeline, checkbox, rating, mirror, and formula numeric outputs along with opaque board and item IDs. Columns of type <code>people</code>, <code>email</code>, <code>phone</code>, <code>location</code>, and free-text profile fields are excluded by a strict allowlist.</p>
+<h2>2. Storage &amp; Data Retention</h2>
+<p>No board rows or customer data are stored on developer servers or external databases. Optional view configuration settings remain exclusively inside your monday.com workspace via <code>monday.storage.instance</code>. All API requests execute in memory and are discarded immediately after returning the computed summary.</p>
+<h2>3. Security &amp; Authentication</h2>
+<p>API endpoints validate signed monday.com HS256 JWT session tokens using constant-time HMAC verification, enforce strict payload limits and Content-Security-Policy headers (<code>frame-ancestors https://*.monday.com https://monday.com</code>), and apply spreadsheet formula-injection protection on CSV exports.</p>
+<h2>4. Data Deletion, Export &amp; Uninstall</h2>
+<p>Because no customer data is retained outside monday.com, uninstalling the app removes all workspace-stored configuration automatically. Lifecycle uninstall webhooks are acknowledged immediately. For data deletion confirmation or security reports, email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a> (response within 2 business days).</p>
+</body>
+</html>

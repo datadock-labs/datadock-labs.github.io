@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Evidence Packager · Privacy Policy · DataDock Labs</title>
+<meta name="description" content="Privacy policy for QA Evidence Packager browser extension by DataDock Labs: 100% local deterministic QA evidence capture with default-ON PII redaction and zero network egress.">
+<link rel="canonical" href="https://datadock-labs.github.io/privacy/qa-evidence-packager.html">
+<style>body{max-width:740px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:26px}nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}.note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin:16px 0}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<nav><a href="/">&larr; DataDock Labs</a><a href="/support.html">Support</a></nav>
+<h1>QA Evidence Packager &ndash; Privacy Policy</h1>
+<p>Last updated: December 24, 2026 &middot; Publisher: DataDock Labs &middot; Contact: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a></p>
+<div class="note"><strong>Summary:</strong> QA Evidence Packager runs <strong>100% locally inside your browser</strong>. It makes zero outbound network requests, has no cloud backend, collects no analytics or telemetry, and enables deterministic PII &amp; secret redaction by default.</div>
+<h2>1. Zero Data Collection &amp; Zero Cloud Upload</h2>
+<p>DataDock Labs does not collect, transmit, store, or sell any browsing history, page content, screenshots, console logs, or personal data. Everything captured when you click <strong>Capture Evidence</strong> stays strictly in your browser until you copy it to your clipboard or download an evidence JSON file locally.</p>
+<h2>2. Default-ON PII &amp; Secret Redaction</h2>
+<p>Before formatting Jira Wiki, GitHub Markdown, or JSON bundles, the built-in deterministic redactor automatically masks JWT tokens, Bearer/Basic credentials, AWS/GitHub/Stripe/Google API keys, <code>Authorization</code>/<code>Cookie</code> headers, sensitive URL query parameters, email addresses, and Luhn-valid payment card numbers. Request bodies, response bodies, cookies, and storage values are never captured.</p>
+<h2>3. Minimum Permissions</h2>
+<ul>
+<li><code>activeTab</code> &amp; <code>scripting</code>: run read-only DOM, accessibility, timing, and error capture only on the tab you explicitly click to capture.</li>
+<li><code>storage</code>: hold the latest captured bundle locally in browser session/local storage until you click <strong>Clear Local Data</strong> or close the session.</li>
+</ul>
+<p>The extension does <strong>not</strong> use <code>chrome.debugger</code> and requests no broad host permissions.</p>
+<h2>4. Deletion &amp; Contact</h2>
+<p>Click <strong>Clear Local Data</strong> inside the popup or uninstall the extension to erase all local state immediately. Questions: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>.</p>
+</body>
+</html>

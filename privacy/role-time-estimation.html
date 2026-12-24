@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role Time &amp; Estimation for Jira · Privacy Policy · DataDock Labs</title>
+<meta name="description" content="Privacy policy for Role Time & Estimation for Jira, a 100% Runs on Atlassian Forge app by DataDock Labs with zero external data egress.">
+<link rel="canonical" href="https://datadock-labs.github.io/privacy/role-time-estimation.html">
+<style>body{max-width:740px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:26px}nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}.note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin:16px 0}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<nav><a href="/">&larr; DataDock Labs</a><a href="/support.html">Support</a></nav>
+<h1>Role Time &amp; Estimation for Jira &ndash; Privacy Policy</h1>
+<p>Last updated: December 24, 2026 &middot; Publisher: DataDock Labs &middot; Contact: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a></p>
+<div class="note"><strong>Summary:</strong> Role Time &amp; Estimation runs 100% on Atlassian Forge (<code>Runs on Atlassian</code>) with <strong>zero external egress</strong>, zero third-party servers, zero analytics/trackers, and zero personal profile fields stored in Forge storage.</div>
+<h2>1. Architecture &amp; Data Flow</h2>
+<p>Jira issues, time tracking fields, and worklogs are read in-browser as the current user via Atlassian's <code>requestJira</code> API. Calculations execute deterministically inside your Atlassian Cloud boundary with no external domains configured.</p>
+<h2>2. Data Stored Inside Atlassian Forge Storage</h2>
+<p>Only project-scoped role definitions (role names and hourly rates), currency/threshold settings, and opaque <code>accountId &rarr; roleId</code> mappings are stored in Atlassian-hosted Forge KVS (<code>storage:app</code>). Display names, email addresses, and worklog comments are never persisted.</p>
+<h2>3. GDPR Personal Data Reporting &amp; Deletion</h2>
+<p>A weekly Atlassian Personal Data Reporting scheduled trigger (<code>report:personal-data</code>) automatically deletes role mappings belonging to closed or anonymized Atlassian accounts. Uninstalling the app purges all tenant-isolated Forge storage.</p>
+<h2>4. Minimum Permissions</h2>
+<p>The app requests only <code>read:jira-work</code>, <code>read:jira-user</code>, <code>storage:app</code>, and <code>report:personal-data</code>. It cannot edit or delete Jira issues or worklogs.</p>
+<h2>5. Contact</h2>
+<p>For privacy or security inquiries, email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a> (response within 72 hours).</p>
+</body>
+</html>
