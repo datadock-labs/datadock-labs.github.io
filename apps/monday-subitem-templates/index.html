@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relative-Date Subitem Templates for monday.com · DataDock Labs</title>
+<meta name="description" content="Install and use Relative-Date Subitem Templates for monday.com: deterministic +N/-N business-day scheduling, holiday skipping, DAG dependency validation, monday Sidekick skill, and dry-run GraphQL preview.">
+<link rel="canonical" href="https://datadock-labs.github.io/apps/monday-subitem-templates/">
+<link rel="icon" href="/assets/datadock.png">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--card:#fff;--bg:#f8fafc;--a:#0f766e;--b:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--ink:#e2e8f0;--muted:#94a3b8;--line:#1e293b;--card:#0f172a;--bg:#020617}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--b)}
+@media (prefers-color-scheme:dark){a{color:#93c5fd}}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 56px}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin-bottom:24px}
+.hero{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-radius:16px;padding:28px 26px;margin-bottom:26px}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.25}
+.hero p{margin:0 0 18px;opacity:.95}
+.btn{display:inline-block;background:#fff;color:#0f172a;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+h2{margin:0 0 10px;font-size:20px}
+ol,ul{margin:8px 0 0;padding-left:22px}
+code{background:rgba(15,118,110,.1);padding:2px 6px;border-radius:5px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="/">&larr; DataDock Labs</a>
+    <a href="/privacy/monday-subitem-templates.html">Privacy Policy</a>
+    <a href="/support.html">Support</a>
+  </nav>
+
+  <section class="hero">
+    <h1>Relative-Date Subitem Templates for monday.com</h1>
+    <p>Build repeatable subitem schedules with pre-anchor (<code>-N</code>) and post-anchor (<code>+N</code>) business-day math, custom weekends &amp; ISO holidays, DAG cycle validation, monday Sidekick skill support, and dry-run GraphQL preview.</p>
+    <a class="btn" href="https://auth.monday.com/oauth2/authorize?client_id=a5703234ce446a56e066eecb86af1319&amp;response_type=install">Add to monday.com (Free)</a>
+  </section>
+
+  <section class="card">
+    <h2>1. Installation (2 minutes)</h2>
+    <ol>
+      <li>Click <strong>Add to monday.com</strong> above and pick your monday.com workspace.</li>
+      <li>Review permissions: only <code>boards:read</code> and <code>boards:write</code> (to create subitems when you click <strong>Apply to Item</strong>).</li>
+      <li>Open any board, click <strong>+ Add View &rarr; Apps &rarr; Relative-Date Subitem Templates</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>2. How to use the Board View</h2>
+    <ul>
+      <li><strong>Pick a preset or customize steps:</strong> Start from 5 enterprise templates (<em>Client Onboarding</em>, <em>Sprint Release Checklist</em>, <em>Security &amp; Compliance Audit</em>, <em>Employee Equipment Setup</em>, <em>Incident Postmortem</em>) or add/edit steps inline.</li>
+      <li><strong>Anchor date, weekends &amp; holidays:</strong> Set Day 0, choose Sat&ndash;Sun or Fri&ndash;Sat weekends, and enter comma-separated ISO holidays (<code>YYYY-MM-DD</code>).</li>
+      <li><strong>DAG cycle protection:</strong> Chained steps (<code>After Step ID</code>) are topologically sorted automatically; circular dependencies are rejected before any mutation runs.</li>
+      <li><strong>Dry-run preview &amp; apply:</strong> Inspect the exact parameterized GraphQL mutations first, export RFC 4180 CSV or SHA-256 JSON, or click <strong>Apply to Item</strong> inside monday.com to create the subitems.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>3. Using with monday Sidekick &amp; Workflows</h2>
+    <p>The <strong>Compute Relative-Date Subitem Schedule</strong> workflow action and Sidekick skill let you ask monday Sidekick for exact milestone schedules (for example, <em>"Plan a Client Onboarding subitem schedule anchored on 2027-01-15 skipping 2027-01-18"</em>). Dates are computed deterministically in UTC on <code>monday code</code>.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. Privacy, Security &amp; Architecture</h2>
+    <ul>
+      <li><strong>Hosted on <code>monday code</code> (EU):</strong> Stateless Node.js runtime with zero external database, zero cookies, and zero third-party trackers.</li>
+      <li><strong>Zero PII:</strong> <code>people</code>, <code>email</code>, <code>phone</code>, and <code>location</code> columns are never read or stored.</li>
+      <li>Read the full <a href="/privacy/monday-subitem-templates.html">Privacy Policy</a> or reach support at <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a>.</li>
+    </ul>
+  </section>
+
+  <footer>&copy; 2026 DataDock Labs &middot; Relative-Date Subitem Templates &middot; <a href="/support.html">Support</a></footer>
+</div>
+</body>
+</html>
