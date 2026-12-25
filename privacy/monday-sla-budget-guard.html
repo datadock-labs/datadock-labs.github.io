@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA Timer &amp; Budget Variance Guard for monday.com · Privacy Policy · DataDock Labs</title>
+<meta name="description" content="Privacy policy for SLA Timer & Budget Variance Guard for monday.com by DataDock Labs: stateless monday code runtime with exact BigInt math, zero external database, and zero PII collection.">
+<link rel="canonical" href="https://datadock-labs.github.io/privacy/monday-sla-budget-guard.html">
+<style>body{max-width:740px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:26px}nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}.note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin:16px 0}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<nav><a href="/">&larr; DataDock Labs</a><a href="/support.html">Support</a></nav>
+<h1>SLA Timer &amp; Budget Variance Guard (monday.com) &ndash; Privacy Policy</h1>
+<p>Last updated: December 25, 2026 &middot; Publisher: DataDock Labs &middot; Contact: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a></p>
+<div class="note"><strong>Summary:</strong> SLA Timer &amp; Budget Variance Guard runs statelessly on <code>monday code</code> with <strong>zero external databases</strong>, <strong>zero external egress</strong>, and <strong>zero personal data (PII)</strong> collected or stored.</div>
+<h2>1. What Data Is Processed</h2>
+<p>To compute business-hours SLA clocks, escalation tiers, and exact integer-scaled budget variance percentages, the app processes only numeric amounts, dates/timestamps, status codes, currency codes, holiday calendars, and opaque board/item IDs. People, email, phone, location, and salary/personal profile fields are stripped by a strict column allowlist.</p>
+<h2>2. Storage &amp; Data Retention</h2>
+<p>No customer board rows or financial figures are stored outside monday.com. View configuration stays inside your workspace storage. All API, Workflow Block, and Sidekick Skill computations run in memory and are discarded immediately after response.</p>
+<h2>3. Security &amp; Authentication</h2>
+<p>Endpoints verify signed monday.com HS256 JWT tokens using constant-time HMAC checks, enforce strict Content-Security-Policy headers (<code>frame-ancestors https://*.monday.com https://monday.com</code>) and payload bounds, and sanitize CSV exports against formula injection.</p>
+<h2>4. Data Deletion, Export &amp; Uninstall</h2>
+<p>Uninstalling the app leaves zero retained customer data. Lifecycle uninstall webhooks are acknowledged immediately. For support or security reports, email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a> (response within 2 business days).</p>
+</body>
+</html>

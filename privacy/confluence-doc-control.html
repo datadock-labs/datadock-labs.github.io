@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Control &amp; Rovo Guard for Confluence · Privacy Policy · DataDock Labs</title>
+<meta name="description" content="Privacy policy for Document Control &amp; Rovo Guard for Confluence, a 100% Runs on Atlassian Forge app by DataDock Labs with zero external data egress.">
+<link rel="canonical" href="https://datadock-labs.github.io/privacy/confluence-doc-control.html">
+<style>body{max-width:740px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:26px}nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}.note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin:16px 0}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<nav><a href="/">&larr; DataDock Labs</a><a href="/support.html">Support</a></nav>
+<h1>Document Control &amp; Rovo Guard for Confluence &ndash; Privacy Policy</h1>
+<p>Last updated: December 25, 2026 &middot; Publisher: DataDock Labs &middot; Contact: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a></p>
+<div class="note"><strong>Summary:</strong> Document Control &amp; Rovo Guard runs 100% on Atlassian Forge (<code>Runs on Atlassian</code>) with <strong>zero external egress</strong>, zero external servers or databases, and zero Confluence page bodies, personal names, or email addresses stored in Forge storage.</div>
+<h2>1. Architecture &amp; Data Flow</h2>
+<p>Version-pinned approval checks, staleness evaluations, legal hold locks, and Rovo Agent freshness checks execute directly inside your Atlassian Cloud site via Forge functions using <code>requestConfluence</code> as the authenticated user (<code>asUser</code>). Exported JSON evidence packs and CSV audit tables are generated locally in the user's browser and never sent to DataDock Labs.</p>
+<h2>2. Data Stored Inside Atlassian Forge Storage</h2>
+<p>Only space governance policies (freshness thresholds, review cadence, required approver roles), page approval metadata (page ID, approved version number, legal hold flag, review timestamp), and a bounded SHA-256 hash-chained audit trail are stored inside Atlassian-hosted Forge KVS (<code>storage:app</code>). Page content bodies, user display names, and email addresses are never stored.</p>
+<h2>3. GDPR Personal Data Reporting &amp; Deletion</h2>
+<p>A weekly scheduled trigger (<code>report:personal-data</code>) verifies stored Atlassian <code>accountId</code> references via Atlassian's Personal Data Reporting API and redacts closed or anonymized accounts while preserving cryptographic chain hashes. Uninstalling the app automatically purges all tenant Forge storage.</p>
+<h2>4. Minimum Read-Only Permissions</h2>
+<p>The app requests only <code>read:page:confluence</code>, <code>read:label:confluence</code>, <code>read:space:confluence</code>, <code>read:confluence-content.summary</code>, <code>read:confluence-user</code>, <code>storage:app</code>, and <code>report:personal-data</code>. It has zero write or admin scopes.</p>
+<h2>5. Contact</h2>
+<p>For security or privacy inquiries, email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a> (response within 72 hours).</p>
+</body>
+</html>
