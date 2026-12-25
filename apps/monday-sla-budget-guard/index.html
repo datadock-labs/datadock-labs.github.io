@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA Timer &amp; Budget Variance Guard for monday.com · DataDock Labs</title>
+<meta name="description" content="Install and use SLA Timer & Budget Variance Guard for monday.com: business-hours SLA clocks, L1-L3 escalations, exact BigInt budget rollups, Sidekick AI skill, and zero PII storage.">
+<link rel="canonical" href="https://datadock-labs.github.io/apps/monday-sla-budget-guard/">
+<link rel="icon" href="/assets/datadock.png">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--card:#fff;--bg:#f8fafc;--a:#92400e;--b:#0f172a}
+@media (prefers-color-scheme:dark){:root{--ink:#e2e8f0;--muted:#94a3b8;--line:#1e293b;--card:#0f172a;--bg:#020617}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#b45309}
+@media (prefers-color-scheme:dark){a{color:#fbbf24}}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 56px}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin-bottom:24px}
+.hero{background:linear-gradient(135deg,var(--b),var(--a));color:#fff;border-radius:16px;padding:28px 26px;margin-bottom:26px}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.25}
+.hero p{margin:0 0 18px;opacity:.95}
+.btn{display:inline-block;background:#fff;color:#0f172a;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+h2{margin:0 0 10px;font-size:20px}
+ol,ul{margin:8px 0 0;padding-left:22px}
+code{background:rgba(146,64,14,.1);padding:2px 6px;border-radius:5px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="/">&larr; DataDock Labs</a>
+    <a href="/apps/monday-sla-budget-guard/demo.html">Demo Video</a>
+    <a href="/privacy/monday-sla-budget-guard.html">Privacy Policy</a>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/support.html">Support</a>
+  </nav>
+
+  <section class="hero">
+    <h1>SLA Timer &amp; Budget Variance Guard for monday.com</h1>
+    <p>Deterministic UTC business-hours SLA clocks, L1&ndash;L3 escalation queues, and exact <code>BigInt</code> fixed-scale budget vs. actual variance rollups across items and subitems—hosted on <code>monday code</code> with zero PII.</p>
+    <a class="btn" href="https://auth.monday.com/oauth2/authorize?client_id=bf535a95aadd040a0919ac1f9d2b74cc&amp;response_type=install">Add to monday.com (Free)</a>
+  </section>
+
+  <section class="card">
+    <h2>1. Installation (2 minutes)</h2>
+    <ol>
+      <li>Click <strong>Add to monday.com</strong> above and choose your workspace.</li>
+      <li>Review the minimal read-only permission: only <code>boards:read</code> is requested.</li>
+      <li>Open any board, click <strong>+ Add View &rarr; Apps &rarr; SLA Timer &amp; Budget Variance Guard</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>2. Key Operational Controls</h2>
+    <ul>
+      <li><strong>Business-Hours SLA Clocks:</strong> Supports Mon&ndash;Fri or Sun&ndash;Thu calendars, custom work hours, ISO holidays, <code>24x7</code>, and customer-wait pause states.</li>
+      <li><strong>Multi-Tier Escalations:</strong> Flags <code>ON_TRACK</code>, <code>AT_RISK</code>, and <code>BREACHED</code> items with deterministic <code>L1</code>/<code>L2</code>/<code>L3</code> escalation routing.</li>
+      <li><strong>Exact BigInt Budget Variance:</strong> Sums parent + subitem actuals across USD, EUR, GBP, and TRY with zero IEEE-754 float rounding drift.</li>
+      <li><strong>Audit-Ready Exports:</strong> One-click SHA-256 JSON, Markdown executive brief, and formula-safe RFC 4180 CSV.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>3. Using with monday Sidekick &amp; Workflows</h2>
+    <p>Ask monday Sidekick to summarize active SLA breaches or over-budget projects using our deterministic <strong>Evaluate SLA &amp; Budget Guard</strong> Workflow Block and Sidekick skill.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. Privacy &amp; Stateless Architecture</h2>
+    <ul>
+      <li><strong>Hosted on <code>monday code</code> (EU):</strong> Zero external database, zero third-party trackers, constant-time HS256 JWT verification.</li>
+      <li><strong>Strict Non-PII Allowlist:</strong> Strips <code>people</code>, <code>email</code>, <code>phone</code>, <code>location</code>, and free-text names before computation. Read the full <a href="/privacy/monday-sla-budget-guard.html">Privacy Policy</a>.</li>
+    </ul>
+  </section>
+
+  <footer>&copy; 2026 DataDock Labs &middot; SLA Timer &amp; Budget Variance Guard &middot; <a href="/support.html">Support</a></footer>
+</div>
+</body>
+</html>
