@@ -1,0 +1,20 @@
+# DataDock Labs
+
+> Independent B2B software publisher building deterministic, zero-PII, zero-egress compliance, audit, governance, and developer-safety tools for enterprise platforms (GitHub, monday.com, Atlassian Cloud, JetBrains, and modern browsers). All currently available apps are free with zero third-party trackers.
+
+## Live Products & Tools
+
+- [AI-PR & Shift-Left Policy Gate (GitHub Marketplace)](https://github.com/marketplace/actions/ai-pr-shift-left-policy-gate): Zero-dependency, zero-API-key deterministic GitHub Action enforcing 10 security and policy rules (secrets, workflow injection, dangerous code, lockfile drift, oversized AI diffs) with SARIF 2.1.0, JSON, and PR Summary output. MIT licensed.
+- [QA Evidence Packager (Microsoft Edge Add-ons)](https://microsoftedge.microsoft.com/addons/detail/gcknphehgiifllighociemacnmgfdalm): 100% local browser extension (zero server, zero egress, default-ON PII/JWT/secret redaction) capturing DOM, console errors, Resource Timing, and accessibility audits into Jira Wiki Markup, GitHub Issue Markdown, and SHA-256 `evidence.json`.
+- [Confluence CQL Validator & Connect EOL Tool (Web + OSS CLI)](https://datadock-labs.github.io/search-tables/cql-validator.html): 100% client-side Confluence CQL syntax linter, visual builder, presets, and 31 Jan 2027 Connect EOL readiness evaluator. Companion zero-dependency MIT CLI: [datadock-labs/confluence-cql-connect-audit](https://github.com/datadock-labs/confluence-cql-connect-audit).
+- [Board Rollup & Subitem Totals for monday.com (monday code EU)](https://datadock-labs.github.io/apps/monday-board-rollup/): Stateless fixed-scale BigInt cross-board and subitem numeric aggregation (`SUM`, `AVG`, `MIN`, `MAX`, `COUNT`, `COMPLETION_PCT`, `WEIGHTED_AVG`) with native monday Sidekick skill (`boardRollupSkill`), strict non-PII column allowlist, and formula-safe CSV/JSON audit export. [Interactive Demo](https://datadock-labs.github.io/apps/monday-board-rollup/demo.html). *(Submitted for public monday.com Marketplace review; shareable install link live on docs page.)*
+- [Relative-Date Subitem Templates for monday.com (monday code EU)](https://datadock-labs.github.io/apps/monday-subitem-templates/): Deterministic pre/post-anchor business-day scheduling with custom weekends, ISO holiday skipping, Kahn DAG cycle validation, dry-run GraphQL preview, and native monday Sidekick skill (`subitemTemplatesSkill`). [Interactive Demo](https://datadock-labs.github.io/apps/monday-subitem-templates/demo.html). *(Submitted for public monday.com Marketplace review; shareable install link live on docs page.)*
+- [Table Totals & CSV Export (Google Workspace Marketplace)](https://workspace.google.com/marketplace/app/table_totals_csv_export/374395998091): Deterministic Google Docs table sum, average, and RFC 4180 CSV export add-on using minimal non-sensitive scopes. [Docs](https://datadock-labs.github.io/apps/table-totals/).
+- [Tidy Screenshot (Chrome, Edge & Firefox)](https://datadock-labs.github.io/tidy-screenshot/): Clean, privacy-first browser screenshot extension in 18 languages with zero tracking.
+
+## Documentation, Legal & Support
+
+- [DataDock Labs Home](https://datadock-labs.github.io/): Product directory and architecture overview.
+- [Search Tables Documentation & Connect Migration Guide](https://datadock-labs.github.io/search-tables/): Documentation for our Confluence Forge app *(currently in Atlassian Marketplace review)* and [Connect EOL Migration Guide](https://datadock-labs.github.io/search-tables/migrate-from-connect.html).
+- [Terms of Service](https://datadock-labs.github.io/terms.html): Publisher terms, stateless architecture notice, 2-business-day support SLA, and 30-day advance pricing notice commitment.
+- [Support & Contact](https://datadock-labs.github.io/support.html): Technical support (`datadocklabs@gmail.com`) and links to every per-product Privacy Policy.
