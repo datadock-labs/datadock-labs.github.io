@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DataDock Labs</title>
-<meta name="description" content="DataDock Labs builds small, privacy-friendly tools: the Tidy Screenshot browser extension, Google Docs add-ons, Apify actors and apps for Atlassian Confluence.">
+<meta name="description" content="DataDock Labs builds deterministic, zero-egress B2B compliance, audit, governance, and developer-safety tools for JetBrains IDEs, VS Code, GitHub Actions, monday.com, Atlassian Cloud, and modern browsers.">
 <link rel="icon" href="/assets/datadock.png">
 <style>
 :root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--card:#fff;--bg:#f8fafc;--a:#0f766e;--b:#4338ca}
@@ -37,7 +37,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 <header>
   <div class="wrap">
     <div class="brand"><img src="/assets/datadock.png" alt=""><span>DataDock Labs</span></div>
-    <p>Small, privacy-friendly tools that remove busywork: cleaner screenshots, reliable data automation and better search for teams.</p>
+    <p>Deterministic, zero-egress compliance, audit, governance, and developer-safety tools across JetBrains IDEs, VS Code, GitHub Marketplace, monday.com, Atlassian Cloud, and modern browsers.</p>
   </div>
 </header>
 <main class="wrap">
@@ -69,28 +69,82 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
       <div class="links"><a href="https://apify.com/datadock-labs/google-sheets-sync">Open on Apify</a></div>
     </article>
     <article class="card">
+      <h2>Cert &amp; Config Inspector</h2>
+      <span class="tag">JetBrains Marketplace · Free</span>
+      <p>100% offline X.509 certificate, JKS/PKCS12 keystore, and Spring/K8s/Docker/Nginx compliance inspector with SARIF 2.1.0, JSON, and CSV exports.</p>
+      <div class="links"><a href="https://plugins.jetbrains.com/plugin/37715-cert--config-inspector">JetBrains Marketplace</a><a href="/privacy/cert-config-inspector.html">Privacy policy</a><a href="/license-mit.html">MIT License</a></div>
+    </article>
+    <article class="card">
+      <h2>SQL &amp; Migration Safety Guard</h2>
+      <span class="tag">JetBrains Marketplace · Free</span>
+      <p>Deterministic offline SQL, Flyway, and Liquibase destructive-migration &amp; schema-safety guard for IntelliJ IDEA and DataGrip.</p>
+      <div class="links"><a href="https://plugins.jetbrains.com/plugin/37716-sql--migration-safety-guard">JetBrains Marketplace</a><a href="/privacy/sql-migration-guard.html">Privacy policy</a><a href="/license-mit.html">MIT License</a></div>
+    </article>
+    <article class="card">
+      <h2>EU CRA SBOM &amp; License Auditor</h2>
+      <span class="tag">JetBrains Marketplace · Free</span>
+      <p>Offline EU Cyber Resilience Act (CRA) CycloneDX 1.6 / SPDX 2.3 SBOM generator, copyleft license auditor, and AI-slopsquatting guard for 6 ecosystems.</p>
+      <div class="links"><a href="https://plugins.jetbrains.com/plugin/37727-eu-cra-sbom--license-auditor">JetBrains Marketplace</a><a href="/privacy/cra-sbom-auditor.html">Privacy policy</a><a href="/license-mit.html">MIT License</a></div>
+    </article>
+    <article class="card">
+      <h2>API Contract &amp; OWASP Guard</h2>
+      <span class="tag">JetBrains Marketplace · Free</span>
+      <p>Offline OpenAPI, Swagger 2.0, AsyncAPI, and Protobuf breaking-change diff engine &amp; OWASP API Top 10 (2023) static auditor.</p>
+      <div class="links"><a href="https://plugins.jetbrains.com/plugin/37728-api-contract--owasp-guard">JetBrains Marketplace</a><a href="/privacy/api-contract-guard.html">Privacy policy</a><a href="/license-mit.html">MIT License</a></div>
+    </article>
+    <article class="card">
+      <h2>AI-Agent Safety Rail &amp; MCP</h2>
+      <span class="tag">VS Code Marketplace · MIT</span>
+      <p>Zero-dependency local VS Code extension and <code>stdio</code> MCP server enforcing unified <code>.datadock-policy.json</code> safety rails for AI coding agents.</p>
+      <div class="links"><a href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.ai-agent-safety-rail">VS Code Marketplace</a><a href="https://github.com/datadock-labs/ai-agent-safety-rail">Source code</a><a href="/privacy/ai-agent-safety-rail.html">Privacy policy</a></div>
+    </article>
+    <article class="card">
       <h2>AI-PR &amp; Shift-Left Policy Gate</h2>
       <span class="tag">GitHub Action · MIT</span>
       <p>Deterministic zero-egress CI/CD policy gate for AI-assisted pull requests: 10 security and hygiene rules with SARIF 2.1.0, JSON, and PR summary output.</p>
       <div class="links"><a href="https://github.com/marketplace/actions/ai-pr-shift-left-policy-gate">GitHub Marketplace</a><a href="https://github.com/datadock-labs/ai-pr-policy-gate">Source code</a></div>
     </article>
     <article class="card">
+      <h2>EU CRA SBOM Supply-Chain Gate</h2>
+      <span class="tag">GitHub Action · MIT</span>
+      <p>Zero-dependency <code>node24</code> GitHub Action generating CycloneDX 1.6 / SPDX 2.3 SBOMs, flagging copyleft licenses, and detecting AI-slopsquatting packages.</p>
+      <div class="links"><a href="https://github.com/marketplace/actions/eu-cra-sbom-supply-chain-policy-gate">GitHub Marketplace</a><a href="https://github.com/datadock-labs/cra-sbom-supply-gate">Source code</a></div>
+    </article>
+    <article class="card">
+      <h2>API Contract &amp; IaC Blast Gate</h2>
+      <span class="tag">GitHub Action · MIT</span>
+      <p>Zero-dependency <code>node24</code> GitHub Action catching breaking OpenAPI/Protobuf changes, OWASP API risks, and destructive Terraform/Kubernetes/Docker blasts.</p>
+      <div class="links"><a href="https://github.com/marketplace/actions/api-contract-diff-iac-blast-radius-gate">GitHub Marketplace</a><a href="https://github.com/datadock-labs/api-iac-blast-gate">Source code</a></div>
+    </article>
+    <article class="card">
       <h2>QA Evidence Packager</h2>
       <span class="tag">Browser extension</span>
       <p>One-click 100% local bug and audit bundles (DOM, console errors, Resource Timing, a11y checks) with default-ON PII redaction and Jira/GitHub/JSON export.</p>
-      <div class="links"><a href="https://microsoftedge.microsoft.com/addons/detail/gcknphehgiifllighociemacnmgfdalm">Add to Edge</a><a href="/privacy/qa-evidence-packager.html">Privacy policy</a><a href="/support.html">Support</a></div>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/qa-evidence-packager-%E2%80%94-lo/dnkeinkjaghejhlgmplibedhahgenknp">Add to Chrome</a><a href="https://microsoftedge.microsoft.com/addons/detail/gcknphehgiifllighociemacnmgfdalm">Add to Edge</a><a href="/privacy/qa-evidence-packager.html">Privacy policy</a><a href="/support.html">Support</a></div>
     </article>
     <article class="card">
       <h2>Board Rollup &amp; Subitem Totals</h2>
       <span class="tag">monday.com app</span>
       <p>Zero-PII cross-board and subitem numeric aggregation (SUM, AVG, MIN, MAX, COUNT, COMPLETION_PCT, WEIGHTED_AVG) with BigInt precision and monday Sidekick support.</p>
-      <div class="links"><a href="/apps/monday-board-rollup/">Documentation</a><a href="https://auth.monday.com/oauth2/authorize?client_id=730521d2c57dae0714bb7ef74489112f&amp;response_type=install">Add to monday.com</a><a href="/privacy/monday-board-rollup.html">Privacy policy</a></div>
+      <div class="links"><a href="/apps/monday-board-rollup/">Documentation</a><a href="/apps/monday-board-rollup/demo.html">Demo</a><a href="https://auth.monday.com/oauth2/authorize?client_id=730521d2c57dae0714bb7ef74489112f&amp;response_type=install">Add to monday.com</a><a href="/privacy/monday-board-rollup.html">Privacy policy</a></div>
     </article>
     <article class="card">
       <h2>Relative-Date Subitem Templates</h2>
       <span class="tag">monday.com app</span>
       <p>Deterministic business-day subitem scheduling with pre/post anchor offsets, holiday skipping, DAG dependency cycle protection, and monday Sidekick support.</p>
-      <div class="links"><a href="/apps/monday-subitem-templates/">Documentation</a><a href="https://auth.monday.com/oauth2/authorize?client_id=a5703234ce446a56e066eecb86af1319&amp;response_type=install">Add to monday.com</a><a href="/privacy/monday-subitem-templates.html">Privacy policy</a></div>
+      <div class="links"><a href="/apps/monday-subitem-templates/">Documentation</a><a href="/apps/monday-subitem-templates/demo.html">Demo</a><a href="https://auth.monday.com/oauth2/authorize?client_id=a5703234ce446a56e066eecb86af1319&amp;response_type=install">Add to monday.com</a><a href="/privacy/monday-subitem-templates.html">Privacy policy</a></div>
+    </article>
+    <article class="card">
+      <h2>Multi-Step Approval &amp; Audit Trail</h2>
+      <span class="tag">monday.com app</span>
+      <p>Stateless sequential and N-of-M quorum approval workflows with Segregation of Duties (SoD), SHA-256 tamper-evident evidence chain, and monday Sidekick support.</p>
+      <div class="links"><a href="/apps/monday-approval-audit/">Documentation</a><a href="/apps/monday-approval-audit/demo.html">Demo</a><a href="https://auth.monday.com/oauth2/authorize?client_id=f8fac3930812aeaf73adf2fd1e6c5e66&amp;response_type=install">Add to monday.com</a><a href="/privacy/monday-approval-audit.html">Privacy policy</a></div>
+    </article>
+    <article class="card">
+      <h2>SLA Timer &amp; Budget Variance Guard</h2>
+      <span class="tag">monday.com app</span>
+      <p>Stateless UTC business-hours SLA clocks with customer-wait pauses, L1&ndash;L3 escalations, exact BigInt budget variance tracking, and monday Sidekick support.</p>
+      <div class="links"><a href="/apps/monday-sla-budget-guard/">Documentation</a><a href="/apps/monday-sla-budget-guard/demo.html">Demo</a><a href="https://auth.monday.com/oauth2/authorize?client_id=bf535a95aadd040a0919ac1f9d2b74cc&amp;response_type=install">Add to monday.com</a><a href="/privacy/monday-sla-budget-guard.html">Privacy policy</a></div>
     </article>
     <article class="card">
       <h2>Search Tables for Confluence</h2>

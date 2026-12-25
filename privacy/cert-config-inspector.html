@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cert &amp; Config Inspector · Privacy Policy · DataDock Labs</title>
+<meta name="description" content="Privacy policy for Cert & Config Inspector for JetBrains IDEs by DataDock Labs: 100% offline execution with zero external egress, zero telemetry, and redacted credentials.">
+<link rel="canonical" href="https://datadock-labs.github.io/privacy/cert-config-inspector.html">
+<style>body{max-width:740px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a}h1{font-size:28px}h2{font-size:19px;margin-top:26px}nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}.note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin:16px 0}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<nav><a href="/">&larr; DataDock Labs</a><a href="/support.html">Support</a><a href="https://plugins.jetbrains.com/plugin/37715-cert--config-inspector">JetBrains Marketplace</a></nav>
+<h1>Cert &amp; Config Inspector &ndash; Privacy Policy</h1>
+<p>Last updated: December 25, 2026 &middot; Publisher: DataDock Labs &middot; Contact: <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a></p>
+<div class="note"><strong>Summary:</strong> Cert &amp; Config Inspector runs <strong>100% locally inside your JetBrains IDE (Run on IDE)</strong> with zero external network egress, zero analytics/telemetry, and automatic secret redaction.</div>
+<h2>1. Offline Execution &amp; Zero Data Collection</h2>
+<p>All X.509 certificate, PEM/DER/JKS/PKCS12 keystore, and configuration compliance checks (Spring, <code>.env</code>, Docker Compose, Kubernetes, Nginx) execute exclusively on your local machine using standard JDK APIs. The plugin never reads private key material and never transmits certificates, configuration files, or audit results to DataDock Labs or any third party.</p>
+<h2>2. Credential Redaction</h2>
+<p>Any detected hardcoded password or weak default keystore password is always masked as <code>[REDACTED]</code> in IDE diagnostics and exported SARIF 2.1.0, JSON, and CSV reports.</p>
+<h2>3. Contact</h2>
+<p>For privacy or security questions, email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a> (response within 72 hours).</p>
+</body>
+</html>
