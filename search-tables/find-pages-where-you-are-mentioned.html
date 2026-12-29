@@ -6,7 +6,7 @@
 <meta name="description" content="Confluence Cloud has no built-in list of the pages and comments that @mention you. One CQL query, mention = currentUser(), gives you that list as a live table on a page.">
 <link rel="canonical" href="https://datadock-labs.github.io/search-tables/find-pages-where-you-are-mentioned.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to list every Confluence page where you are @mentioned","about":"Confluence Cloud search, CQL, mentions","inLanguage":"en","author":{"@type":"Organization","name":"DataDock Labs","url":"https://datadock-labs.github.io/"},"dateModified":"2026-11-16","mainEntityOfPage":"https://datadock-labs.github.io/search-tables/find-pages-where-you-are-mentioned.html"}</script>
-<link rel="icon" href="/assets/datadock.png">
+<link rel="icon" href="/assets/icons/search-tables.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 </head>
@@ -28,7 +28,7 @@
 <main id="main" class="dd-doc-main">
 <nav class="dd-subnav"><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
 <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Search Tables · Confluence Cloud Guide</span>
-<h1>How to list every Confluence page where you are @mentioned</h1>
+<div class="dd-doc-head"><img class="dd-doc-icon" src="/assets/icons/search-tables.png" width="44" height="44" alt=""><h1>How to list every Confluence page where you are @mentioned</h1></div>
 <p><b>Short answer:</b> Confluence Cloud has no page or macro that lists everything that mentions you, but its search language can find it. The CQL query <code>mention = currentUser()</code> returns every page, blog post and comment that @mentions the person running the search. Put that query in a <a href="/search-tables/">Search Tables</a> macro and each reader of the page sees their own list of mentions, newest first.</p>
 <p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
 

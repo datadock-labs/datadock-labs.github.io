@@ -71,8 +71,23 @@
   border-radius: var(--radius-sm);
   padding: 12px 14px;
   display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.policy-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.policy-body {
+  display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
+  min-width: 0;
 }
 .policy-item[hidden] { display: none; }
 .policy-item a { font-weight: 600; font-size: 14.5px; text-decoration: none; }
@@ -158,87 +173,87 @@
     <div class="policy-group">
       <h3>VS Code, Open VSX &amp; stdio MCP (10)</h3>
       <ul class="policy-list">
-        <li class="policy-item"><a href="/privacy/ai-agent-safety-rail.html">AI-Agent Safety Rail &amp; Policy Workbench</a><span>100% local IDE &amp; stdio MCP · zero telemetry</span></li>
-        <li class="policy-item"><a href="/privacy/vscode-cra-sbom-auditor.html">EU CRA SBOM &amp; OSS License Auditor (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero telemetry</span></li>
-        <li class="policy-item"><a href="/privacy/vscode-cert-tls-inspector.html">Cert &amp; TLS SC-081v3 Config Inspector (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero telemetry</span></li>
-        <li class="policy-item"><a href="/privacy/vscode-iac-finops-guard.html">IaC &amp; Cloud FinOps Security Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/vscode-sql-migration-guard.html">SQL &amp; Migration Safety Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/vscode-api-contract-guard.html">API Contract &amp; OWASP API Top 10 Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/vscode-cicd-mcp-guard.html">CI/CD Supply-Chain &amp; MCP Security Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/vscode-eaa-wcag-auditor.html">EAA (EN 301 549) &amp; WCAG 2.2 Accessibility Auditor (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/vscode-event-schema-guard.html">Event Schema Evolution Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/vscode-gdpr-pii-auditor.html">GDPR / HIPAA / SOC 2 PII &amp; Data-Residency Auditor (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-ai-agent-safety-rail.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/ai-agent-safety-rail.html">AI-Agent Safety Rail &amp; Policy Workbench</a><span>100% local IDE &amp; stdio MCP · zero telemetry</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-cra-sbom-auditor.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/vscode-cra-sbom-auditor.html">EU CRA SBOM &amp; OSS License Auditor (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero telemetry</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-cert-tls-inspector.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/vscode-cert-tls-inspector.html">Cert &amp; TLS SC-081v3 Config Inspector (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero telemetry</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-iac-finops-guard.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/vscode-iac-finops-guard.html">IaC &amp; Cloud FinOps Security Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-sql-migration-guard.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/vscode-sql-migration-guard.html">SQL &amp; Migration Safety Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-api-contract-guard.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/vscode-api-contract-guard.html">API Contract &amp; OWASP API Top 10 Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-cicd-mcp-guard.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/vscode-cicd-mcp-guard.html">CI/CD Supply-Chain &amp; MCP Security Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-eaa-wcag-auditor.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/vscode-eaa-wcag-auditor.html">EAA (EN 301 549) &amp; WCAG 2.2 Accessibility Auditor (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-event-schema-guard.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/vscode-event-schema-guard.html">Event Schema Evolution Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/vscode-gdpr-pii-auditor.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/vscode-gdpr-pii-auditor.html">GDPR / HIPAA / SOC 2 PII &amp; Data-Residency Auditor (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></div></li>
       </ul>
     </div>
 
     <div class="policy-group">
       <h3>JetBrains Marketplace (11)</h3>
       <ul class="policy-list">
-        <li class="policy-item"><a href="/privacy/cert-config-inspector.html">Cert &amp; Config Inspector</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/sql-migration-guard.html">SQL &amp; Migration Safety Guard</a><span>100% offline JetBrains &amp; DataGrip · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/cra-sbom-auditor.html">EU CRA SBOM &amp; License Auditor</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/api-contract-guard.html">API Contract &amp; OWASP Guard</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/jetbrains-iac-finops-guard.html">IaC &amp; Cloud FinOps Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/jetbrains-cicd-mcp-guard.html">CI/CD &amp; MCP Supply-Chain Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/jetbrains-gdpr-pii-auditor.html">GDPR, HIPAA &amp; SOC 2 PII &amp; Data-Residency Auditor (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/jetbrains-event-schema-guard.html">Event Schema Evolution Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/jetbrains-eu-ai-act-llm-guard.html">EU AI Act &amp; LLM-SDK Security Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/jetbrains-eaa-wcag-auditor.html">EAA (EN 301 549) &amp; WCAG 2.2 Accessibility Auditor (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/jetbrains-orm-db-perf-guard.html">ORM &amp; Database Performance Anti-Pattern Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-cert-config-inspector.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/cert-config-inspector.html">Cert &amp; Config Inspector</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-sql-migration-guard.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/sql-migration-guard.html">SQL &amp; Migration Safety Guard</a><span>100% offline JetBrains &amp; DataGrip · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-cra-sbom-auditor.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/cra-sbom-auditor.html">EU CRA SBOM &amp; License Auditor</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-api-contract-guard.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/api-contract-guard.html">API Contract &amp; OWASP Guard</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-iac-finops-guard.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/jetbrains-iac-finops-guard.html">IaC &amp; Cloud FinOps Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-cicd-mcp-guard.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/jetbrains-cicd-mcp-guard.html">CI/CD &amp; MCP Supply-Chain Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-gdpr-pii-auditor.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/jetbrains-gdpr-pii-auditor.html">GDPR, HIPAA &amp; SOC 2 PII &amp; Data-Residency Auditor (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-event-schema-guard.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/jetbrains-event-schema-guard.html">Event Schema Evolution Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-eu-ai-act-llm-guard.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/jetbrains-eu-ai-act-llm-guard.html">EU AI Act &amp; LLM-SDK Security Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-eaa-wcag-auditor.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/jetbrains-eaa-wcag-auditor.html">EAA (EN 301 549) &amp; WCAG 2.2 Accessibility Auditor (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jetbrains-orm-db-perf-guard.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/jetbrains-orm-db-perf-guard.html">ORM &amp; Database Performance Anti-Pattern Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></div></li>
       </ul>
     </div>
 
     <div class="policy-group">
       <h3>Atlassian Cloud Forge — Jira, Confluence &amp; Bitbucket (11)</h3>
       <ul class="policy-list">
-        <li class="policy-item"><a href="/search-tables/privacy.html">Search Tables for Confluence</a><span>Runs on Atlassian · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/team-trophies.html">Team Trophies &amp; Badges for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/role-time-estimation.html">Role Time &amp; Estimation for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/compliance-audit-trail.html">Compliance &amp; SLA Audit for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/bitbucket-merge-gate.html">Bitbucket Merge Gate &amp; AI-PR Policy Guard</a><span>Runs on Atlassian · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/confluence-doc-control.html">Document Control &amp; Rovo Guard for Confluence</a><span>Runs on Atlassian · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/jira-release-gate.html">Release Readiness Gate &amp; Freeze Audit for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/ai-act-dora-register.html">EU AI Act, DORA &amp; NIS2 Register for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/policy-ack-audit.html">Policy Acknowledgement &amp; Re-Attestation Audit for Confluence</a><span>Runs on Atlassian · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/bitbucket-cra-sbom-gate.html">EU CRA SBOM &amp; OSS License Merge Gate for Bitbucket Cloud</a><span>Runs on Atlassian Forge · zero external egress</span></li>
-        <li class="policy-item"><a href="/privacy/confluence-glossary-rovo.html">Controlled Glossary &amp; Rovo Dictionary for Confluence</a><span>Runs on Atlassian Forge · zero external egress</span></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/search-tables.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/search-tables/privacy.html">Search Tables for Confluence</a><span>Runs on Atlassian · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/team-trophies.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/team-trophies.html">Team Trophies &amp; Badges for Jira</a><span>Runs on Atlassian · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/role-time-estimation.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/role-time-estimation.html">Role Time &amp; Estimation for Jira</a><span>Runs on Atlassian · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/compliance-audit-trail.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/compliance-audit-trail.html">Compliance &amp; SLA Audit for Jira</a><span>Runs on Atlassian · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/bitbucket-merge-gate.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/bitbucket-merge-gate.html">Bitbucket Merge Gate &amp; AI-PR Policy Guard</a><span>Runs on Atlassian · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/confluence-doc-control.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/confluence-doc-control.html">Document Control &amp; Rovo Guard for Confluence</a><span>Runs on Atlassian · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/jira-release-gate.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/jira-release-gate.html">Release Readiness Gate &amp; Freeze Audit for Jira</a><span>Runs on Atlassian · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/ai-act-dora-register.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/ai-act-dora-register.html">EU AI Act, DORA &amp; NIS2 Register for Jira</a><span>Runs on Atlassian · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/policy-ack-audit.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/policy-ack-audit.html">Policy Acknowledgement &amp; Re-Attestation Audit for Confluence</a><span>Runs on Atlassian · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/bitbucket-cra-sbom-gate.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/bitbucket-cra-sbom-gate.html">EU CRA SBOM &amp; OSS License Merge Gate for Bitbucket Cloud</a><span>Runs on Atlassian Forge · zero external egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/confluence-glossary-rovo.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/confluence-glossary-rovo.html">Controlled Glossary &amp; Rovo Dictionary for Confluence</a><span>Runs on Atlassian Forge · zero external egress</span></div></li>
       </ul>
     </div>
 
     <div class="policy-group">
       <h3>Azure DevOps &amp; GitHub Actions (8)</h3>
       <ul class="policy-list">
-        <li class="policy-item"><a href="/privacy/azure-devsecops-cra-gate.html">DevSecOps &amp; EU CRA Compliance Gate for Azure Pipelines</a><span>runner-local execution · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/azure-sql-migration-gate.html">SQL &amp; DB Migration Safety Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/azure-api-event-schema-gate.html">API &amp; Event Schema Breaking-Change Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/azure-cert-tls-gate.html">X.509 &amp; TLS SC-081v3 Compliance Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/azure-gdpr-pii-gate.html">GDPR / HIPAA / SOC 2 PII Compliance Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/github-sql-migration-gate.html">SQL &amp; DB Migration Safety Gate (GitHub Action)</a><span>zero-dep node24 runner-local · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/github-cert-tls-gate.html">X.509 &amp; TLS SC-081v3 Compliance Gate (GitHub Action)</a><span>zero-dep node24 runner-local · zero egress</span></li>
-        <li class="policy-item"><a href="/privacy/github-event-schema-gate.html">Event Schema Breaking-Change Gate (GitHub Action)</a><span>zero-dep node24 runner-local · zero egress</span></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/azure-devsecops-cra-gate.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/azure-devsecops-cra-gate.html">DevSecOps &amp; EU CRA Compliance Gate for Azure Pipelines</a><span>runner-local execution · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/azure-sql-migration-gate.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/azure-sql-migration-gate.html">SQL &amp; DB Migration Safety Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/azure-api-event-schema-gate.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/azure-api-event-schema-gate.html">API &amp; Event Schema Breaking-Change Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/azure-cert-tls-gate.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/azure-cert-tls-gate.html">X.509 &amp; TLS SC-081v3 Compliance Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/azure-gdpr-pii-gate.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/azure-gdpr-pii-gate.html">GDPR / HIPAA / SOC 2 PII Compliance Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/github-sql-migration-gate.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/github-sql-migration-gate.html">SQL &amp; DB Migration Safety Gate (GitHub Action)</a><span>zero-dep node24 runner-local · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/github-cert-tls-gate.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/github-cert-tls-gate.html">X.509 &amp; TLS SC-081v3 Compliance Gate (GitHub Action)</a><span>zero-dep node24 runner-local · zero egress</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/github-event-schema-gate.svg" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/github-event-schema-gate.html">Event Schema Breaking-Change Gate (GitHub Action)</a><span>zero-dep node24 runner-local · zero egress</span></div></li>
       </ul>
     </div>
 
     <div class="policy-group">
       <h3>monday.com Apps (4)</h3>
       <ul class="policy-list">
-        <li class="policy-item"><a href="/privacy/monday-board-rollup.html">Board Rollup &amp; Subitem Totals for monday.com</a><span>stateless monday code EU · zero PII</span></li>
-        <li class="policy-item"><a href="/privacy/monday-subitem-templates.html">Relative-Date Subitem Templates for monday.com</a><span>stateless monday code EU · zero PII</span></li>
-        <li class="policy-item"><a href="/privacy/monday-approval-audit.html">Multi-Step Approval &amp; Audit Trail for monday.com</a><span>stateless · SHA-256 chain · zero PII</span></li>
-        <li class="policy-item"><a href="/privacy/monday-sla-budget-guard.html">SLA Timer &amp; Budget Variance Guard for monday.com</a><span>stateless · BigInt math · zero PII</span></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/monday-board-rollup.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/monday-board-rollup.html">Board Rollup &amp; Subitem Totals for monday.com</a><span>stateless monday code EU · zero PII</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/monday-subitem-templates.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/monday-subitem-templates.html">Relative-Date Subitem Templates for monday.com</a><span>stateless monday code EU · zero PII</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/monday-approval-audit.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/monday-approval-audit.html">Multi-Step Approval &amp; Audit Trail for monday.com</a><span>stateless · SHA-256 chain · zero PII</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/monday-sla-budget-guard.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/monday-sla-budget-guard.html">SLA Timer &amp; Budget Variance Guard for monday.com</a><span>stateless · BigInt math · zero PII</span></div></li>
       </ul>
     </div>
 
     <div class="policy-group">
       <h3>Browsers, Workspace &amp; Mobile (7)</h3>
       <ul class="policy-list">
-        <li class="policy-item"><a href="/privacy/qa-evidence-packager.html">QA Evidence Packager</a><span>100% local browser extension · default-ON PII redaction</span></li>
-        <li class="policy-item"><a href="/privacy/shadow-ai-prompt-dlp.html">Shadow-AI &amp; Prompt PII/Secret DLP Guard</a><span>100% local browser extension · zero server</span></li>
-        <li class="policy-item"><a href="/privacy/eaa-wcag-evidence-auditor.html">EAA &amp; WCAG 2.1&ndash;2.2 AA Evidence Auditor</a><span>100% local browser extension · SHA-256 evidence</span></li>
-        <li class="policy-item"><a href="/privacy/tidy-screenshot.html">Tidy Screenshot</a><span>100% local browser extension · zero analytics</span></li>
-        <li class="policy-item"><a href="/apps/table-totals/privacy.html">Table Totals &amp; CSV Export (Google Workspace)</a><span>minimal non-sensitive Docs/Drive scopes · zero server</span></li>
-        <li class="policy-item"><a href="/privacy/card-score-pad.html">Card Score Pad (Android)</a><span>mobile privacy disclosure</span></li>
-        <li class="policy-item"><a href="/privacy/cepizi.html">Cepizi (Android)</a><span>offline budget ledger · zero tracking</span></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/qa-evidence-packager.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/qa-evidence-packager.html">QA Evidence Packager</a><span>100% local browser extension · default-ON PII redaction</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/shadow-ai-prompt-dlp.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/shadow-ai-prompt-dlp.html">Shadow-AI &amp; Prompt PII/Secret DLP Guard</a><span>100% local browser extension · zero server</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/eaa-wcag-evidence-auditor.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/eaa-wcag-evidence-auditor.html">EAA &amp; WCAG 2.1&ndash;2.2 AA Evidence Auditor</a><span>100% local browser extension · SHA-256 evidence</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/tidy-screenshot.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/tidy-screenshot.html">Tidy Screenshot</a><span>100% local browser extension · zero analytics</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/apps/table-totals/icon-48.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/apps/table-totals/privacy.html">Table Totals &amp; CSV Export (Google Workspace)</a><span>minimal non-sensitive Docs/Drive scopes · zero server</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/card-score-pad.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/card-score-pad.html">Card Score Pad (Android)</a><span>mobile privacy disclosure</span></div></li>
+        <li class="policy-item"><img class="policy-icon" src="/assets/icons/cepizi.png" width="32" height="32" loading="lazy" alt=""><div class="policy-body"><a href="/privacy/cepizi.html">Cepizi (Android)</a><span>offline budget ledger · zero tracking</span></div></li>
       </ul>
     </div>
   </section>

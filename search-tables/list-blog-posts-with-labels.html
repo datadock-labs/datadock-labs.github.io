@@ -6,7 +6,7 @@
 <meta name="description" content="The Confluence Blog Posts macro shows post excerpts, not a compact list with labels. A CQL query with type = blogpost gives a table of a space&#x27;s blog posts with author, date and labels, and a CSV export.">
 <link rel="canonical" href="https://datadock-labs.github.io/search-tables/list-blog-posts-with-labels.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to list the blog posts of a space with their labels", "about": "Confluence Cloud blog posts, labels, CQL", "inLanguage": "en", "author": {"@type": "Organization", "name": "DataDock Labs", "url": "https://datadock-labs.github.io/"}, "dateModified": "2026-12-09", "mainEntityOfPage": "https://datadock-labs.github.io/search-tables/list-blog-posts-with-labels.html"}</script>
-<link rel="icon" href="/assets/datadock.png">
+<link rel="icon" href="/assets/icons/search-tables.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 </head>
@@ -28,7 +28,7 @@
 <main id="main" class="dd-doc-main">
 <nav class="dd-subnav"><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
 <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Search Tables · Confluence Cloud Guide</span>
-<h1>How to list the blog posts of a space with their labels</h1>
+<div class="dd-doc-head"><img class="dd-doc-icon" src="/assets/icons/search-tables.png" width="44" height="44" alt=""><h1>How to list the blog posts of a space with their labels</h1></div>
 <p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
 <p><b>Short answer:</b> Use CQL <code>type = blogpost AND space = "ENG" ORDER BY created DESC</code>. In a <a href="/search-tables/">Search Tables</a> macro this becomes a table with one row per blog post and a <b>Labels</b> column, so you can see at a glance which posts are release notes, team news and so on. The list can be exported to CSV.</p>
 

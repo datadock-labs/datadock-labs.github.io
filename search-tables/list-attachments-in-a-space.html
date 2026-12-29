@@ -6,7 +6,7 @@
 <meta name="description" content="Confluence Cloud lists a space&#x27;s attachments in space settings, for space admins. A CQL query with type = attachment gives any user a table of the files they can see, with who uploaded them and when, and a CSV export.">
 <link rel="canonical" href="https://datadock-labs.github.io/search-tables/list-attachments-in-a-space.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to list all attachments in a Confluence space", "about": "Confluence Cloud attachments, CQL", "inLanguage": "en", "author": {"@type": "Organization", "name": "DataDock Labs", "url": "https://datadock-labs.github.io/"}, "dateModified": "2026-11-23", "mainEntityOfPage": "https://datadock-labs.github.io/search-tables/list-attachments-in-a-space.html"}</script>
-<link rel="icon" href="/assets/datadock.png">
+<link rel="icon" href="/assets/icons/search-tables.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 </head>
@@ -28,7 +28,7 @@
 <main id="main" class="dd-doc-main">
 <nav class="dd-subnav"><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
 <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Search Tables · Confluence Cloud Guide</span>
-<h1>How to list all attachments in a Confluence space</h1>
+<div class="dd-doc-head"><img class="dd-doc-icon" src="/assets/icons/search-tables.png" width="44" height="44" alt=""><h1>How to list all attachments in a Confluence space</h1></div>
 <p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
 <p><b>Short answer:</b> In Confluence Cloud the full attachment list of a space sits in space settings, which only space admins can open. Any user can get the same kind of list with CQL: <code>type = attachment AND space = "ENG"</code>. In a <a href="/search-tables/">Search Tables</a> macro this becomes a table of files, with who uploaded them and when, that you can keep on a page and export to CSV.</p>
 

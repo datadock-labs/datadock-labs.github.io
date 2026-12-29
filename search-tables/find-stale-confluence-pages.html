@@ -6,7 +6,7 @@
 <meta name="description" content="Confluence Cloud has no built-in macro that lists outdated pages. One CQL query with lastmodified and now() does it: a table of stale pages, oldest first, with who last edited them, exported to CSV.">
 <link rel="canonical" href="https://datadock-labs.github.io/search-tables/find-stale-confluence-pages.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to find Confluence pages that have not been updated in a year", "about": "Confluence Cloud, stale content, CQL lastmodified", "inLanguage": "en", "author": {"@type": "Organization", "name": "DataDock Labs", "url": "https://datadock-labs.github.io/"}, "dateModified": "2026-11-23", "mainEntityOfPage": "https://datadock-labs.github.io/search-tables/find-stale-confluence-pages.html"}</script>
-<link rel="icon" href="/assets/datadock.png">
+<link rel="icon" href="/assets/icons/search-tables.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 </head>
@@ -28,7 +28,7 @@
 <main id="main" class="dd-doc-main">
 <nav class="dd-subnav"><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
 <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Search Tables · Confluence Cloud Guide</span>
-<h1>How to find Confluence pages that have not been updated in a year</h1>
+<div class="dd-doc-head"><img class="dd-doc-icon" src="/assets/icons/search-tables.png" width="44" height="44" alt=""><h1>How to find Confluence pages that have not been updated in a year</h1></div>
 <p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
 <p><b>Short answer:</b> CQL can do it with a relative date: <code>lastmodified &lt; now("-52w")</code> returns every page whose last edit is more than 52 weeks old. The built-in macros cannot show that list (Recently Updated only shows the newest changes), so put the query in a <a href="/search-tables/">Search Tables</a> macro: you get a live table of stale pages, oldest first, with the last editor next to each one, and a CSV for the clean-up.</p>
 

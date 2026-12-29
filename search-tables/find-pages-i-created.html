@@ -6,7 +6,7 @@
 <meta name="description" content="Confluence Cloud search can mix up pages you created with pages you only edited. CQL creator = currentUser() lists exactly the pages you created, and in a Search Tables macro each viewer sees their own list.">
 <link rel="canonical" href="https://datadock-labs.github.io/search-tables/find-pages-i-created.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to list all Confluence pages you created", "about": "Confluence Cloud, CQL creator, currentUser()", "inLanguage": "en", "author": {"@type": "Organization", "name": "DataDock Labs", "url": "https://datadock-labs.github.io/"}, "dateModified": "2026-11-23", "mainEntityOfPage": "https://datadock-labs.github.io/search-tables/find-pages-i-created.html"}</script>
-<link rel="icon" href="/assets/datadock.png">
+<link rel="icon" href="/assets/icons/search-tables.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 </head>
@@ -28,7 +28,7 @@
 <main id="main" class="dd-doc-main">
 <nav class="dd-subnav"><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
 <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Search Tables · Confluence Cloud Guide</span>
-<h1>How to list all Confluence pages you created</h1>
+<div class="dd-doc-head"><img class="dd-doc-icon" src="/assets/icons/search-tables.png" width="44" height="44" alt=""><h1>How to list all Confluence pages you created</h1></div>
 <p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
 <p><b>Short answer:</b> Use CQL: <code>type = page AND creator = currentUser()</code>. <code>creator</code> is the person who created the page; <code>contributor</code> is anyone who edited it, which is why some searches for "my pages" also return pages you only touched. In a <a href="/search-tables/">Search Tables</a> macro, <code>currentUser()</code> means <i>the person viewing the page</i>, so one table on a team page shows every reader their own pages.</p>
 

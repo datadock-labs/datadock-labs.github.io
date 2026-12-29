@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="8" fill="#0F172A"/>
+  <path d="M20 4.5L7.5 9.6V19.2C7.5 27.4 12.8 34.1 20 36.2C27.2 34.1 32.5 27.4 32.5 19.2V9.6L20 4.5Z" fill="#0F2942" stroke="#38BDF8" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M13.2 21.8C11.6 21.8 10.4 20.6 10.4 19.1C10.4 17.7 11.4 16.6 12.8 16.4C13.3 14.1 15.3 12.4 17.8 12.4C20.2 12.4 22.2 14 22.8 16.2C24.5 16.3 25.8 17.7 25.8 19.4C25.8 20.7 24.7 21.8 23.4 21.8H13.2Z" fill="#1E3A8A" stroke="#7DD3FC" stroke-width="1.2" stroke-linejoin="round" transform="translate(1.8 -1.2)"/>
+  <path d="M13.5 28.2L17.2 24.5L20.4 27.1L26.2 21.4" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.1 21.4H26.2V24.5" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28.3" cy="12.2" r="2.6" fill="#FBBF24"/>
+</svg>

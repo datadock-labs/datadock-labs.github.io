@@ -6,7 +6,7 @@
 <meta name="description" content="The Children Display macro shows page titles but not when or by whom they were last changed. CQL ancestor = &lt;page ID&gt; returns every page below a parent, at every level, as a table with Last modified and Modified by.">
 <link rel="canonical" href="https://datadock-labs.github.io/search-tables/list-descendant-pages-last-modified.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to list all pages under a Confluence page with their last modified date", "about": "Confluence Cloud page tree, CQL ancestor", "inLanguage": "en", "author": {"@type": "Organization", "name": "DataDock Labs", "url": "https://datadock-labs.github.io/"}, "dateModified": "2026-11-23", "mainEntityOfPage": "https://datadock-labs.github.io/search-tables/list-descendant-pages-last-modified.html"}</script>
-<link rel="icon" href="/assets/datadock.png">
+<link rel="icon" href="/assets/icons/search-tables.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 </head>
@@ -28,7 +28,7 @@
 <main id="main" class="dd-doc-main">
 <nav class="dd-subnav"><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
 <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Search Tables · Confluence Cloud Guide</span>
-<h1>How to list all pages under a Confluence page with their last modified date</h1>
+<div class="dd-doc-head"><img class="dd-doc-icon" src="/assets/icons/search-tables.png" width="44" height="44" alt=""><h1>How to list all pages under a Confluence page with their last modified date</h1></div>
 <p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
 <p><b>Short answer:</b> Use the CQL field <code>ancestor</code>: <code>type = page AND ancestor = 123456</code> returns every page below page 123456, children, grandchildren and deeper. The Children Display macro can sort by modification date but does not show the date or the editor. In a <a href="/search-tables/">Search Tables</a> macro you get the whole subtree as a table with <b>Last modified</b> and <b>Modified by</b> columns, and a CSV.</p>
 

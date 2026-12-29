@@ -6,7 +6,7 @@
 <meta name="description" content="Content by Label in Confluence Cloud always lists the page it sits on. With CQL, id != currentContent() removes the current page from a label list, so related pages show only the others.">
 <link rel="canonical" href="https://datadock-labs.github.io/search-tables/content-by-label-exclude-current-page.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to list pages with a label but leave out the current page","about":"Confluence Cloud labels, CQL, Content by Label","inLanguage":"en","author":{"@type":"Organization","name":"DataDock Labs","url":"https://datadock-labs.github.io/"},"dateModified":"2026-11-16","mainEntityOfPage":"https://datadock-labs.github.io/search-tables/content-by-label-exclude-current-page.html"}</script>
-<link rel="icon" href="/assets/datadock.png">
+<link rel="icon" href="/assets/icons/search-tables.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 </head>
@@ -28,7 +28,7 @@
 <main id="main" class="dd-doc-main">
 <nav class="dd-subnav"><a href="/">&larr; DataDock Labs</a><a href="/search-tables/">Documentation</a><a href="/search-tables/recipes.html">Recipes</a><a href="/search-tables/privacy.html">Privacy</a><a href="/search-tables/terms.html">Terms</a><a href="/support.html">Support</a></nav>
 <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Search Tables · Confluence Cloud Guide</span>
-<h1>How to list pages with a label but leave out the current page</h1>
+<div class="dd-doc-head"><img class="dd-doc-icon" src="/assets/icons/search-tables.png" width="44" height="44" alt=""><h1>How to list pages with a label but leave out the current page</h1></div>
 <p><b>Short answer:</b> add <code>AND id != currentContent()</code> to a label search. <code>currentContent()</code> means "the page this table is on", so a "related pages" list built from a label no longer shows the page you are already reading. The built-in Content by Label macro has no such option; in a <a href="/search-tables/">Search Tables</a> macro it is one extra condition in the CQL tab.</p>
 <p class="status">Search Tables is a new Confluence Cloud app and is coming soon to the Atlassian Marketplace (it is in Atlassian's review now). The steps below describe what the app does today.</p>
 
