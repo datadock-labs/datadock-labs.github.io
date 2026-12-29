@@ -104,4 +104,54 @@
   <url><loc>https://datadock-labs.github.io/privacy/github-event-schema-gate.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://datadock-labs.github.io/privacy/bitbucket-cra-sbom-gate.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://datadock-labs.github.io/privacy/confluence-glossary-rovo.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-eu-ai-act-aibom-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-gdpr-pii-residency-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-pqc-cbom-readiness-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-pci-dss-script-sri-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-eaa-wcag-a11y-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-dora-nis2-resilience-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-llm-sunset-finops-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-actions-supply-chain-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-agent-rules-trojan-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-orm-db-perf-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-bola-ssrf-oauth-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-runtime-ai-license-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-otel-cardinality-cost-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-webhook-hmac-money-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-ai-crawler-llms-txt-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/github-multi-tenant-rls-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-llm-retirement-finops-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-runtime-ai-license-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-ai-crawler-llms-txt-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-eu-ai-act-aibom-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-pci-dss-script-sri-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-pqc-cbom-crypto-inspector.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-dora-nis2-resilience-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-orm-db-perf-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-bola-ssrf-oauth-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-agent-rules-trojan-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-otel-cardinality-cost-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/vscode-webhook-rls-isolation-guard.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/bitbucket-sql-migration-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/bitbucket-api-event-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/bitbucket-pii-residency-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/bitbucket-iac-tls-finops-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/jira-access-review-sod.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/confluence-pii-rovo-dlp.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/jira-jml-offboarding-hub.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/jira-dora-vendor-roi.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/azure-bicep-entra-rbac-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/azure-dotnet-nuget-efcore-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/azure-pqc-cbom-readiness-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/azure-eu-ai-act-openai-gate.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/apify-tls-sc081v3-pqc-auditor.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/apify-pci-dss-script-sri-auditor.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/apify-ai-crawler-llms-txt-auditor.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/apify-email-domain-auth-auditor.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/apify-tech-stack-dora-subprocessor.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/apify-eaa-wcag-static-auditor.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/apify-gdpr-preconsent-cookie-auditor.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/apify-sbom-vex-slopsquat-verifier.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/pci-dss-script-sri-browser-auditor.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://datadock-labs.github.io/privacy/sso-saml-jwt-cors-inspector.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
