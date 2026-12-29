@@ -3,83 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support · DataDock Labs</title>
-<meta name="description" content="Support for DataDock Labs products: how to contact us, plus common questions about Tidy Screenshot, Table Totals & CSV Export and our Apify actors.">
+<title>Support &amp; Privacy Directory · DataDock Labs</title>
+<meta name="description" content="Support SLA, common questions, and complete directory of per-product privacy policies and security disclosures for all DataDock Labs tools.">
+<link rel="canonical" href="https://datadock-labs.github.io/support.html">
 <link rel="icon" href="/assets/datadock.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
 <style>
-body{max-width:720px;margin:40px auto;padding:0 16px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a;background:#fff}
-@media (prefers-color-scheme:dark){body{color:#e2e8f0;background:#020617}a{color:#a5b4fc}}
-h1{font-size:28px}h2{font-size:19px;margin-top:28px}
+.support-wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 72px; }
+@media (max-width: 640px) { .support-wrap { padding: 28px 16px 56px; } }
+.sla-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 36px;
+}
+.sla-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.sla-box strong { display: block; font-size: 16px; color: var(--ink); margin-top: 4px; }
+.sla-box span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.policy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+.policy-search {
+  width: 100%;
+  max-width: 360px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+.policy-group { margin: 24px 0; }
+.policy-group[hidden] { display: none; }
+.policy-group h3 {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.policy-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.policy-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.policy-item[hidden] { display: none; }
+.policy-item a { font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.policy-item a:hover { text-decoration: underline; }
+.policy-item span { font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
+@media (max-width: 760px) {
+  .sla-grid, .policy-list { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
-<p><a href="/">&larr; DataDock Labs</a></p>
-<h1>Support</h1>
-<p>Email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a> with the product name, your browser or platform, and the page or input that caused the problem. We aim to reply within 72 hours. Support hours: Monday–Friday, 09:00–17:00 Istanbul time (UTC+03:00).</p>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<h2>Tidy Screenshot: common questions</h2>
-<p><strong>Some pages can't be captured.</strong> Browser pages such as settings, new-tab pages and extension stores are protected by the browser; no extension can capture them.</p>
-<p><strong>A very long page is cut off.</strong> Browsers can draw images up to about 32,000 pixels tall, so extremely long pages stop there.</p>
-<p><strong>A banner or chat widget still appears.</strong> Send us the page address; we add new consent platforms and widgets regularly. Nothing on the page is clicked or accepted, so the site keeps working normally.</p>
-<p><strong>Does it collect my data?</strong> No. There is no account, no analytics and no network requests; screenshots never leave your browser. See the <a href="/privacy/tidy-screenshot.html">privacy policy</a>.</p>
+<header class="dd-topbar">
+  <div class="dd-topbar-inner">
+    <a class="dd-brand" href="/"><img src="/assets/datadock.png" alt=""><span>DataDock Labs</span></a>
+    <nav class="dd-nav" aria-label="Primary">
+      <a href="/#catalog">Catalog</a>
+      <a href="/search-tables/cql-validator.html">CQL Tool</a>
+      <a href="/support.html" aria-current="page">Support &amp; Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://github.com/datadock-labs">GitHub</a>
+      <button type="button" class="dd-theme-btn" data-theme-toggle aria-label="Switch color theme">☾ Dark</button>
+    </nav>
+  </div>
+</header>
 
-<h2>Table Totals &amp; CSV Export: common questions</h2>
-<p><strong>Totals do not update automatically when I edit a table.</strong> Google Docs does not let add-ons react to document edits; click <strong>Add / recalculate</strong> in the right side panel to update the summary rows in place.</p>
-<p><strong>Where are exported CSV/TSV files saved?</strong> In your own Google Drive, named after the document and table (or created as a new Google Sheet when using Open as Google Sheet).</p>
-<p><strong>Does it work on large tables or mobile?</strong> Tables up to 10,000 cells are supported on Google Docs for desktop web. Google Docs mobile apps do not run Workspace add-ons.</p>
-<p><strong>Does it collect my data?</strong> No. It runs only on the document you open and accesses only files it creates in your Drive; no external servers or tracking. See the <a href="/apps/table-totals/">product page</a>, <a href="/apps/table-totals/privacy.html">privacy policy</a> and <a href="/apps/table-totals/terms.html">terms</a>.</p>
+<main id="main" class="support-wrap">
+  <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Support &amp; Trust Center</span>
+  <h1 style="font-size:clamp(1.8rem,3.4vw,2.45rem);margin:10px 0 12px">Support &amp; Security Disclosures</h1>
+  <p style="color:var(--ink-2);max-width:66ch;margin:0">Email <a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a> with the product name, your platform or IDE version, and the input or page that caused the issue. Every DataDock Labs product operates with zero third-party trackers and zero external PII storage.</p>
 
-<h2>Apify actors</h2>
-<p>For the Website Screenshot &amp; PDF API and Google Sheets Sync, you can also open an issue on the actor's page on Apify.</p>
+  <div class="sla-grid">
+    <div class="sla-box">
+      <span class="dd-eyebrow">Direct Contact</span>
+      <strong><a href="mailto:datadocklabs@gmail.com">datadocklabs@gmail.com</a></strong>
+      <span>Bug reports, security inquiries, and enterprise reviews</span>
+    </div>
+    <div class="sla-box">
+      <span class="dd-eyebrow">Response SLA</span>
+      <strong>Within 2&ndash;3 business days</strong>
+      <span>Up to 72 hours standard; 2 business days for monday.com</span>
+    </div>
+    <div class="sla-box">
+      <span class="dd-eyebrow">Support Hours</span>
+      <strong>Mon&ndash;Fri, 09:00&ndash;17:00</strong>
+      <span>Istanbul time (UTC+03:00) &middot; Legal: <a href="/terms.html">Terms</a> &middot; <a href="/license-mit.html">MIT</a></span>
+    </div>
+  </div>
 
-<h2>Additional privacy policies &amp; security disclosures</h2>
-<ul>
-<li><a href="/privacy/team-trophies.html">Team Trophies &amp; Badges for Jira</a> (Runs on Atlassian, zero external egress)</li>
-<li><a href="/privacy/role-time-estimation.html">Role Time &amp; Estimation for Jira</a> (Runs on Atlassian, zero external egress)</li>
-<li><a href="/privacy/compliance-audit-trail.html">Compliance &amp; SLA Audit for Jira</a> (Runs on Atlassian, zero external egress)</li>
-<li><a href="/privacy/monday-board-rollup.html">Board Rollup &amp; Subitem Totals for monday.com</a> (stateless, zero PII)</li>
-<li><a href="/privacy/monday-subitem-templates.html">Relative-Date Subitem Templates for monday.com</a> (stateless, zero PII)</li>
-<li><a href="/privacy/qa-evidence-packager.html">QA Evidence Packager</a> (100% local browser extension, default-ON PII redaction)</li>
-<li><a href="/privacy/bitbucket-merge-gate.html">Bitbucket Merge Gate &amp; AI-PR Policy Guard</a> (Runs on Atlassian, zero external egress)</li>
-<li><a href="/privacy/confluence-doc-control.html">Document Control &amp; Rovo Guard for Confluence</a> (Runs on Atlassian, zero external egress)</li>
-<li><a href="/privacy/jira-release-gate.html">Release Readiness Gate &amp; Freeze Audit for Jira</a> (Runs on Atlassian, zero external egress)</li>
-<li><a href="/privacy/monday-approval-audit.html">Multi-Step Approval &amp; Audit Trail for monday.com</a> (stateless, SHA-256 chain, zero PII)</li>
-<li><a href="/privacy/monday-sla-budget-guard.html">SLA Timer &amp; Budget Variance Guard for monday.com</a> (stateless, BigInt math, zero PII)</li>
-<li><a href="/privacy/ai-agent-safety-rail.html">AI-Agent Safety Rail &amp; Policy Workbench</a> (100% local IDE &amp; stdio MCP, zero telemetry)</li>
-<li><a href="/privacy/cert-config-inspector.html">Cert &amp; Config Inspector</a> (100% offline JetBrains IDE plugin, zero external egress)</li>
-<li><a href="/privacy/sql-migration-guard.html">SQL &amp; Migration Safety Guard</a> (100% offline JetBrains IDE &amp; DataGrip plugin, zero external egress)</li>
-<li><a href="/privacy/cra-sbom-auditor.html">EU CRA SBOM &amp; License Auditor</a> (100% offline JetBrains IDE plugin, zero external egress)</li>
-<li><a href="/privacy/api-contract-guard.html">API Contract &amp; OWASP Guard</a> (100% offline JetBrains IDE plugin, zero external egress)</li>
-<li><a href="/privacy/vscode-cra-sbom-auditor.html">EU CRA SBOM &amp; OSS License Auditor (VS Code / Open VSX)</a> (100% offline IDE &amp; stdio MCP, zero telemetry)</li>
-<li><a href="/privacy/vscode-cert-tls-inspector.html">Cert &amp; TLS SC-081v3 Config Inspector (VS Code / Open VSX)</a> (100% offline IDE &amp; stdio MCP, zero telemetry)</li>
-<li><a href="/privacy/vscode-iac-finops-guard.html">IaC &amp; Cloud FinOps Security Guard (VS Code / Open VSX)</a> (100% offline IDE &amp; stdio MCP, zero egress)</li>
-<li><a href="/privacy/jetbrains-iac-finops-guard.html">IaC &amp; Cloud FinOps Guard (JetBrains)</a> (100% offline JetBrains IDE plugin, zero egress)</li>
-<li><a href="/privacy/jetbrains-cicd-mcp-guard.html">CI/CD &amp; MCP Supply-Chain Guard (JetBrains)</a> (100% offline JetBrains IDE plugin, zero egress)</li>
-<li><a href="/privacy/shadow-ai-prompt-dlp.html">Shadow-AI &amp; Prompt PII/Secret DLP Guard</a> (100% local browser extension, zero server)</li>
-<li><a href="/privacy/eaa-wcag-evidence-auditor.html">EAA &amp; WCAG 2.1&ndash;2.2 AA Evidence Auditor</a> (100% local browser extension, SHA-256 evidence)</li>
-<li><a href="/privacy/ai-act-dora-register.html">EU AI Act, DORA &amp; NIS2 Register for Jira</a> (Runs on Atlassian, zero external egress)</li>
-<li><a href="/privacy/policy-ack-audit.html">Policy Acknowledgement &amp; Re-Attestation Audit for Confluence</a> (Runs on Atlassian, zero external egress)</li>
-<li><a href="/privacy/azure-devsecops-cra-gate.html">DevSecOps &amp; EU CRA Compliance Gate for Azure Pipelines</a> (runner-local execution, zero egress)</li>
-<li><a href="/privacy/vscode-sql-migration-guard.html">SQL &amp; Migration Safety Guard (VS Code / Open VSX)</a> (100% offline IDE &amp; stdio MCP, zero egress)</li>
-<li><a href="/privacy/vscode-api-contract-guard.html">API Contract &amp; OWASP API Top 10 Guard (VS Code / Open VSX)</a> (100% offline IDE &amp; stdio MCP, zero egress)</li>
-<li><a href="/privacy/vscode-cicd-mcp-guard.html">CI/CD Supply-Chain &amp; MCP Security Guard (VS Code / Open VSX)</a> (100% offline IDE &amp; stdio MCP, zero egress)</li>
-<li><a href="/privacy/vscode-eaa-wcag-auditor.html">EAA (EN 301 549) &amp; WCAG 2.2 Accessibility Auditor (VS Code / Open VSX)</a> (100% offline IDE &amp; stdio MCP, zero egress)</li>
-<li><a href="/privacy/vscode-event-schema-guard.html">Event Schema Evolution Guard (VS Code / Open VSX)</a> (100% offline IDE &amp; stdio MCP, zero egress)</li>
-<li><a href="/privacy/vscode-gdpr-pii-auditor.html">GDPR / HIPAA / SOC 2 PII &amp; Data-Residency Auditor (VS Code / Open VSX)</a> (100% offline IDE &amp; stdio MCP, zero egress)</li>
-<li><a href="/privacy/jetbrains-gdpr-pii-auditor.html">GDPR, HIPAA &amp; SOC 2 PII &amp; Data-Residency Auditor (JetBrains)</a> (100% offline JetBrains IDE plugin, zero egress)</li>
-<li><a href="/privacy/jetbrains-event-schema-guard.html">Event Schema Evolution Guard (JetBrains)</a> (100% offline JetBrains IDE plugin, zero egress)</li>
-<li><a href="/privacy/jetbrains-eu-ai-act-llm-guard.html">EU AI Act &amp; LLM-SDK Security Guard (JetBrains)</a> (100% offline JetBrains IDE plugin, zero egress)</li>
-<li><a href="/privacy/jetbrains-eaa-wcag-auditor.html">EAA (EN 301 549) &amp; WCAG 2.2 Accessibility Auditor (JetBrains)</a> (100% offline JetBrains IDE plugin, zero egress)</li>
-<li><a href="/privacy/jetbrains-orm-db-perf-guard.html">ORM &amp; Database Performance Anti-Pattern Guard (JetBrains)</a> (100% offline JetBrains IDE plugin, zero egress)</li>
-<li><a href="/privacy/azure-sql-migration-gate.html">SQL &amp; DB Migration Safety Gate for Azure Pipelines</a> (runner-local Node24 execution, zero egress)</li>
-<li><a href="/privacy/azure-api-event-schema-gate.html">API &amp; Event Schema Breaking-Change Gate for Azure Pipelines</a> (runner-local Node24 execution, zero egress)</li>
-<li><a href="/privacy/azure-cert-tls-gate.html">X.509 &amp; TLS SC-081v3 Compliance Gate for Azure Pipelines</a> (runner-local Node24 execution, zero egress)</li>
-<li><a href="/privacy/azure-gdpr-pii-gate.html">GDPR / HIPAA / SOC 2 PII Compliance Gate for Azure Pipelines</a> (runner-local Node24 execution, zero egress)</li>
-<li><a href="/privacy/github-sql-migration-gate.html">SQL &amp; DB Migration Safety Gate (GitHub Action)</a> (zero-dep node24 runner-local execution, zero egress)</li>
-<li><a href="/privacy/github-cert-tls-gate.html">X.509 &amp; TLS SC-081v3 Compliance Gate (GitHub Action)</a> (zero-dep node24 runner-local execution, zero egress)</li>
-<li><a href="/privacy/github-event-schema-gate.html">Event Schema Breaking-Change Gate (GitHub Action)</a> (zero-dep node24 runner-local execution, zero egress)</li>
-<li><a href="/privacy/bitbucket-cra-sbom-gate.html">EU CRA SBOM &amp; OSS License Merge Gate for Bitbucket Cloud</a> (Runs on Atlassian Forge, zero external egress)</li>
-<li><a href="/privacy/confluence-glossary-rovo.html">Controlled Glossary &amp; Rovo Dictionary for Confluence</a> (Runs on Atlassian Forge, zero external egress)</li>
-</ul>
+  <section aria-labelledby="faq-heading">
+    <h2 id="faq-heading" style="font-size:1.35rem;margin:0 0 14px">Common Questions</h2>
+
+    <details class="dd-faq">
+      <summary>Tidy Screenshot: Why can't some pages be captured or why is a very long page cut off?</summary>
+      <p>Browser internal pages (settings, new-tab pages, and extension stores) are protected by the browser so no extension can capture them. Browsers can render single images up to roughly 32,000 pixels tall; longer pages are split into up to 3 parts or exported as a continuous multi-page PDF. If a cookie banner or chat widget still appears, send us the URL—we add new consent selectors regularly. Nothing is ever clicked or accepted on your behalf, and screenshots never leave your browser (<a href="/privacy/tidy-screenshot.html">privacy policy</a>).</p>
+    </details>
+
+    <details class="dd-faq">
+      <summary>Table Totals &amp; CSV Export: How do recalculation, Drive exports, and limits work?</summary>
+      <p>Google Docs does not let add-ons react automatically to edits; click <strong>Add / recalculate</strong> in the right side panel to update summary rows in place. Exported CSV/TSV files are saved in your own Google Drive (or created as a new Google Sheet). Tables up to 10,000 cells are supported on Google Docs desktop web; mobile apps do not run Workspace add-ons. No external servers or tracking are used (<a href="/apps/table-totals/">product page</a>, <a href="/apps/table-totals/privacy.html">privacy policy</a>, <a href="/apps/table-totals/terms.html">terms</a>).</p>
+    </details>
+
+    <details class="dd-faq">
+      <summary>IDE, CI/CD, and Cloud Tools: Where does analysis execute?</summary>
+      <p>VS Code, Open VSX, and JetBrains plugins run 100% locally inside your IDE process (and bundled local <code>stdio</code> MCP server). GitHub Actions and Azure DevOps tasks execute runner-locally with zero outbound network calls. Atlassian Forge apps run on <code>Runs on Atlassian</code> infrastructure, and monday.com apps run statelessly on <code>monday code</code> (EU) with strict non-PII allowlists.</p>
+    </details>
+
+    <details class="dd-faq">
+      <summary>Apify Actors: Where can I report an actor issue?</summary>
+      <p>For the <a href="https://apify.com/datadock-labs/website-screenshot-pdf">Website Screenshot &amp; PDF API</a> and <a href="https://apify.com/datadock-labs/google-sheets-sync">Google Sheets Sync</a> actors, you can email us directly or open an issue on the actor's page on Apify.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="privacy-heading" style="margin-top:44px">
+    <h2 id="privacy-heading" style="font-size:1.35rem;margin:0 0 6px">Privacy Policies &amp; Security Disclosures</h2>
+    <div class="policy-controls">
+      <span style="color:var(--muted);font-size:14.5px">Every product carries a dedicated, zero-jargon privacy and data-boundary disclosure.</span>
+      <label for="policy-filter" class="skip-link">Filter privacy policies</label>
+      <input id="policy-filter" class="policy-search" type="search" placeholder="Filter by product, platform, or standard…" autocomplete="off">
+    </div>
+
+    <div class="policy-group">
+      <h3>VS Code, Open VSX &amp; stdio MCP (10)</h3>
+      <ul class="policy-list">
+        <li class="policy-item"><a href="/privacy/ai-agent-safety-rail.html">AI-Agent Safety Rail &amp; Policy Workbench</a><span>100% local IDE &amp; stdio MCP · zero telemetry</span></li>
+        <li class="policy-item"><a href="/privacy/vscode-cra-sbom-auditor.html">EU CRA SBOM &amp; OSS License Auditor (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero telemetry</span></li>
+        <li class="policy-item"><a href="/privacy/vscode-cert-tls-inspector.html">Cert &amp; TLS SC-081v3 Config Inspector (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero telemetry</span></li>
+        <li class="policy-item"><a href="/privacy/vscode-iac-finops-guard.html">IaC &amp; Cloud FinOps Security Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/vscode-sql-migration-guard.html">SQL &amp; Migration Safety Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/vscode-api-contract-guard.html">API Contract &amp; OWASP API Top 10 Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/vscode-cicd-mcp-guard.html">CI/CD Supply-Chain &amp; MCP Security Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/vscode-eaa-wcag-auditor.html">EAA (EN 301 549) &amp; WCAG 2.2 Accessibility Auditor (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/vscode-event-schema-guard.html">Event Schema Evolution Guard (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/vscode-gdpr-pii-auditor.html">GDPR / HIPAA / SOC 2 PII &amp; Data-Residency Auditor (VS Code / Open VSX)</a><span>100% offline IDE &amp; stdio MCP · zero egress</span></li>
+      </ul>
+    </div>
+
+    <div class="policy-group">
+      <h3>JetBrains Marketplace (11)</h3>
+      <ul class="policy-list">
+        <li class="policy-item"><a href="/privacy/cert-config-inspector.html">Cert &amp; Config Inspector</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/sql-migration-guard.html">SQL &amp; Migration Safety Guard</a><span>100% offline JetBrains &amp; DataGrip · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/cra-sbom-auditor.html">EU CRA SBOM &amp; License Auditor</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/api-contract-guard.html">API Contract &amp; OWASP Guard</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/jetbrains-iac-finops-guard.html">IaC &amp; Cloud FinOps Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/jetbrains-cicd-mcp-guard.html">CI/CD &amp; MCP Supply-Chain Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/jetbrains-gdpr-pii-auditor.html">GDPR, HIPAA &amp; SOC 2 PII &amp; Data-Residency Auditor (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/jetbrains-event-schema-guard.html">Event Schema Evolution Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/jetbrains-eu-ai-act-llm-guard.html">EU AI Act &amp; LLM-SDK Security Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/jetbrains-eaa-wcag-auditor.html">EAA (EN 301 549) &amp; WCAG 2.2 Accessibility Auditor (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/jetbrains-orm-db-perf-guard.html">ORM &amp; Database Performance Anti-Pattern Guard (JetBrains)</a><span>100% offline JetBrains IDE plugin · zero egress</span></li>
+      </ul>
+    </div>
+
+    <div class="policy-group">
+      <h3>Atlassian Cloud Forge — Jira, Confluence &amp; Bitbucket (11)</h3>
+      <ul class="policy-list">
+        <li class="policy-item"><a href="/search-tables/privacy.html">Search Tables for Confluence</a><span>Runs on Atlassian · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/team-trophies.html">Team Trophies &amp; Badges for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/role-time-estimation.html">Role Time &amp; Estimation for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/compliance-audit-trail.html">Compliance &amp; SLA Audit for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/bitbucket-merge-gate.html">Bitbucket Merge Gate &amp; AI-PR Policy Guard</a><span>Runs on Atlassian · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/confluence-doc-control.html">Document Control &amp; Rovo Guard for Confluence</a><span>Runs on Atlassian · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/jira-release-gate.html">Release Readiness Gate &amp; Freeze Audit for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/ai-act-dora-register.html">EU AI Act, DORA &amp; NIS2 Register for Jira</a><span>Runs on Atlassian · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/policy-ack-audit.html">Policy Acknowledgement &amp; Re-Attestation Audit for Confluence</a><span>Runs on Atlassian · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/bitbucket-cra-sbom-gate.html">EU CRA SBOM &amp; OSS License Merge Gate for Bitbucket Cloud</a><span>Runs on Atlassian Forge · zero external egress</span></li>
+        <li class="policy-item"><a href="/privacy/confluence-glossary-rovo.html">Controlled Glossary &amp; Rovo Dictionary for Confluence</a><span>Runs on Atlassian Forge · zero external egress</span></li>
+      </ul>
+    </div>
+
+    <div class="policy-group">
+      <h3>Azure DevOps &amp; GitHub Actions (8)</h3>
+      <ul class="policy-list">
+        <li class="policy-item"><a href="/privacy/azure-devsecops-cra-gate.html">DevSecOps &amp; EU CRA Compliance Gate for Azure Pipelines</a><span>runner-local execution · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/azure-sql-migration-gate.html">SQL &amp; DB Migration Safety Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/azure-api-event-schema-gate.html">API &amp; Event Schema Breaking-Change Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/azure-cert-tls-gate.html">X.509 &amp; TLS SC-081v3 Compliance Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/azure-gdpr-pii-gate.html">GDPR / HIPAA / SOC 2 PII Compliance Gate for Azure Pipelines</a><span>runner-local Node24 · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/github-sql-migration-gate.html">SQL &amp; DB Migration Safety Gate (GitHub Action)</a><span>zero-dep node24 runner-local · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/github-cert-tls-gate.html">X.509 &amp; TLS SC-081v3 Compliance Gate (GitHub Action)</a><span>zero-dep node24 runner-local · zero egress</span></li>
+        <li class="policy-item"><a href="/privacy/github-event-schema-gate.html">Event Schema Breaking-Change Gate (GitHub Action)</a><span>zero-dep node24 runner-local · zero egress</span></li>
+      </ul>
+    </div>
+
+    <div class="policy-group">
+      <h3>monday.com Apps (4)</h3>
+      <ul class="policy-list">
+        <li class="policy-item"><a href="/privacy/monday-board-rollup.html">Board Rollup &amp; Subitem Totals for monday.com</a><span>stateless monday code EU · zero PII</span></li>
+        <li class="policy-item"><a href="/privacy/monday-subitem-templates.html">Relative-Date Subitem Templates for monday.com</a><span>stateless monday code EU · zero PII</span></li>
+        <li class="policy-item"><a href="/privacy/monday-approval-audit.html">Multi-Step Approval &amp; Audit Trail for monday.com</a><span>stateless · SHA-256 chain · zero PII</span></li>
+        <li class="policy-item"><a href="/privacy/monday-sla-budget-guard.html">SLA Timer &amp; Budget Variance Guard for monday.com</a><span>stateless · BigInt math · zero PII</span></li>
+      </ul>
+    </div>
+
+    <div class="policy-group">
+      <h3>Browsers, Workspace &amp; Mobile (7)</h3>
+      <ul class="policy-list">
+        <li class="policy-item"><a href="/privacy/qa-evidence-packager.html">QA Evidence Packager</a><span>100% local browser extension · default-ON PII redaction</span></li>
+        <li class="policy-item"><a href="/privacy/shadow-ai-prompt-dlp.html">Shadow-AI &amp; Prompt PII/Secret DLP Guard</a><span>100% local browser extension · zero server</span></li>
+        <li class="policy-item"><a href="/privacy/eaa-wcag-evidence-auditor.html">EAA &amp; WCAG 2.1&ndash;2.2 AA Evidence Auditor</a><span>100% local browser extension · SHA-256 evidence</span></li>
+        <li class="policy-item"><a href="/privacy/tidy-screenshot.html">Tidy Screenshot</a><span>100% local browser extension · zero analytics</span></li>
+        <li class="policy-item"><a href="/apps/table-totals/privacy.html">Table Totals &amp; CSV Export (Google Workspace)</a><span>minimal non-sensitive Docs/Drive scopes · zero server</span></li>
+        <li class="policy-item"><a href="/privacy/card-score-pad.html">Card Score Pad (Android)</a><span>mobile privacy disclosure</span></li>
+        <li class="policy-item"><a href="/privacy/cepizi.html">Cepizi (Android)</a><span>offline budget ledger · zero tracking</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="dd-footer">
+  <div class="dd-footer-compact">
+    <span>&copy; 2026 DataDock Labs &middot; No cookies, no third-party analytics.</span>
+    <span><a href="/">Home</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/license-mit.html">MIT License</a> &middot; <a href="/llms.txt">llms.txt</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const input = document.getElementById('policy-filter');
+  if (!input) return;
+  const groups = Array.from(document.querySelectorAll('.policy-group'));
+  const items = Array.from(document.querySelectorAll('.policy-item'));
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    for (const item of items) {
+      item.hidden = Boolean(q) && !item.textContent.toLowerCase().includes(q);
+    }
+    for (const group of groups) {
+      group.hidden = group.querySelector('.policy-item:not([hidden])') === null;
+    }
+  });
+})();
+</script>
 </body>
 </html>

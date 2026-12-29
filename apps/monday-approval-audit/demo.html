@@ -7,31 +7,47 @@
 <meta name="description" content="Interactive walkthrough demo video of Multi-Step Approval & Audit Trail for monday.com hosted on monday code.">
 <link rel="canonical" href="https://datadock-labs.github.io/apps/monday-approval-audit/demo.html">
 <link rel="icon" href="/assets/datadock.png">
-<style>
-:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--b:#0f766e}
-@media (prefers-color-scheme:dark){:root{--ink:#e2e8f0;--muted:#94a3b8;--line:#1e293b;--bg:#020617;--card:#0f172a}a{color:#34d399}}
-body{max-width:960px;margin:28px auto;padding:0 18px 48px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin-bottom:20px}
-a{color:var(--b)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-video{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#0f172a}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
 </head>
 <body>
-<nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="dd-topbar">
+  <div class="dd-topbar-inner">
+    <a class="dd-brand" href="/"><img src="/assets/datadock.png" alt=""><span>DataDock Labs</span></a>
+    <nav class="dd-nav" aria-label="Primary">
+      <a href="/#catalog">Catalog</a>
+      <a href="/search-tables/cql-validator.html">CQL Tool</a>
+      <a href="/support.html">Support &amp; Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://github.com/datadock-labs">GitHub</a>
+      <button type="button" class="dd-theme-btn" data-theme-toggle aria-label="Switch color theme">☾ Dark</button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="dd-doc-main" style="max-width:980px">
+<nav class="dd-subnav">
   <a href="/apps/monday-approval-audit/">&larr; Documentation</a>
   <a href="/privacy/monday-approval-audit.html">Privacy Policy</a>
   <a href="/terms.html">Terms of Service</a>
   <a href="/support.html">Support</a>
 </nav>
+<span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Live Deployment Walkthrough</span>
 <h1>Multi-Step Approval &amp; Audit Trail &mdash; Live Walkthrough Demo</h1>
 <p>Live screen recording from our <code>monday code</code> EU deployment demonstrating sequential &amp; quorum approvals, real-time Segregation of Duties blocking, FIPS 180-4 SHA-256 tamper detection, and SOC 2 evidence exports.</p>
-<div class="card">
+<div class="dd-video-frame">
   <video controls preload="metadata" playsinline>
     <source src="/apps/monday-approval-audit/demo.webm" type="video/webm">
     Your browser does not support embedded WebM playback. <a href="/apps/monday-approval-audit/demo.webm">Download demo.webm</a>.
   </video>
   <p style="margin:12px 0 0;font-size:14px">Direct file: <a href="/apps/monday-approval-audit/demo.webm">demo.webm</a> &middot; Install link: <a href="https://auth.monday.com/oauth2/authorize?client_id=f8fac3930812aeaf73adf2fd1e6c5e66&amp;response_type=install">Add to monday.com</a></p>
 </div>
+</main>
+<footer class="dd-footer">
+  <div class="dd-footer-compact">
+    <span>&copy; 2026 DataDock Labs &middot; No cookies, no third-party analytics.</span>
+    <span><a href="/">Home</a> &middot; <a href="/support.html">Support &amp; Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/llms.txt">llms.txt</a></span>
+  </div>
+</footer>
 </body>
 </html>
