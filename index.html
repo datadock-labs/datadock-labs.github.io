@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DataDock Labs — Deterministic, Zero-Egress B2B Security &amp; Compliance Tools</title>
-<meta name="description" content="DataDock Labs builds deterministic, zero-egress B2B compliance, audit, governance, and developer-safety tools for VS Code &amp; Open VSX, GitHub Actions, Azure DevOps, JetBrains IDEs, monday.com, Atlassian Cloud, and modern browsers.">
+<meta name="description" content="DataDock Labs builds 100 deterministic, zero-egress B2B compliance, audit, governance, and developer-safety tools across 8 enterprise ecosystems: GitHub Actions, VS Code &amp; Open VSX, Atlassian Cloud, JetBrains, Azure DevOps, Apify, monday.com, and modern browsers.">
 <link rel="canonical" href="https://datadock-labs.github.io/">
 <link rel="icon" href="/assets/datadock.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DataDock Labs — Deterministic, Zero-Egress B2B Security &amp; Compliance Tools">
-<meta property="og:description" content="Offline IDE analyzers, zero-dependency CI/CD gates, stateless cloud apps, and local browser utilities across 7 enterprise ecosystems. Free, zero telemetry, zero external egress.">
+<meta property="og:description" content="100 Plan v8.0 compliance and security motors across 8 enterprise ecosystems. 85 live &amp; installable, zero telemetry, zero external egress.">
 <meta property="og:url" content="https://datadock-labs.github.io/">
 <meta property="og:image" content="https://datadock-labs.github.io/assets/datadock.png">
 <meta name="twitter:card" content="summary">
@@ -21,12 +21,13 @@
   "url": "https://datadock-labs.github.io/",
   "logo": "https://datadock-labs.github.io/assets/datadock.png",
   "email": "mailto:datadocklabs@gmail.com",
-  "description": "Independent B2B software publisher building deterministic, zero-egress compliance, audit, governance, and developer-safety tools across 7 enterprise platforms.",
+  "description": "Independent B2B software publisher building 100 deterministic, zero-egress compliance, audit, governance, and developer-safety motors across 8 enterprise ecosystems.",
   "sameAs": [
     "https://github.com/datadock-labs",
     "https://plugins.jetbrains.com/vendor/datadock-labs",
     "https://marketplace.visualstudio.com/publishers/datadock-labs",
-    "https://open-vsx.org/namespace/datadock-labs"
+    "https://open-vsx.org/namespace/datadock-labs",
+    "https://apify.com/datadock-labs"
   ]
 }
 </script>
@@ -214,16 +215,14 @@
 .section-head p {
   margin: 0;
   color: var(--muted);
-  max-width: 50ch;
+  max-width: 52ch;
   font-size: 15px;
 }
 
 .catalog-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 14px;
+  flex-direction: column;
+  gap: 10px;
   padding: 12px 14px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -231,12 +230,19 @@
   margin-bottom: 32px;
   box-shadow: var(--shadow-sm);
 }
-.filter-pills {
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.filter-pills, .state-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
 }
-.filter-pill {
+.filter-pill, .state-pill {
   appearance: none;
   background: transparent;
   color: var(--muted);
@@ -252,25 +258,31 @@
   gap: 5px;
   transition: background 130ms ease, color 130ms ease, border-color 130ms ease;
 }
-.filter-pill:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
+.filter-pill:hover, .state-pill:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
 .filter-pill[aria-pressed="true"] {
   background: var(--cta-bg);
   border-color: var(--cta-bg);
   color: var(--cta-ink);
 }
-.filter-pill .cnt {
+.state-pill[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.filter-pill .cnt, .state-pill .cnt {
   font-family: var(--font-mono);
   font-size: 11px;
   opacity: 0.78;
 }
 .catalog-search-wrap {
   position: relative;
-  min-width: 210px;
-  flex: 0 1 245px;
+  min-width: 220px;
+  flex: 1 1 260px;
+  max-width: 340px;
 }
 .catalog-search {
   width: 100%;
-  padding: 8px 34px 8px 12px;
+  padding: 7px 34px 7px 11px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: var(--bg);
@@ -311,7 +323,7 @@
 .empty-state.visible { display: block; }
 
 /* Ecosystem Groups */
-.eco-group { margin-bottom: 42px; }
+.eco-group { margin-bottom: 44px; }
 .eco-group:last-of-type { margin-bottom: 0; }
 .eco-group[hidden] { display: none; }
 .eco-header {
@@ -369,7 +381,7 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 18px 19px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -385,14 +397,42 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--muted);
 }
 .tool-runtime {
-  color: var(--accent);
+  color: var(--muted);
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+}
+.s-badge.live {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.s-badge.review {
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+.s-badge.queue {
+  color: var(--muted);
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--line-strong);
 }
 .tool-head {
   display: flex;
@@ -410,26 +450,26 @@
 }
 .tool-card h4 {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.3;
+  line-height: 1.28;
 }
 .tool-card p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.54;
   color: var(--muted);
 }
 .tool-links {
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 11px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  font-size: 13.5px;
+  gap: 7px 13px;
+  font-size: 13px;
 }
 .tool-links a {
   text-decoration: none;
@@ -540,7 +580,7 @@
   <div class="dd-topbar-inner">
     <a class="dd-brand" href="/"><img src="/assets/datadock.png" alt=""><span>DataDock Labs</span></a>
     <nav class="dd-nav" aria-label="Primary">
-      <a href="#catalog">Catalog</a>
+      <a href="#catalog">Catalog (100)</a>
       <a href="#architecture">Architecture</a>
       <a href="/search-tables/cql-validator.html">CQL Tool</a>
       <a href="/support.html">Support &amp; Privacy</a>
@@ -555,16 +595,16 @@
     <div class="dd-wrap">
       <div class="hero-grid">
         <div>
-          <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Independent B2B Engineering Studio</span>
+          <span class="dd-eyebrow"><span class="dd-dot" aria-hidden="true"></span>Plan v8.0 &middot; 100-Motor Portfolio</span>
           <h1 class="hero-title">Deterministic security &amp; compliance tools that never leave your environment.</h1>
-          <p class="hero-lead">Offline IDE analyzers, zero-dependency CI/CD gates, stateless cloud apps, and local browser utilities engineered for engineering, AppSec, and compliance teams. Every live tool is free to install with zero external egress and zero telemetry.</p>
+          <p class="hero-lead">Offline IDE analyzers, zero-dependency CI/CD gates, stateless cloud apps, auto-MCP API actors, and local browser utilities across 8 enterprise ecosystems. Free to install with zero external egress and zero telemetry.</p>
           <div class="hero-actions">
-            <a class="dd-btn dd-btn-primary" href="#catalog">Explore live catalog</a>
+            <a class="dd-btn dd-btn-primary" href="#catalog">Explore 100-motor catalog</a>
             <a class="dd-btn" href="/search-tables/cql-validator.html">Open CQL Validator</a>
           </div>
           <div class="hero-meta">
-            <span>SARIF 2.1.0 &middot; RFC 4180 CSV &middot; SHA-256</span>
-            <a href="/support.html">49 Privacy Disclosures</a>
+            <span>SARIF 2.1.0 &middot; CycloneDX 1.6 / CBOM &middot; SHA-256</span>
+            <a href="/support.html">101 Privacy Disclosures</a>
             <a href="/llms.txt">llms.txt</a>
             <a href="/terms.html">Terms</a>
           </div>
@@ -579,23 +619,23 @@
           <div class="boundary-body">
             <div class="b-cmd">datadock-gate --policy .datadock-policy.json --sarif</div>
             <div class="b-row">
-              <span class="b-code">CRA-001</span>
-              <span class="b-desc">CycloneDX 1.6 SBOM + copyleft &amp; slopsquatting audit</span>
+              <span class="b-code">PQC-001</span>
+              <span class="b-desc">CycloneDX CBOM + CNSA 2.0 quantum-safe check</span>
               <span class="b-tag ok">VERIFIED</span>
             </div>
             <div class="b-row">
-              <span class="b-code">SQL-004</span>
-              <span class="b-desc">Destructive DDL &amp; table-lock guard (Flyway/Prisma)</span>
-              <span class="b-tag">BLOCKING</span>
-            </div>
-            <div class="b-row">
-              <span class="b-code">TLS-002</span>
-              <span class="b-desc">CA/B SC-081v3 (200d/100d/47d) cert lifespan check</span>
+              <span class="b-code">AI-050</span>
+              <span class="b-desc">EU AI Act Annex III, AI-BOM &amp; LLM sunset audit</span>
               <span class="b-tag ok">PASS</span>
             </div>
             <div class="b-row">
+              <span class="b-code">PCI-643</span>
+              <span class="b-desc">Checkout script SRI hash &amp; CSP integrity check</span>
+              <span class="b-tag">BLOCKING</span>
+            </div>
+            <div class="b-row">
               <span class="b-code">MCP-001</span>
-              <span class="b-desc">Local stdio MCP pre-commit safety rail active</span>
+              <span class="b-desc">Local stdio MCP + agent-rules Trojan Source rail</span>
               <span class="b-tag ok">LOCAL</span>
             </div>
           </div>
@@ -613,14 +653,14 @@
     <div class="dd-wrap">
       <div class="proof-grid">
         <div class="proof-cell">
-          <div class="proof-num">7</div>
+          <div class="proof-num">8</div>
           <div class="proof-label">Enterprise Ecosystems</div>
-          <div class="proof-sub">VS Code, GitHub, Azure, JetBrains, monday, Atlassian, Browsers</div>
+          <div class="proof-sub">GitHub, VS Code/OVSX, Atlassian, JetBrains, Azure, Apify, Browsers, monday</div>
         </div>
         <div class="proof-cell">
-          <div class="proof-num">33</div>
-          <div class="proof-label">Live &amp; Installable Tools</div>
-          <div class="proof-sub">Plus 20 apps currently in public marketplace review</div>
+          <div class="proof-num">100</div>
+          <div class="proof-label">Plan v8.0 Motors</div>
+          <div class="proof-sub">85 live &amp; installable &middot; 19 in review/queue (104 total listed)</div>
         </div>
         <div class="proof-cell">
           <div class="proof-num">0 B</div>
@@ -628,9 +668,9 @@
           <div class="proof-sub">Runs locally or strictly inside the host platform sandbox</div>
         </div>
         <div class="proof-cell">
-          <div class="proof-num">0</div>
-          <div class="proof-label">Trackers &amp; Cookies</div>
-          <div class="proof-sub">49 per-product privacy disclosures published openly</div>
+          <div class="proof-num">101</div>
+          <div class="proof-label">Privacy Disclosures</div>
+          <div class="proof-sub">Per-product zero-tracker policies published openly</div>
         </div>
       </div>
     </div>
@@ -640,528 +680,864 @@
     <div class="dd-wrap">
       <div class="section-head">
         <div>
-          <span class="dd-eyebrow">Product Directory</span>
-          <h2>Published &amp; verifiable tools by ecosystem</h2>
+          <span class="dd-eyebrow">Product Directory &middot; M1&ndash;M100</span>
+          <h2>Complete portfolio across 8 ecosystems</h2>
         </div>
-        <p>Every tool below links directly to its live marketplace listing, repository, documentation, and privacy policy. Filter by platform or search any compliance standard.</p>
+        <p>Live items link straight to verified store listings and source repos. Items in marketplace review or publisher queue are marked honestly with zero placeholder links.</p>
       </div>
 
       <div class="catalog-toolbar" role="region" aria-label="Filter catalog">
-        <div class="filter-pills" id="eco-filters">
-          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All <span class="cnt">36</span></button>
-          <button type="button" class="filter-pill" data-filter="vscode" aria-pressed="false">VS Code &amp; MCP <span class="cnt">10</span></button>
-          <button type="button" class="filter-pill" data-filter="github" aria-pressed="false">GitHub Actions <span class="cnt">6</span></button>
-          <button type="button" class="filter-pill" data-filter="azure" aria-pressed="false">Azure DevOps <span class="cnt">5</span></button>
-          <button type="button" class="filter-pill" data-filter="jetbrains" aria-pressed="false">JetBrains <span class="cnt">4</span></button>
-          <button type="button" class="filter-pill" data-filter="monday" aria-pressed="false">monday.com <span class="cnt">4</span></button>
-          <button type="button" class="filter-pill" data-filter="browser" aria-pressed="false">Browsers <span class="cnt">3</span></button>
-          <button type="button" class="filter-pill" data-filter="other" aria-pressed="false">Atlassian &amp; Workspace <span class="cnt">4</span></button>
+        <div class="toolbar-row">
+          <div class="filter-pills" id="eco-filters">
+                        <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All <span class="cnt">104</span></button>
+            <button type="button" class="filter-pill" data-filter="github" aria-pressed="false">GitHub Actions <span class="cnt">22</span></button>
+            <button type="button" class="filter-pill" data-filter="vscode" aria-pressed="false">VS Code &amp; MCP <span class="cnt">22</span></button>
+            <button type="button" class="filter-pill" data-filter="atlassian" aria-pressed="false">Atlassian <span class="cnt">19</span></button>
+            <button type="button" class="filter-pill" data-filter="jetbrains" aria-pressed="false">JetBrains <span class="cnt">11</span></button>
+            <button type="button" class="filter-pill" data-filter="azure" aria-pressed="false">Azure DevOps <span class="cnt">9</span></button>
+            <button type="button" class="filter-pill" data-filter="apify" aria-pressed="false">Apify <span class="cnt">10</span></button>
+            <button type="button" class="filter-pill" data-filter="browser" aria-pressed="false">Browsers <span class="cnt">6</span></button>
+            <button type="button" class="filter-pill" data-filter="monday" aria-pressed="false">monday.com <span class="cnt">4</span></button>
+            <button type="button" class="filter-pill" data-filter="workspace" aria-pressed="false">Workspace <span class="cnt">1</span></button>
+          </div>
         </div>
-        <div class="catalog-search-wrap">
-          <label for="catalog-search" class="skip-link">Search products and standards</label>
-          <input id="catalog-search" class="catalog-search" type="search" placeholder="Search CRA, SQL, OWASP, TLS…" autocomplete="off">
-          <span class="search-kbd" aria-hidden="true">/</span>
+        <div class="toolbar-row">
+          <div class="state-pills" id="state-filters">
+            <button type="button" class="state-pill" data-state-filter="all" aria-pressed="true">All statuses <span class="cnt">104</span></button>
+            <button type="button" class="state-pill" data-state-filter="live" aria-pressed="false">Live &amp; installable <span class="cnt">85</span></button>
+            <button type="button" class="state-pill" data-state-filter="review" aria-pressed="false">In review / queue <span class="cnt">19</span></button>
+          </div>
+          <div class="catalog-search-wrap">
+            <label for="catalog-search" class="skip-link">Search products and standards</label>
+            <input id="catalog-search" class="catalog-search" type="search" placeholder="Search PQC, AI Act, PCI, SQL, RLS…" autocomplete="off">
+            <span class="search-kbd" aria-hidden="true">/</span>
+          </div>
         </div>
       </div>
 
       <div id="catalog-status" class="catalog-status" aria-live="polite"></div>
 
-      <!-- 1. VS Code Marketplace & Open VSX -->
-      <div class="eco-group" data-group="vscode">
-        <div class="eco-header">
-          <div class="eco-title-row">
-            <h3>VS Code Marketplace, Open VSX &amp; <code>stdio</code> MCP</h3>
-            <span class="eco-spec">10/10 Live &middot; Verified Publisher</span>
-          </div>
-          <a class="eco-link" href="https://marketplace.visualstudio.com/publishers/datadock-labs">Publisher page &rarr;</a>
-        </div>
-        <div class="tool-grid">
-          <article class="tool-card" data-eco="vscode" data-search="ai agent safety rail policy workbench mcp vs code open vsx cursor windsurf pre-commit secrets">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-ai-agent-safety-rail.png" width="38" height="38" loading="lazy" alt=""><h4>AI-Agent Safety Rail &amp; MCP</h4></div>
-            <p>Zero-dependency local VS Code, Cursor, Windsurf, and Antigravity extension plus <code>stdio</code> MCP server enforcing unified <code>.datadock-policy.json</code> rails for AI coding agents.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.ai-agent-safety-rail">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/ai-agent-safety-rail">Open VSX</a>
-              <a href="https://github.com/datadock-labs/ai-agent-safety-rail">Source</a>
-              <a href="/privacy/ai-agent-safety-rail.html">Privacy</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="vscode" data-search="eu cra sbom oss license auditor cyclonedx spdx bsi copyleft slopsquatting mcp vs code open vsx">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-cra-sbom-auditor.png" width="38" height="38" loading="lazy" alt=""><h4>EU CRA SBOM &amp; OSS License Auditor</h4></div>
-            <p>100% offline CycloneDX 1.6, SPDX 2.3, and BSI TR-03183-2 SBOM auditor, copyleft license gate, and AI-slopsquatting guard across 6 lockfiles.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.eu-cra-sbom-auditor">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/eu-cra-sbom-auditor">Open VSX</a>
-              <a href="/privacy/vscode-cra-sbom-auditor.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="vscode" data-search="cert tls sc-081v3 config inspector x509 certificate nginx kubernetes docker spring mcp vs code open vsx">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-cert-tls-inspector.png" width="38" height="38" loading="lazy" alt=""><h4>Cert &amp; TLS SC-081v3 Config Inspector</h4></div>
-            <p>100% offline X.509 certificate lifespan auditor (CA/B Forum SC-081v3 200d/100d/47d readiness) and TLS configuration guard for Nginx, Kubernetes, Docker, and Spring.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.cert-tls-config-inspector">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/cert-tls-config-inspector">Open VSX</a>
-              <a href="/privacy/vscode-cert-tls-inspector.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="vscode" data-search="iac cloud finops security guard terraform kubernetes helm dockerfile blast radius sarif mcp vs code open vsx">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-iac-finops-guard.png" width="38" height="38" loading="lazy" alt=""><h4>IaC &amp; Cloud FinOps Security Guard</h4></div>
-            <p>Zero-binary offline Terraform, Kubernetes, Helm, and Dockerfile security blast-radius and Cloud FinOps cost-spike guard with SARIF 2.1.0 output.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.iac-finops-security-guard">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/iac-finops-security-guard">Open VSX</a>
-              <a href="/privacy/vscode-iac-finops-guard.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="vscode" data-search="sql migration safety guard flyway liquibase prisma alembic ef core ddl table lock sarif mcp vs code open vsx">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-sql-migration-guard.png" width="38" height="38" loading="lazy" alt=""><h4>SQL &amp; Migration Safety Guard</h4></div>
-            <p>Offline Flyway, Liquibase, Prisma, Alembic, EF Core, and raw SQL destructive-DDL and table-lock guard with SARIF 2.1.0 output.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.sql-migration-safety-guard">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/sql-migration-safety-guard">Open VSX</a>
-              <a href="/privacy/vscode-sql-migration-guard.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="vscode" data-search="api contract owasp top 10 guard openapi asyncapi swagger protobuf breaking change mcp vs code open vsx">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-api-contract-guard.png" width="38" height="38" loading="lazy" alt=""><h4>API Contract &amp; OWASP Top 10 Guard</h4></div>
-            <p>Offline OpenAPI, AsyncAPI, Swagger, and Protobuf breaking-change diff engine and OWASP API Security Top 10 static auditor.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.api-contract-owasp-guard">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/api-contract-owasp-guard">Open VSX</a>
-              <a href="/privacy/vscode-api-contract-guard.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="vscode" data-search="cicd supply chain mcp security guard github actions gitlab ci azure pipelines npm prompt injection vs code open vsx">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-cicd-mcp-guard.png" width="38" height="38" loading="lazy" alt=""><h4>CI/CD Supply-Chain &amp; MCP Security Guard</h4></div>
-            <p>Offline GitHub Actions, GitLab CI, Azure Pipelines, npm lifecycle, and AI-agent MCP config auditor catching unpinned actions and workflow injection.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.cicd-mcp-security-guard">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/cicd-mcp-security-guard">Open VSX</a>
-              <a href="/privacy/vscode-cicd-mcp-guard.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="vscode" data-search="eaa en 301 549 wcag 2.2 accessibility auditor a11y vpat html jsx tsx vue svelte angular css mcp vs code open vsx">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-eaa-wcag-auditor.png" width="38" height="38" loading="lazy" alt=""><h4>EAA (EN 301 549) &amp; WCAG 2.2 Auditor</h4></div>
-            <p>Offline HTML, JSX/TSX, Vue, Svelte, Angular, and CSS accessibility compliance auditor generating SARIF 2.1.0, CSV, and SHA-256 VPAT evidence.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.eaa-wcag-a11y-auditor">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/eaa-wcag-a11y-auditor">Open VSX</a>
-              <a href="/privacy/vscode-eaa-wcag-auditor.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="vscode" data-search="event schema evolution guard kafka avro protobuf asyncapi wire compatibility tag reuse mcp vs code open vsx">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-event-schema-guard.png" width="38" height="38" loading="lazy" alt=""><h4>Event Schema Evolution Guard</h4></div>
-            <p>Offline Kafka, Avro, Protobuf, and AsyncAPI wire-compatibility and breaking-change guard catching field removals, tag reuse, and enum narrowing.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.event-schema-evolution-guard">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/event-schema-evolution-guard">Open VSX</a>
-              <a href="/privacy/vscode-event-schema-guard.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="vscode" data-search="gdpr hipaa soc2 pii phi data residency auditor eu ai act article 30 sarif mcp vs code open vsx">
-            <div class="tool-top"><span class="tool-runtime">stdio MCP &middot; MIT</span><span>VS Code / Open VSX</span></div>
-            <div class="tool-head"><img src="/assets/icons/vscode-gdpr-pii-auditor.png" width="38" height="38" loading="lazy" alt=""><h4>GDPR / HIPAA / SOC 2 PII Auditor</h4></div>
-            <p>Offline PII/PHI leak, sensitive-field logging, cross-border data-residency, and EU AI Act / GDPR Article 30 evidence auditor with SARIF 2.1.0.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.gdpr-pii-residency-auditor">VS Code</a>
-              <a href="https://open-vsx.org/extension/datadock-labs/gdpr-pii-residency-auditor">Open VSX</a>
-              <a href="/privacy/vscode-gdpr-pii-auditor.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- 2. GitHub Marketplace Actions -->
       <div class="eco-group" data-group="github">
         <div class="eco-header">
           <div class="eco-title-row">
             <h3>GitHub Marketplace Actions</h3>
-            <span class="eco-spec">6/6 Live &middot; Zero-Dep node24</span>
+            <span class="eco-spec">22/22 Live · Zero-Dep node24</span>
           </div>
-          <a class="eco-link" href="https://github.com/datadock-labs">datadock-labs org &rarr;</a>
+          <a class="eco-link" href="https://github.com/datadock-labs">datadock-labs org →</a>
         </div>
         <div class="tool-grid">
-          <article class="tool-card" data-eco="github" data-search="ai pr shift left policy gate github action sarif secrets workflow injection lockfile">
-            <div class="tool-top"><span class="tool-runtime">node24 &middot; MIT</span><span>GitHub Marketplace</span></div>
+          <article class="tool-card" data-eco="github" data-state="live" data-search="ai pr shift left policy gate github action sarif secrets workflow injection lockfile m9 ai-pr &amp; shift-left policy gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/github-ai-pr-policy-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>AI-PR &amp; Shift-Left Policy Gate</h4></div>
             <p>Deterministic zero-egress CI/CD policy gate for AI-assisted pull requests: 10 security and hygiene rules with SARIF 2.1.0, JSON, and PR summary output.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://github.com/marketplace/actions/ai-pr-shift-left-policy-gate">Marketplace</a>
-              <a href="https://github.com/datadock-labs/ai-pr-policy-gate">Source code</a>
-            </div>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/ai-pr-shift-left-policy-gate">Marketplace</a> <a href="https://github.com/datadock-labs/ai-pr-policy-gate">Source</a></div>
           </article>
 
-          <article class="tool-card" data-eco="github" data-search="eu cra sbom supply chain gate github action cyclonedx spdx copyleft slopsquatting">
-            <div class="tool-top"><span class="tool-runtime">node24 &middot; MIT</span><span>GitHub Marketplace</span></div>
+          <article class="tool-card" data-eco="github" data-state="live" data-search="eu cra sbom supply chain gate github action cyclonedx spdx copyleft slopsquatting m18 eu cra sbom supply-chain gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/github-cra-sbom-supply-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>EU CRA SBOM Supply-Chain Gate</h4></div>
-            <p>Zero-dependency <code>node24</code> GitHub Action generating CycloneDX 1.6 / SPDX 2.3 SBOMs, flagging copyleft licenses, and detecting AI-slopsquatting packages.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://github.com/marketplace/actions/eu-cra-sbom-supply-chain-policy-gate">Marketplace</a>
-              <a href="https://github.com/datadock-labs/cra-sbom-supply-gate">Source code</a>
-            </div>
+            <p>Zero-dependency node24 GitHub Action generating CycloneDX 1.6 / SPDX 2.3 SBOMs, flagging copyleft licenses, and detecting AI-slopsquatting packages.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/eu-cra-sbom-supply-chain-policy-gate">Marketplace</a> <a href="https://github.com/datadock-labs/cra-sbom-supply-gate">Source</a></div>
           </article>
 
-          <article class="tool-card" data-eco="github" data-search="api contract diff iac blast radius gate github action openapi protobuf owasp terraform kubernetes docker">
-            <div class="tool-top"><span class="tool-runtime">node24 &middot; MIT</span><span>GitHub Marketplace</span></div>
+          <article class="tool-card" data-eco="github" data-state="live" data-search="api contract diff iac blast radius gate github action openapi protobuf owasp terraform kubernetes docker m19 api contract &amp; iac blast gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/github-api-iac-blast-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>API Contract &amp; IaC Blast Gate</h4></div>
-            <p>Zero-dependency <code>node24</code> GitHub Action catching breaking OpenAPI/Protobuf changes, OWASP API risks, and destructive Terraform/Kubernetes/Docker blasts.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://github.com/marketplace/actions/api-contract-diff-iac-blast-radius-gate">Marketplace</a>
-              <a href="https://github.com/datadock-labs/api-iac-blast-gate">Source code</a>
-            </div>
+            <p>Zero-dependency node24 GitHub Action catching breaking OpenAPI/Protobuf changes, OWASP API risks, and destructive Terraform/Kubernetes/Docker blasts.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/api-contract-diff-iac-blast-radius-gate">Marketplace</a> <a href="https://github.com/datadock-labs/api-iac-blast-gate">Source</a></div>
           </article>
 
-          <article class="tool-card" data-eco="github" data-search="sql db migration safety gate github action ddl lock flyway liquibase prisma alembic ef core">
-            <div class="tool-top"><span class="tool-runtime">node24 &middot; MIT</span><span>GitHub Marketplace</span></div>
+          <article class="tool-card" data-eco="github" data-state="live" data-search="sql db migration safety gate github action ddl lock flyway liquibase prisma alembic ef core m46 sql &amp; db migration safety gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/github-sql-migration-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>SQL &amp; DB Migration Safety Gate</h4></div>
-            <p>Zero-dependency <code>node24</code> GitHub Action &amp; CLI catching destructive DDL, locking operations, and unguarded migrations across Flyway, Liquibase, Prisma, Alembic, and EF Core.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://github.com/marketplace/actions/sql-db-migration-safety-gate">Marketplace</a>
-              <a href="https://github.com/datadock-labs/sql-migration-safety-gate">Source code</a>
-              <a href="/privacy/github-sql-migration-gate.html">Privacy</a>
-            </div>
+            <p>Enforces 16 deterministic SQL/DDL safety and lock rules across Flyway, Liquibase, Prisma, Alembic, and EF Core with SARIF 2.1.0 and SHA-256 output.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/sql-db-migration-safety-gate">Marketplace</a> <a href="https://github.com/datadock-labs/sql-migration-safety-gate">Source</a> <a href="/privacy/github-sql-migration-gate.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="github" data-search="x509 tls sc-081v3 compliance gate github action cert expiry kubernetes nginx terraform bicep">
-            <div class="tool-top"><span class="tool-runtime">node24 &middot; MIT</span><span>GitHub Marketplace</span></div>
+          <article class="tool-card" data-eco="github" data-state="live" data-search="x509 tls sc-081v3 compliance gate github action cert expiry kubernetes nginx terraform bicep m47 x.509 &amp; tls sc-081v3 compliance gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/github-cert-tls-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>X.509 &amp; TLS SC-081v3 Compliance Gate</h4></div>
-            <p>Zero-dependency <code>node24</code> GitHub Action &amp; CLI auditing X.509 expiry, CA/B Forum SC-081v3 (200d/100d/47d) readiness, and K8s/Nginx/Terraform/Bicep TLS security.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://github.com/marketplace/actions/x-509-tls-sc-081v3-compliance-gate">Marketplace</a>
-              <a href="https://github.com/datadock-labs/cert-tls-sc081v3-gate">Source code</a>
-              <a href="/privacy/github-cert-tls-gate.html">Privacy</a>
-            </div>
+            <p>Audits X.509 expiry, CA/B Forum SC-081v3 (200d/100d/47d) readiness, and K8s/Nginx/Terraform/Bicep TLS security in CI with SARIF 2.1.0 output.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/x-509-tls-sc-081v3-compliance-gate">Marketplace</a> <a href="https://github.com/datadock-labs/cert-tls-sc081v3-gate">Source</a> <a href="/privacy/github-cert-tls-gate.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="github" data-search="event schema breaking change gate github action kafka avro protobuf asyncapi backward forward full sarif">
-            <div class="tool-top"><span class="tool-runtime">node24 &middot; MIT</span><span>GitHub Marketplace</span></div>
+          <article class="tool-card" data-eco="github" data-state="live" data-search="event schema breaking change gate github action kafka avro protobuf asyncapi backward forward full sarif m48 event schema breaking-change gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/github-event-schema-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>Event Schema Breaking-Change Gate</h4></div>
-            <p>Zero-dependency <code>node24</code> GitHub Action &amp; CLI enforcing Kafka, Avro, Protobuf, and AsyncAPI wire-compatibility (BACKWARD/FORWARD/FULL) with SARIF 2.1.0 output.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://github.com/marketplace/actions/event-schema-breaking-change-gate">Marketplace</a>
-              <a href="https://github.com/datadock-labs/event-schema-breaking-gate">Source code</a>
-              <a href="/privacy/github-event-schema-gate.html">Privacy</a>
-            </div>
+            <p>Enforces Kafka, Avro, Protobuf, and AsyncAPI wire-compatibility (BACKWARD/FORWARD/FULL) with deterministic SARIF 2.1.0 PR annotations.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/event-schema-breaking-change-gate">Marketplace</a> <a href="https://github.com/datadock-labs/event-schema-breaking-gate">Source</a> <a href="/privacy/github-event-schema-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="eu ai act aibom llm sdk security gate cyclonedx annex iii sarif m51 eu ai act, ai-bom &amp; llm-sdk gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-eu-ai-act-aibom-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>EU AI Act, AI-BOM &amp; LLM-SDK Gate</h4></div>
+            <p>Enforces EU AI Act Annex III/Art. 50/53 readiness, emits CycloneDX AI-BOM manifests, and checks LLM-SDK safety flags on every pull request.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/eu-ai-act-ai-bom-llm-sdk-security-gate">Marketplace</a> <a href="https://github.com/datadock-labs/eu-ai-act-aibom-gate">Source</a> <a href="/privacy/github-eu-ai-act-aibom-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="gdpr hipaa soc2 pii phi eu residency log leakage gate sarif m52 gdpr / hipaa / soc 2 pii residency gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-gdpr-pii-residency-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>GDPR / HIPAA / SOC 2 PII Residency Gate</h4></div>
+            <p>Blocks PII/PHI log leakage, unencrypted data sinks, and EU cross-border residency drift before code merges, emitting SARIF 2.1.0 evidence.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/gdpr-hipaa-soc-2-pii-eu-residency-gate">Marketplace</a> <a href="https://github.com/datadock-labs/gdpr-pii-residency-gate">Source</a> <a href="/privacy/github-gdpr-pii-residency-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="post-quantum cryptography pqc cbom cyclonedx cnsa 2.0 rsa ecdsa gate m53 pqc &amp; cyclonedx cbom readiness gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-pqc-cbom-readiness-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>PQC &amp; CycloneDX CBOM Readiness Gate</h4></div>
+            <p>Detects quantum-vulnerable RSA/ECDSA/SHA-1 primitives and generates CycloneDX CBOM cryptographic inventories aligned with CNSA 2.0 timelines.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/post-quantum-cryptography-pqc-cyclonedx-cbom-gate">Marketplace</a> <a href="https://github.com/datadock-labs/pqc-cbom-readiness-gate">Source</a> <a href="/privacy/github-pqc-cbom-readiness-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="pci-dss 6.4.3 payment script sri subresource integrity csp security headers gate m54 pci-dss 6.4.3 script sri &amp; csp gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-pci-dss-script-sri-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>PCI-DSS 6.4.3 Script SRI &amp; CSP Gate</h4></div>
+            <p>Verifies Subresource Integrity (SRI) hashes, CSP script-src rules, and payment-page security headers on pull requests for PCI-DSS 6.4.3 compliance.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/pci-dss-6-4-3-payment-script-sri-csp-gate">Marketplace</a> <a href="https://github.com/datadock-labs/pci-dss-script-sri-gate">Source</a> <a href="/privacy/github-pci-dss-script-sri-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="eaa en 301 549 wcag 2.2 accessibility a11y static gate html jsx tsx vue svelte m55 eaa (en 301 549) &amp; wcag 2.2 a11y gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-eaa-wcag-a11y-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>EAA (EN 301 549) &amp; WCAG 2.2 A11y Gate</h4></div>
+            <p>Runs deterministic static accessibility checks on HTML, JSX/TSX, Vue, Svelte, Angular, and CSS in CI with SARIF 2.1.0 and VPAT-ready reports.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/eaa-en-301-549-wcag-2-2-static-accessibility-gate">Marketplace</a> <a href="https://github.com/datadock-labs/eaa-wcag-a11y-gate">Source</a> <a href="/privacy/github-eaa-wcag-a11y-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="dora nis2 ict subprocessor egress resilience runbook gate m56 dora &amp; nis2 ict resilience gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-dora-nis2-resilience-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>DORA &amp; NIS2 ICT Resilience Gate</h4></div>
+            <p>Catalogs external ICT subprocessors and egress hosts, flags missing timeouts/fallbacks, and verifies resilience runbooks for DORA &amp; NIS2 PR reviews.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/dora-nis2-ict-subprocessor-resilience-gate">Marketplace</a> <a href="https://github.com/datadock-labs/dora-nis2-resilience-gate">Source</a> <a href="/privacy/github-dora-nis2-resilience-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="llm model sunset deprecation ai token finops openai anthropic gemini gate m57 llm model sunset &amp; token finops gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-llm-sunset-finops-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>LLM Model Sunset &amp; Token FinOps Gate</h4></div>
+            <p>Blocks deprecated/end-of-life LLM model IDs and unbounded AI token-cost patterns in CI before breaking releases or surprise API bills hit production.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/llm-model-sunset-ai-token-finops-gate">Marketplace</a> <a href="https://github.com/datadock-labs/llm-sunset-finops-gate">Source</a> <a href="/privacy/github-llm-sunset-finops-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="github actions supply chain sha pin node20 node24 deprecation workflow injection gate m58 actions supply-chain, sha-pin &amp; node20 gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-actions-supply-chain-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>Actions Supply-Chain, SHA-Pin &amp; Node20 Gate</h4></div>
+            <p>Audits GitHub Actions workflows for unpinned mutable tags, script injection, over-broad GITHUB_TOKEN permissions, and deprecated node20 runners.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/github-actions-supply-chain-sha-pin-node20-gate">Marketplace</a> <a href="https://github.com/datadock-labs/actions-supply-chain-gate">Source</a> <a href="/privacy/github-actions-supply-chain-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="ai agent rules trojan source unicode bidi reward hacking test bypass gate m59 agent rules, trojan unicode &amp; test-bypass gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-agent-rules-trojan-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>Agent Rules, Trojan Unicode &amp; Test-Bypass Gate</h4></div>
+            <p>Catches Trojan Source bidirectional Unicode, prompt-injection payloads in AI rules files, and reward-hacking test skips/assertions in pull requests.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/ai-agent-rules-trojan-source-unicode-reward-hacking-gate">Marketplace</a> <a href="https://github.com/datadock-labs/agent-rules-trojan-gate">Source</a> <a href="/privacy/github-agent-rules-trojan-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="orm database performance n+1 index transaction hibernate prisma ef core sqlalchemy gate m60 orm &amp; database performance (n+1) gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-orm-db-perf-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>ORM &amp; Database Performance (N+1) Gate</h4></div>
+            <p>Flags N+1 query loops, missing FK indexes, unbounded fetches, and blocking @Transactional patterns across Hibernate, Prisma, EF Core, and SQLAlchemy.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/orm-database-performance-n-1-index-gate">Marketplace</a> <a href="https://github.com/datadock-labs/orm-db-perf-gate">Source</a> <a href="/privacy/github-orm-db-perf-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="bola idor ssrf oauth 2.1 jwt security authz api gate m61 bola / idor, ssrf &amp; oauth 2.1 gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-bola-ssrf-oauth-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>BOLA / IDOR, SSRF &amp; OAuth 2.1 Gate</h4></div>
+            <p>Detects missing object-level auth checks, unvalidated SSRF outbound fetches, and weak JWT/OAuth 2.1 configurations with SARIF 2.1.0 annotations.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/bola-idor-ssrf-oauth-2-1-jwt-security-gate">Marketplace</a> <a href="https://github.com/datadock-labs/bola-ssrf-oauth-gate">Source</a> <a href="/privacy/github-bola-ssrf-oauth-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="commercial runtime oracle jdk bsl sspl ai weights license audit gate m62 commercial runtime &amp; ai-weights license gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-runtime-ai-license-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>Commercial Runtime &amp; AI-Weights License Gate</h4></div>
+            <p>Flags restricted commercial runtimes (Oracle JDK, BSL, SSPL) and non-commercial AI model weights in lockfiles and manifests before release.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/commercial-runtime-ai-weights-license-audit-gate">Marketplace</a> <a href="https://github.com/datadock-labs/runtime-ai-license-gate">Source</a> <a href="/privacy/github-runtime-ai-license-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="opentelemetry otel cardinality structured logging metrics cost datadog prometheus gate m63 opentelemetry cardinality &amp; logging gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-otel-cardinality-cost-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>OpenTelemetry Cardinality &amp; Logging Gate</h4></div>
+            <p>Blocks unbounded metric label cardinality and unredacted high-volume structured logs in PRs to control OTel, Datadog, and Prometheus spend.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/opentelemetry-cardinality-structured-logging-gate">Marketplace</a> <a href="https://github.com/datadock-labs/otel-cardinality-cost-gate">Source</a> <a href="/privacy/github-otel-cardinality-cost-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="webhook hmac replay guard financial money math float currency stripe gate m64 webhook hmac, replay &amp; money-math gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-webhook-hmac-money-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>Webhook HMAC, Replay &amp; Money-Math Gate</h4></div>
+            <p>Checks webhook endpoints for constant-time HMAC &amp; replay-window verification and flags floating-point arithmetic used for financial amounts.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/webhook-hmac-replay-guard-financial-money-math-gate">Marketplace</a> <a href="https://github.com/datadock-labs/webhook-hmac-money-gate">Source</a> <a href="/privacy/github-webhook-hmac-money-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="ai crawler robots.txt llms.txt tdmrep well-known security.txt gate m65 ai-crawler, llms.txt &amp; .well-known gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-ai-crawler-llms-txt-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>AI-Crawler, llms.txt &amp; .well-known Gate</h4></div>
+            <p>Validates robots.txt AI-crawler rules, llms.txt formatting, TDMRep opt-outs, and .well-known files (security.txt, change-password) on every PR.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/ai-crawler-robots-txt-llms-txt-tdmrep-well-known-gate">Marketplace</a> <a href="https://github.com/datadock-labs/ai-crawler-llms-txt-gate">Source</a> <a href="/privacy/github-ai-crawler-llms-txt-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="github" data-state="live" data-search="multi-tenant isolation postgres supabase rls row level security pr gate m66 multi-tenant &amp; postgres/supabase rls gate">
+            <div class="tool-top"><span class="tool-runtime">node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/github-multi-tenant-rls-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>Multi-Tenant &amp; Postgres/Supabase RLS Gate</h4></div>
+            <p>Ensures tables enable Row-Level Security (RLS), enforces tenant-scoped policies, and flags risky service-role bypasses in SQL and backend code.</p>
+            <div class="tool-links"><a class="primary-link" href="https://github.com/marketplace/actions/multi-tenant-isolation-postgres-supabase-rls-pr-gate">Marketplace</a> <a href="https://github.com/datadock-labs/multi-tenant-rls-gate">Source</a> <a href="/privacy/github-multi-tenant-rls-gate.html">Privacy</a></div>
           </article>
         </div>
       </div>
-
-      <!-- 3. Azure DevOps Marketplace -->
-      <div class="eco-group" data-group="azure">
+      <div class="eco-group" data-group="vscode">
         <div class="eco-header">
           <div class="eco-title-row">
-            <h3>Azure DevOps Marketplace</h3>
-            <span class="eco-spec">5/5 Live &middot; Runner-Local Node24</span>
+            <h3>VS Code Marketplace, Open VSX & <code>stdio</code> MCP</h3>
+            <span class="eco-spec">22/22 Open VSX Live · 17/22 VS Code Live</span>
           </div>
-          <a class="eco-link" href="https://marketplace.visualstudio.com/publishers/datadock-labs">Publisher page &rarr;</a>
+          <a class="eco-link" href="https://marketplace.visualstudio.com/publishers/datadock-labs">Publisher page →</a>
         </div>
         <div class="tool-grid">
-          <article class="tool-card" data-eco="azure" data-search="devsecops eu cra compliance gate azure devops pipelines sbom dotnet nuget bicep arm terraform kubernetes">
-            <div class="tool-top"><span class="tool-runtime">Node24 &middot; MIT</span><span>Azure Pipelines</span></div>
-            <div class="tool-head"><img src="/assets/icons/azure-devsecops-cra-gate.png" width="38" height="38" loading="lazy" alt=""><h4>DevSecOps &amp; EU CRA Compliance Gate</h4></div>
-            <p>Zero-dependency runner-local Azure Pipelines task combining CycloneDX 1.6 / SPDX 2.3 SBOM &amp; .NET/NuGet auditing, Bicep/ARM/Terraform/K8s checks, and SARIF 2.1.0.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.devsecops-cra-gate">Azure DevOps</a>
-              <a href="/privacy/azure-devsecops-cra-gate.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="ai agent safety rail policy workbench mcp vs code open vsx cursor windsurf pre-commit secrets m20 ai-agent safety rail &amp; mcp">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-ai-agent-safety-rail.png" width="38" height="38" loading="lazy" alt=""><h4>AI-Agent Safety Rail &amp; MCP</h4></div>
+            <p>Zero-dependency local VS Code, Cursor, Windsurf, and Antigravity extension plus stdio MCP server enforcing unified .datadock-policy.json rails for AI coding agents.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.ai-agent-safety-rail">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/ai-agent-safety-rail">Open VSX</a> <a href="https://github.com/datadock-labs/ai-agent-safety-rail">Source</a> <a href="/privacy/ai-agent-safety-rail.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="azure" data-search="sql db migration safety gate azure devops pipelines ef core dacpac t-sql flyway liquibase prisma">
-            <div class="tool-top"><span class="tool-runtime">Node24 &middot; MIT</span><span>Azure Pipelines</span></div>
-            <div class="tool-head"><img src="/assets/icons/azure-sql-migration-gate.png" width="38" height="38" loading="lazy" alt=""><h4>SQL &amp; DB Migration Safety Gate</h4></div>
-            <p>Runner-local Azure Pipelines task catching destructive DDL, blocking locks, and unguarded migrations across EF Core, Dacpac/T-SQL, Flyway, Liquibase, and Prisma.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.sql-migration-safety-gate">Azure DevOps</a>
-              <a href="/privacy/azure-sql-migration-gate.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="eu cra sbom oss license auditor cyclonedx spdx bsi copyleft slopsquatting mcp m25 eu cra sbom &amp; oss license auditor">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-cra-sbom-auditor.png" width="38" height="38" loading="lazy" alt=""><h4>EU CRA SBOM &amp; OSS License Auditor</h4></div>
+            <p>Offline CycloneDX 1.6, SPDX 2.3, and BSI TR-03183-2 SBOM auditor, copyleft license gate, and AI-slopsquatting guard across 6 lockfiles.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.eu-cra-sbom-auditor">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/eu-cra-sbom-auditor">Open VSX</a> <a href="/privacy/vscode-cra-sbom-auditor.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="azure" data-search="api event schema breaking gate azure devops pipelines openapi swagger avro protobuf asyncapi owasp">
-            <div class="tool-top"><span class="tool-runtime">Node24 &middot; MIT</span><span>Azure Pipelines</span></div>
-            <div class="tool-head"><img src="/assets/icons/azure-api-event-schema-gate.png" width="38" height="38" loading="lazy" alt=""><h4>API &amp; Event Schema Breaking Gate</h4></div>
-            <p>Runner-local Azure Pipelines task enforcing OpenAPI, Swagger, Avro, Protobuf, and AsyncAPI wire-compatibility and OWASP API Top 10 checks with SARIF 2.1.0.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.api-event-schema-gate">Azure DevOps</a>
-              <a href="/privacy/azure-api-event-schema-gate.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="cert tls sc-081v3 config inspector x509 certificate nginx kubernetes docker spring mcp m26 cert &amp; tls sc-081v3 config inspector">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-cert-tls-inspector.png" width="38" height="38" loading="lazy" alt=""><h4>Cert &amp; TLS SC-081v3 Config Inspector</h4></div>
+            <p>Offline X.509 certificate lifespan auditor (CA/B Forum SC-081v3 200d/100d/47d readiness) and TLS configuration guard for Nginx, Kubernetes, Docker, and Spring.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.cert-tls-config-inspector">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/cert-tls-config-inspector">Open VSX</a> <a href="/privacy/vscode-cert-tls-inspector.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="azure" data-search="x509 tls sc-081v3 compliance gate azure devops pipelines cert expiry bicep kubernetes nginx">
-            <div class="tool-top"><span class="tool-runtime">Node24 &middot; MIT</span><span>Azure Pipelines</span></div>
-            <div class="tool-head"><img src="/assets/icons/azure-cert-tls-gate.png" width="38" height="38" loading="lazy" alt=""><h4>X.509 &amp; TLS SC-081v3 Compliance Gate</h4></div>
-            <p>Runner-local Azure Pipelines task enforcing CA/B Forum SC-081v3 certificate lifespan rules (200d/100d/47d) and Bicep/Kubernetes/Nginx TLS hygiene.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.cert-tls-sc081v3-gate">Azure DevOps</a>
-              <a href="/privacy/azure-cert-tls-gate.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="iac cloud finops security guard terraform kubernetes helm dockerfile blast radius sarif mcp m27 iac &amp; cloud finops security guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-iac-finops-guard.png" width="38" height="38" loading="lazy" alt=""><h4>IaC &amp; Cloud FinOps Security Guard</h4></div>
+            <p>Zero-binary offline Terraform, Kubernetes, Helm, and Dockerfile security blast-radius and Cloud FinOps cost-spike guard with SARIF 2.1.0 output.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.iac-finops-security-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/iac-finops-security-guard">Open VSX</a> <a href="/privacy/vscode-iac-finops-guard.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="azure" data-search="gdpr hipaa soc2 pii phi gate azure devops pipelines residency sha256 audit">
-            <div class="tool-top"><span class="tool-runtime">Node24 &middot; MIT</span><span>Azure Pipelines</span></div>
-            <div class="tool-head"><img src="/assets/icons/azure-gdpr-pii-gate.png" width="38" height="38" loading="lazy" alt=""><h4>GDPR / HIPAA / SOC 2 PII Gate</h4></div>
-            <p>Runner-local Azure Pipelines task preventing PII/PHI logging, unencrypted storage, and cross-border residency drift with deterministic SHA-256 audit reports.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.gdpr-pii-compliance-gate">Azure DevOps</a>
-              <a href="/privacy/azure-gdpr-pii-gate.html">Privacy</a>
-              <a href="/license-mit.html">MIT</a>
-            </div>
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="sql migration safety guard flyway liquibase prisma alembic ef core ddl table lock sarif mcp m31 sql &amp; migration safety guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-sql-migration-guard.png" width="38" height="38" loading="lazy" alt=""><h4>SQL &amp; Migration Safety Guard</h4></div>
+            <p>Offline Flyway, Liquibase, Prisma, Alembic, EF Core, and raw SQL destructive-DDL and table-lock guard with SARIF 2.1.0 output.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.sql-migration-safety-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/sql-migration-safety-guard">Open VSX</a> <a href="/privacy/vscode-sql-migration-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="api contract owasp top 10 guard openapi asyncapi swagger protobuf breaking change mcp m32 api contract &amp; owasp top 10 guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-api-contract-guard.png" width="38" height="38" loading="lazy" alt=""><h4>API Contract &amp; OWASP Top 10 Guard</h4></div>
+            <p>Offline OpenAPI, AsyncAPI, Swagger, and Protobuf breaking-change diff engine and OWASP API Security Top 10 static auditor.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.api-contract-owasp-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/api-contract-owasp-guard">Open VSX</a> <a href="/privacy/vscode-api-contract-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="cicd supply chain mcp security guard github actions gitlab ci azure pipelines npm prompt injection m33 ci/cd supply-chain &amp; mcp security guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-cicd-mcp-guard.png" width="38" height="38" loading="lazy" alt=""><h4>CI/CD Supply-Chain &amp; MCP Security Guard</h4></div>
+            <p>Offline GitHub Actions, GitLab CI, Azure Pipelines, npm lifecycle, and AI-agent MCP config auditor catching unpinned actions and workflow injection.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.cicd-mcp-security-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/cicd-mcp-security-guard">Open VSX</a> <a href="/privacy/vscode-cicd-mcp-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="eaa en 301 549 wcag 2.2 accessibility auditor a11y vpat html jsx tsx vue svelte angular css mcp m34 eaa (en 301 549) &amp; wcag 2.2 auditor">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-eaa-wcag-auditor.png" width="38" height="38" loading="lazy" alt=""><h4>EAA (EN 301 549) &amp; WCAG 2.2 Auditor</h4></div>
+            <p>Offline HTML, JSX/TSX, Vue, Svelte, Angular, and CSS accessibility compliance auditor generating SARIF 2.1.0, CSV, and SHA-256 VPAT evidence.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.eaa-wcag-a11y-auditor">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/eaa-wcag-a11y-auditor">Open VSX</a> <a href="/privacy/vscode-eaa-wcag-auditor.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="event schema evolution guard kafka avro protobuf asyncapi wire compatibility tag reuse mcp m35 event schema evolution guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-event-schema-guard.png" width="38" height="38" loading="lazy" alt=""><h4>Event Schema Evolution Guard</h4></div>
+            <p>Offline Kafka, Avro, Protobuf, and AsyncAPI wire-compatibility and breaking-change guard catching field removals, tag reuse, and enum narrowing.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.event-schema-evolution-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/event-schema-evolution-guard">Open VSX</a> <a href="/privacy/vscode-event-schema-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="gdpr hipaa soc2 pii phi data residency auditor eu ai act article 30 sarif mcp m36 gdpr / hipaa / soc 2 pii auditor">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-gdpr-pii-auditor.png" width="38" height="38" loading="lazy" alt=""><h4>GDPR / HIPAA / SOC 2 PII Auditor</h4></div>
+            <p>Offline PII/PHI leak, sensitive-field logging, cross-border data-residency, and EU AI Act / GDPR Article 30 evidence auditor with SARIF 2.1.0.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.gdpr-pii-residency-auditor">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/gdpr-pii-residency-auditor">Open VSX</a> <a href="/privacy/vscode-gdpr-pii-auditor.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="llm model retirement deprecation finops token cost openai anthropic gemini mcp m67 llm retirement &amp; token finops guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-llm-retirement-finops-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>LLM Retirement &amp; Token FinOps Guard</h4></div>
+            <p>Flags deprecated LLM model IDs, retired API endpoints, unbounded max_tokens, and runaway prompt-cost patterns offline before production calls fail.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.llm-retirement-finops-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/llm-retirement-finops-guard">Open VSX</a> <a href="/privacy/vscode-llm-retirement-finops-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="commercial runtime oracle jdk bsl sspl ai weights hugging face license audit mcp m68 commercial runtime &amp; ai-weights license guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-runtime-ai-license-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>Commercial Runtime &amp; AI-Weights License Guard</h4></div>
+            <p>Audits commercial runtime dependencies (Oracle JDK, BSL, SSPL, Elastic) and Hugging Face / AI model-weight licenses against enterprise policies offline.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.runtime-ai-license-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/runtime-ai-license-guard">Open VSX</a> <a href="/privacy/vscode-runtime-ai-license-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="ai crawler robots.txt llms.txt tdmrep well-known security.txt seo mcp m69 ai-crawler, llms.txt &amp; .well-known guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-ai-crawler-llms-txt-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>AI-Crawler, llms.txt &amp; .well-known Guard</h4></div>
+            <p>Validates robots.txt AI-crawler directives, llms.txt structure, TDMRep headers, security.txt, and .well-known metadata files locally in your workspace.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.ai-crawler-llms-txt-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/ai-crawler-llms-txt-guard">Open VSX</a> <a href="/privacy/vscode-ai-crawler-llms-txt-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="eu ai act annex iii model card aibom ai-bom llm sdk compliance sarif mcp m70 eu ai act, model card &amp; ai-bom guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-eu-ai-act-aibom-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>EU AI Act, Model Card &amp; AI-BOM Guard</h4></div>
+            <p>Checks EU AI Act Art. 50/53 and Annex III obligations, generates CycloneDX AI-BOM manifests, and inspects LLM SDK safety flags offline.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.eu-ai-act-aibom-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/eu-ai-act-aibom-guard">Open VSX</a> <a href="/privacy/vscode-eu-ai-act-aibom-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="pci-dss 6.4.3 11.6.1 payment script sri subresource integrity csp headers mcp m71 pci-dss 6.4.3 script sri &amp; csp guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-pci-dss-script-sri-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>PCI-DSS 6.4.3 Script SRI &amp; CSP Guard</h4></div>
+            <p>Detects missing Subresource Integrity (SRI) hashes, weak CSP directives, and unprotected checkout/payment scripts for PCI-DSS 6.4.3 &amp; 11.6.1 readiness.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.pci-dss-script-sri-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/pci-dss-script-sri-guard">Open VSX</a> <a href="/privacy/vscode-pci-dss-script-sri-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="post-quantum cryptography pqc cbom cyclonedx cnsa 2.0 rsa ecdsa ml-kem ml-dsa mcp m72 pqc &amp; cyclonedx cbom crypto inspector">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-pqc-cbom-crypto-inspector.svg" width="38" height="38" loading="lazy" alt=""><h4>PQC &amp; CycloneDX CBOM Crypto Inspector</h4></div>
+            <p>Scans code and configs for quantum-vulnerable RSA/ECDSA/SHA-1 usage and emits CycloneDX Cryptography BOM (CBOM) inventories aligned with CNSA 2.0.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.pqc-cbom-crypto-inspector">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/pqc-cbom-crypto-inspector">Open VSX</a> <a href="/privacy/vscode-pqc-cbom-crypto-inspector.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="dora nis2 ict resilience subprocessor egress timeout circuit breaker runbook mcp m73 dora &amp; nis2 ict resilience guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-dora-nis2-resilience-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>DORA &amp; NIS2 ICT Resilience Guard</h4></div>
+            <p>Identifies undocumented third-party egress hosts, missing timeouts/circuit breakers, and subprocessor runbook gaps for DORA &amp; NIS2 resilience reviews.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.dora-nis2-resilience-guard">VS Code</a> <a href="https://open-vsx.org/extension/datadock-labs/dora-nis2-resilience-guard">Open VSX</a> <a href="/privacy/vscode-dora-nis2-resilience-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="orm database performance n+1 index transactional prisma hibernate ef core sqlalchemy mcp m74 cross-orm n+1 &amp; index perf guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · VS Code Q</span><span class="s-badge live">Open VSX Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-orm-db-perf-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>Cross-ORM N+1 &amp; Index Perf Guard</h4></div>
+            <p>Catches N+1 query loops, missing foreign-key indexes, unbounded SELECT *, and @Transactional traps across Prisma, Hibernate, EF Core, and SQLAlchemy.</p>
+            <div class="tool-links"><a class="primary-link" href="https://open-vsx.org/extension/datadock-labs/orm-db-perf-guard">Open VSX</a> <a href="/privacy/vscode-orm-db-perf-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="bola idor ssrf oauth 2.1 jwt authz security guard api mcp m75 bola / idor, ssrf &amp; oauth 2.1 guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · VS Code Q</span><span class="s-badge live">Open VSX Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-bola-ssrf-oauth-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>BOLA / IDOR, SSRF &amp; OAuth 2.1 Guard</h4></div>
+            <p>Flags missing object-level authorization checks, SSRF fetch sinks, weak JWT/OAuth 2.1 flows, and insecure redirect handlers locally in your IDE.</p>
+            <div class="tool-links"><a class="primary-link" href="https://open-vsx.org/extension/datadock-labs/bola-ssrf-oauth-guard">Open VSX</a> <a href="/privacy/vscode-bola-ssrf-oauth-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="ai agent rules trojan source unicode bidi prompt injection reward hacking mcp m76 ai agent rules &amp; trojan source guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · VS Code Q</span><span class="s-badge live">Open VSX Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-agent-rules-trojan-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>AI Agent Rules &amp; Trojan Source Guard</h4></div>
+            <p>Detects invisible bidirectional Unicode (Trojan Source), prompt-injection instructions in AGENTS/cursor rules, and reward-hacking test bypasses offline.</p>
+            <div class="tool-links"><a class="primary-link" href="https://open-vsx.org/extension/datadock-labs/agent-rules-trojan-guard">Open VSX</a> <a href="/privacy/vscode-agent-rules-trojan-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="opentelemetry otel cardinality metrics billing structured logging datadog prometheus mcp m77 opentelemetry cardinality &amp; log cost guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · VS Code Q</span><span class="s-badge live">Open VSX Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-otel-cardinality-cost-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>OpenTelemetry Cardinality &amp; Log Cost Guard</h4></div>
+            <p>Prevents high-cardinality metric labels (userId, requestId, email) and noisy unredacted structured logs that explode Datadog/Prometheus/OTel bills.</p>
+            <div class="tool-links"><a class="primary-link" href="https://open-vsx.org/extension/datadock-labs/otel-cardinality-cost-guard">Open VSX</a> <a href="/privacy/vscode-otel-cardinality-cost-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="vscode" data-state="live" data-search="webhook hmac replay guard floating point money math multi-tenant rls postgres supabase mcp m78 webhook hmac, money-math &amp; rls guard">
+            <div class="tool-top"><span class="tool-runtime">stdio MCP · VS Code Q</span><span class="s-badge live">Open VSX Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/vscode-webhook-rls-isolation-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>Webhook HMAC, Money-Math &amp; RLS Guard</h4></div>
+            <p>Catches missing webhook HMAC/timestamp verification, floating-point currency math, and absent Postgres/Supabase Row-Level Security (RLS) policies.</p>
+            <div class="tool-links"><a class="primary-link" href="https://open-vsx.org/extension/datadock-labs/webhook-rls-isolation-guard">Open VSX</a> <a href="/privacy/vscode-webhook-rls-isolation-guard.html">Privacy</a></div>
           </article>
         </div>
       </div>
+      <div class="eco-group" data-group="atlassian">
+        <div class="eco-header">
+          <div class="eco-title-row">
+            <h3>Atlassian Cloud Forge — Bitbucket, Jira &amp; Confluence</h3>
+            <span class="eco-spec review">6 Bitbucket Live · 13 In Review</span>
+          </div>
+          <a class="eco-link" href="/search-tables/">Search Tables docs →</a>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card" data-eco="atlassian" data-state="live" data-search="bitbucket cloud forge merge gate ai-pr policy guard runs on atlassian m11 bitbucket merge gate &amp; ai-pr policy guard">
+            <div class="tool-top"><span class="tool-runtime">Bitbucket · Sharing</span><span class="s-badge live">Live · Forge</span></div>
+            <div class="tool-head"><img src="/assets/icons/bitbucket-merge-gate.png" width="38" height="38" loading="lazy" alt=""><h4>Bitbucket Merge Gate &amp; AI-PR Policy Guard</h4></div>
+            <p>Runs on Atlassian custom merge check enforcing AI-PR security rules, secret blocking, and hygiene checks inside Bitbucket Cloud with zero egress.</p>
+            <div class="tool-links"><a href="/privacy/bitbucket-merge-gate.html">Privacy</a> <a class="primary-link" href="mailto:datadocklabs@gmail.com?subject=Bitbucket%20Merge%20Gate%20Install%20Link">Request Install</a></div>
+          </article>
 
-      <!-- 4. JetBrains Marketplace -->
+          <article class="tool-card" data-eco="atlassian" data-state="live" data-search="bitbucket cloud forge eu cra sbom oss license merge gate cyclonedx spdx m49 eu cra sbom &amp; oss license merge gate">
+            <div class="tool-top"><span class="tool-runtime">Bitbucket · Sharing</span><span class="s-badge live">Live · Forge</span></div>
+            <div class="tool-head"><img src="/assets/icons/bitbucket-cra-sbom-gate.png" width="38" height="38" loading="lazy" alt=""><h4>EU CRA SBOM &amp; OSS License Merge Gate</h4></div>
+            <p>Bitbucket Cloud Forge merge check verifying CycloneDX/SPDX lockfiles, copyleft license policies, and AI-slopsquatting packages with zero egress.</p>
+            <div class="tool-links"><a href="/privacy/bitbucket-cra-sbom-gate.html">Privacy</a> <a class="primary-link" href="mailto:datadocklabs@gmail.com?subject=Bitbucket%20CRA%20SBOM%20Gate%20Install%20Link">Request Install</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="live" data-search="bitbucket cloud forge sql db migration safety merge gate ddl lock flyway liquibase prisma m79 sql &amp; db migration safety merge gate">
+            <div class="tool-top"><span class="tool-runtime">Bitbucket · Sharing</span><span class="s-badge live">Live · Forge</span></div>
+            <div class="tool-head"><img src="/assets/icons/bitbucket-sql-migration-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>SQL &amp; DB Migration Safety Merge Gate</h4></div>
+            <p>Bitbucket Cloud Forge merge check catching destructive DDL, table locks, and unsafe Flyway, Liquibase, Prisma, and raw SQL migrations before merge.</p>
+            <div class="tool-links"><a href="/privacy/bitbucket-sql-migration-gate.html">Privacy</a> <a class="primary-link" href="mailto:datadocklabs@gmail.com?subject=Bitbucket%20SQL%20Migration%20Gate%20Install%20Link">Request Install</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="live" data-search="bitbucket cloud forge api event schema breaking change merge gate openapi avro protobuf m80 api &amp; event schema breaking-change gate">
+            <div class="tool-top"><span class="tool-runtime">Bitbucket · Sharing</span><span class="s-badge live">Live · Forge</span></div>
+            <div class="tool-head"><img src="/assets/icons/bitbucket-api-event-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>API &amp; Event Schema Breaking-Change Gate</h4></div>
+            <p>Bitbucket Cloud Forge merge check preventing breaking OpenAPI, Swagger, Avro, Protobuf, and AsyncAPI schema changes with zero external egress.</p>
+            <div class="tool-links"><a href="/privacy/bitbucket-api-event-gate.html">Privacy</a> <a class="primary-link" href="mailto:datadocklabs@gmail.com?subject=Bitbucket%20API%20Event%20Gate%20Install%20Link">Request Install</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="live" data-search="bitbucket cloud forge gdpr hipaa soc2 pii residency secret merge gate m81 gdpr / hipaa / soc 2 pii merge gate">
+            <div class="tool-top"><span class="tool-runtime">Bitbucket · Sharing</span><span class="s-badge live">Live · Forge</span></div>
+            <div class="tool-head"><img src="/assets/icons/bitbucket-pii-residency-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>GDPR / HIPAA / SOC 2 PII Merge Gate</h4></div>
+            <p>Bitbucket Cloud Forge merge check blocking leaked secrets, PII/PHI log statements, and EU residency drift directly inside pull request reviews.</p>
+            <div class="tool-links"><a href="/privacy/bitbucket-pii-residency-gate.html">Privacy</a> <a class="primary-link" href="mailto:datadocklabs@gmail.com?subject=Bitbucket%20PII%20Residency%20Gate%20Install%20Link">Request Install</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="live" data-search="bitbucket cloud forge iac terraform kubernetes tls sc-081v3 finops merge gate m82 iac, x.509/tls sc-081v3 &amp; finops gate">
+            <div class="tool-top"><span class="tool-runtime">Bitbucket · Sharing</span><span class="s-badge live">Live · Forge</span></div>
+            <div class="tool-head"><img src="/assets/icons/bitbucket-iac-tls-finops-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>IaC, X.509/TLS SC-081v3 &amp; FinOps Gate</h4></div>
+            <p>Bitbucket Cloud Forge merge check auditing Terraform/K8s blast radius, CA/B SC-081v3 TLS cert lifespan, and cloud cost-spike anti-patterns.</p>
+            <div class="tool-links"><a href="/privacy/bitbucket-iac-tls-finops-gate.html">Privacy</a> <a class="primary-link" href="mailto:datadocklabs@gmail.com?subject=Bitbucket%20IaC%20TLS%20FinOps%20Gate%20Install%20Link">Request Install</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="search tables confluence atlassian forge cql reports csv export connect eol 3231114124 m1 search tables for confluence">
+            <div class="tool-top"><span class="tool-runtime">Confluence · Forge</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/search-tables.png" width="38" height="38" loading="lazy" alt=""><h4>Search Tables for Confluence</h4></div>
+            <p>Search Confluence with simple filters or CQL, display results as sortable tables on any page, save searches, and export to CSV. Runs on Atlassian.</p>
+            <div class="tool-links"><a class="primary-link" href="/search-tables/">Docs</a> <a href="/search-tables/cql-validator.html">CQL Tool</a> <a href="/search-tables/privacy.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="team trophies badges jira cloud forge connect eol 3082719644 m2 team trophies &amp; badges for jira">
+            <div class="tool-top"><span class="tool-runtime">Jira · Forge</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/team-trophies.png" width="38" height="38" loading="lazy" alt=""><h4>Team Trophies &amp; Badges for Jira</h4></div>
+            <p>Lightweight, zero-egress Jira Cloud recognition trophies and milestone badges replacing orphaned Connect apps ahead of the 31 Jan 2027 EOL.</p>
+            <div class="tool-links"><a href="/privacy/team-trophies.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="role time estimation jira cloud forge billable hours 1354749272 m3 role time &amp; estimation for jira">
+            <div class="tool-top"><span class="tool-runtime">Jira · Forge</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/role-time-estimation.png" width="38" height="38" loading="lazy" alt=""><h4>Role Time &amp; Estimation for Jira</h4></div>
+            <p>Deterministic role-based time tracking and estimation rollups built on Runs on Atlassian Forge with CSV export and zero external servers.</p>
+            <div class="tool-links"><a href="/privacy/role-time-estimation.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="compliance sla approval audit trail jira jsm sha256 soc2 767247917 m4 compliance, sla &amp; approval audit trail">
+            <div class="tool-top"><span class="tool-runtime">Jira / JSM · Forge</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/compliance-audit-trail.png" width="38" height="38" loading="lazy" alt=""><h4>Compliance, SLA &amp; Approval Audit Trail</h4></div>
+            <p>Tamper-evident SHA-256 hash-chained approval, SLA, and change audit trail for Jira &amp; JSM running entirely inside Atlassian infrastructure.</p>
+            <div class="tool-links"><a href="/privacy/compliance-audit-trail.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="document control rovo guard confluence sop iso 9001 review cycle m12 document control &amp; rovo guard">
+            <div class="tool-top"><span class="tool-runtime">Confluence · Forge</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/confluence-doc-control.png" width="38" height="38" loading="lazy" alt=""><h4>Document Control &amp; Rovo Guard</h4></div>
+            <p>Enforces SOP version control, review cycles, owner sign-off, and clean Rovo indexing boundaries on Confluence Cloud with zero egress.</p>
+            <div class="tool-links"><a href="/privacy/confluence-doc-control.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="release readiness gate freeze audit jira change management cab m13 release readiness gate &amp; freeze audit">
+            <div class="tool-top"><span class="tool-runtime">Jira · Forge</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/jira-release-gate.png" width="38" height="38" loading="lazy" alt=""><h4>Release Readiness Gate &amp; Freeze Audit</h4></div>
+            <p>Deterministic release-freeze calendars, go/no-go checklists, and auditable change-approval snapshots directly inside Jira Cloud.</p>
+            <div class="tool-links"><a href="/privacy/jira-release-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="eu ai act dora nis2 risk deadline register jira forge m21 eu ai act, dora &amp; nis2 register">
+            <div class="tool-top"><span class="tool-runtime">Jira · Forge</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/ai-act-dora-register.png" width="38" height="38" loading="lazy" alt=""><h4>EU AI Act, DORA &amp; NIS2 Register</h4></div>
+            <p>Structured compliance inventory mapping AI systems, ICT risks, regulatory deadlines, and audit evidence inside Jira Cloud with zero egress.</p>
+            <div class="tool-links"><a href="/privacy/ai-act-dora-register.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="policy acknowledgement re-attestation audit confluence soc2 iso27001 m22 policy acknowledgement &amp; re-attestation">
+            <div class="tool-top"><span class="tool-runtime">Confluence · Forge</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/policy-ack-audit.png" width="38" height="38" loading="lazy" alt=""><h4>Policy Acknowledgement &amp; Re-Attestation</h4></div>
+            <p>Tracks required policy sign-offs, overdue reminders, and periodic re-attestation audits for SOC 2 / ISO 27001 teams on Confluence Cloud.</p>
+            <div class="tool-links"><a href="/privacy/policy-ack-audit.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="controlled glossary rovo dictionary confluence terminology 3054159319 m50 controlled glossary &amp; rovo dictionary">
+            <div class="tool-top"><span class="tool-runtime">Confluence · Rovo</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/confluence-glossary-rovo.png" width="38" height="38" loading="lazy" alt=""><h4>Controlled Glossary &amp; Rovo Dictionary</h4></div>
+            <p>Centralized terminology registry with owner approvals and Rovo-friendly structured definitions running natively on Atlassian Forge.</p>
+            <div class="tool-links"><a href="/privacy/confluence-glossary-rovo.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="quarterly user access review privilege sod recertification jira jsm rovo 2019391797 m83 quarterly user access review &amp; sod">
+            <div class="tool-top"><span class="tool-runtime">Jira / JSM · Rovo</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/jira-access-review-sod.svg" width="38" height="38" loading="lazy" alt=""><h4>Quarterly User Access Review &amp; SoD</h4></div>
+            <p>Structured quarterly access recertification, privilege review, and Segregation of Duties (SoD) sign-off workflows for Jira &amp; JSM audit teams.</p>
+            <div class="tool-links"><a href="/privacy/jira-access-review-sod.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="confluence pii secret dlp rovo pre-indexing hygiene guard 1818380193 m84 pii, secret dlp &amp; rovo hygiene guard">
+            <div class="tool-top"><span class="tool-runtime">Confluence · Rovo</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/confluence-pii-rovo-dlp.svg" width="38" height="38" loading="lazy" alt=""><h4>PII, Secret DLP &amp; Rovo Hygiene Guard</h4></div>
+            <p>Scans Confluence pages for exposed secrets and sensitive PII patterns before they surface inside Rovo search and AI answers.</p>
+            <div class="tool-links"><a href="/privacy/confluence-pii-rovo-dlp.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="jml onboarding offboarding 24h access revocation evidence hub jira jsm 1346614362 m85 jml offboarding &amp; 24h revocation hub">
+            <div class="tool-top"><span class="tool-runtime">JSM / Jira · Rovo</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/jira-jml-offboarding-hub.svg" width="38" height="38" loading="lazy" alt=""><h4>JML Offboarding &amp; 24h Revocation Hub</h4></div>
+            <p>Joiner/Mover/Leaver checklists with deterministic 24-hour access-revocation SLA clocks and tamper-evident offboarding evidence for SOC 2 &amp; ISO 27001.</p>
+            <div class="tool-links"><a href="/privacy/jira-jml-offboarding-hub.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="atlassian" data-state="review" data-search="dora ict third-party risk roi vendor eu data act exit register jira jsm 289795151 m86 dora ict risk (roi) &amp; vendor register">
+            <div class="tool-top"><span class="tool-runtime">JSM / Jira · Rovo</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/jira-dora-vendor-roi.svg" width="38" height="38" loading="lazy" alt=""><h4>DORA ICT Risk (RoI) &amp; Vendor Register</h4></div>
+            <p>Manages DORA Register of Information (RoI) vendor records, subprocessor criticality tiers, and EU Data Act exit-plan evidence inside Jira &amp; JSM.</p>
+            <div class="tool-links"><a href="/privacy/jira-dora-vendor-roi.html">Privacy</a></div>
+          </article>
+        </div>
+      </div>
       <div class="eco-group" data-group="jetbrains">
         <div class="eco-header">
           <div class="eco-title-row">
             <h3>JetBrains Marketplace</h3>
-            <span class="eco-spec">4 Live &middot; 5 Under Review</span>
+            <span class="eco-spec">9/11 Live · 2 In Review</span>
           </div>
-          <a class="eco-link" href="https://plugins.jetbrains.com/vendor/datadock-labs">Vendor profile &rarr;</a>
+          <a class="eco-link" href="https://plugins.jetbrains.com/vendor/datadock-labs">Vendor profile →</a>
         </div>
-        <div class="tool-grid two-col">
-          <article class="tool-card" data-eco="jetbrains" data-search="cert config inspector jetbrains intellij x509 jks pkcs12 spring kubernetes docker nginx tls sarif">
-            <div class="tool-top"><span class="tool-runtime">Offline JVM &middot; Free</span><span>JetBrains Marketplace</span></div>
+        <div class="tool-grid">
+          <article class="tool-card" data-eco="jetbrains" data-state="live" data-search="cert config inspector jetbrains intellij x509 jks pkcs12 spring kubernetes docker nginx tls sarif 37715 m7 cert &amp; config inspector">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · Free</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/jetbrains-cert-config-inspector.svg" width="38" height="38" loading="lazy" alt=""><h4>Cert &amp; Config Inspector</h4></div>
-            <p>100% offline X.509 certificate, JKS/PKCS12 keystore, and Spring/K8s/Docker/Nginx compliance inspector with SARIF 2.1.0, JSON, and CSV exports.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://plugins.jetbrains.com/plugin/37715-cert--config-inspector">JetBrains Marketplace</a>
-              <a href="/privacy/cert-config-inspector.html">Privacy</a>
-              <a href="/license-mit.html">MIT License</a>
-            </div>
+            <p>Offline X.509 certificate, JKS/PKCS12 keystore, and Spring/K8s/Docker/Nginx compliance inspector with SARIF 2.1.0, JSON, and CSV exports.</p>
+            <div class="tool-links"><a class="primary-link" href="https://plugins.jetbrains.com/plugin/37715-cert--config-inspector">JetBrains</a> <a href="/privacy/cert-config-inspector.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="jetbrains" data-search="sql migration safety guard jetbrains intellij datagrip flyway liquibase ddl schema">
-            <div class="tool-top"><span class="tool-runtime">Offline JVM &middot; Free</span><span>JetBrains Marketplace</span></div>
+          <article class="tool-card" data-eco="jetbrains" data-state="live" data-search="sql migration safety guard jetbrains intellij datagrip flyway liquibase ddl schema 37716 m8 sql &amp; migration safety guard">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · Free</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/jetbrains-sql-migration-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>SQL &amp; Migration Safety Guard</h4></div>
             <p>Deterministic offline SQL, Flyway, and Liquibase destructive-migration and schema-safety guard for IntelliJ IDEA and DataGrip.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://plugins.jetbrains.com/plugin/37716-sql--migration-safety-guard">JetBrains Marketplace</a>
-              <a href="/privacy/sql-migration-guard.html">Privacy</a>
-              <a href="/license-mit.html">MIT License</a>
-            </div>
+            <div class="tool-links"><a class="primary-link" href="https://plugins.jetbrains.com/plugin/37716-sql--migration-safety-guard">JetBrains</a> <a href="/privacy/sql-migration-guard.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="jetbrains" data-search="eu cra sbom license auditor jetbrains intellij cyclonedx spdx copyleft slopsquatting">
-            <div class="tool-top"><span class="tool-runtime">Offline JVM &middot; Free</span><span>JetBrains Marketplace</span></div>
+          <article class="tool-card" data-eco="jetbrains" data-state="live" data-search="eu cra sbom license auditor jetbrains intellij cyclonedx spdx copyleft slopsquatting 37727 m16 eu cra sbom &amp; license auditor">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · Free</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/jetbrains-cra-sbom-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>EU CRA SBOM &amp; License Auditor</h4></div>
             <p>Offline EU Cyber Resilience Act (CRA) CycloneDX 1.6 / SPDX 2.3 SBOM generator, copyleft license auditor, and AI-slopsquatting guard for 6 ecosystems.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://plugins.jetbrains.com/plugin/37727-eu-cra-sbom--license-auditor">JetBrains Marketplace</a>
-              <a href="/privacy/cra-sbom-auditor.html">Privacy</a>
-              <a href="/license-mit.html">MIT License</a>
-            </div>
+            <div class="tool-links"><a class="primary-link" href="https://plugins.jetbrains.com/plugin/37727-eu-cra-sbom--license-auditor">JetBrains</a> <a href="/privacy/cra-sbom-auditor.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="jetbrains" data-search="api contract owasp guard jetbrains intellij openapi swagger asyncapi protobuf breaking change">
-            <div class="tool-top"><span class="tool-runtime">Offline JVM &middot; Free</span><span>JetBrains Marketplace</span></div>
+          <article class="tool-card" data-eco="jetbrains" data-state="live" data-search="api contract owasp guard jetbrains intellij openapi swagger asyncapi protobuf breaking change 37728 m17 api contract &amp; owasp guard">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · Free</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/assets/icons/jetbrains-api-contract-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>API Contract &amp; OWASP Guard</h4></div>
             <p>Offline OpenAPI, Swagger 2.0, AsyncAPI, and Protobuf breaking-change diff engine and OWASP API Top 10 (2023) static auditor.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://plugins.jetbrains.com/plugin/37728-api-contract--owasp-guard">JetBrains Marketplace</a>
-              <a href="/privacy/api-contract-guard.html">Privacy</a>
-              <a href="/license-mit.html">MIT License</a>
-            </div>
+            <div class="tool-links"><a class="primary-link" href="https://plugins.jetbrains.com/plugin/37728-api-contract--owasp-guard">JetBrains</a> <a href="/privacy/api-contract-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="jetbrains" data-state="live" data-search="iac cloud finops guard jetbrains terraform kubernetes helm dockerfile blast radius 37915 m23 iac &amp; cloud finops guard">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/jetbrains-iac-finops-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>IaC &amp; Cloud FinOps Guard</h4></div>
+            <p>Offline Terraform, Kubernetes, Helm, and Dockerfile security blast-radius and cloud cost-spike analyzer with SARIF 2.1.0, JSON, and CSV exports.</p>
+            <div class="tool-links"><a class="primary-link" href="https://plugins.jetbrains.com/plugin/37915-iac--cloud-finops-guard">JetBrains</a> <a href="/privacy/jetbrains-iac-finops-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="jetbrains" data-state="live" data-search="cicd mcp supply chain security guard jetbrains github actions gitlab azure 37914 m24 ci/cd &amp; mcp security guard">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/jetbrains-cicd-mcp-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>CI/CD &amp; MCP Security Guard</h4></div>
+            <p>Offline GitHub Actions, GitLab CI, Azure Pipelines, npm lifecycle, and AI-agent MCP config auditor catching workflow injection and unpinned tags.</p>
+            <div class="tool-links"><a class="primary-link" href="https://plugins.jetbrains.com/plugin/37914-ci-cd--mcp-security-guard">JetBrains</a> <a href="/privacy/jetbrains-cicd-mcp-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="jetbrains" data-state="live" data-search="gdpr hipaa soc2 pii data residency auditor jetbrains 37932 m37 gdpr, hipaa &amp; soc 2 pii auditor">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/jetbrains-gdpr-pii-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>GDPR, HIPAA &amp; SOC 2 PII Auditor</h4></div>
+            <p>Offline PII/PHI leak, sensitive-field logging, and cross-border data-residency auditor for JetBrains IDEs with SARIF 2.1.0 and Article 30 exports.</p>
+            <div class="tool-links"><a class="primary-link" href="https://plugins.jetbrains.com/plugin/37932-gdpr-hipaa--soc-2-pii--data-residency-auditor">JetBrains</a> <a href="/privacy/jetbrains-gdpr-pii-auditor.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="jetbrains" data-state="live" data-search="event schema evolution guard kafka avro protobuf asyncapi jetbrains 37933 m38 event schema evolution guard">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/jetbrains-event-schema-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>Event Schema Evolution Guard</h4></div>
+            <p>Offline Kafka, Avro, Protobuf, and AsyncAPI wire-compatibility guard catching breaking removals, tag reuse, and enum narrowing inside JetBrains IDEs.</p>
+            <div class="tool-links"><a class="primary-link" href="https://plugins.jetbrains.com/plugin/37933-event-schema-evolution-guard-kafka--avro--protobuf-">JetBrains</a> <a href="/privacy/jetbrains-event-schema-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="jetbrains" data-state="live" data-search="eu ai act llm sdk security guard jetbrains 37934 m39 eu ai act &amp; llm-sdk security guard">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/jetbrains-eu-ai-act-llm-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>EU AI Act &amp; LLM-SDK Security Guard</h4></div>
+            <p>Offline EU AI Act Annex III/Art. 50 checks, LLM SDK safety auditing, and prompt-injection static guard built natively for JetBrains IDEs.</p>
+            <div class="tool-links"><a class="primary-link" href="https://plugins.jetbrains.com/plugin/37934-eu-ai-act--llm-sdk-security-guard">JetBrains</a> <a href="/privacy/jetbrains-eu-ai-act-llm-guard.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="jetbrains" data-state="review" data-search="eaa en 301 549 wcag 2.2 accessibility auditor jetbrains 37984 m40 eaa &amp; wcag 2.2 accessibility auditor">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · #37984</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/jetbrains-eaa-wcag-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>EAA &amp; WCAG 2.2 Accessibility Auditor</h4></div>
+            <p>Offline EN 301 549 / WCAG 2.2 static accessibility auditor for HTML, JSX/TSX, Vue, Svelte, Angular, and CSS in JetBrains IDEs (in Marketplace review).</p>
+            <div class="tool-links"><a href="/privacy/jetbrains-eaa-wcag-auditor.html">Privacy</a> <a href="/license-mit.html">MIT License</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="jetbrains" data-state="review" data-search="orm database performance n+1 guard hibernate jpa spring data jetbrains 37985 m41 orm &amp; database performance / n+1 guard">
+            <div class="tool-top"><span class="tool-runtime">Offline JVM · #37985</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/jetbrains-orm-db-perf-guard.svg" width="38" height="38" loading="lazy" alt=""><h4>ORM &amp; Database Performance / N+1 Guard</h4></div>
+            <p>Offline N+1 query loop, missing index, and @Transactional anti-pattern guard for Hibernate/JPA, Spring Data, and SQL in JetBrains IDEs (in review).</p>
+            <div class="tool-links"><a href="/privacy/jetbrains-orm-db-perf-guard.html">Privacy</a> <a href="/license-mit.html">MIT License</a></div>
           </article>
         </div>
       </div>
+      <div class="eco-group" data-group="azure">
+        <div class="eco-header">
+          <div class="eco-title-row">
+            <h3>Azure DevOps Marketplace</h3>
+            <span class="eco-spec">9/9 Live · Runner-Local Node24</span>
+          </div>
+          <a class="eco-link" href="https://marketplace.visualstudio.com/publishers/datadock-labs">Publisher page →</a>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card" data-eco="azure" data-state="live" data-search="devsecops eu cra compliance gate azure devops pipelines sbom dotnet nuget bicep arm terraform kubernetes m30 devsecops &amp; eu cra compliance gate">
+            <div class="tool-top"><span class="tool-runtime">Node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/azure-devsecops-cra-gate.png" width="38" height="38" loading="lazy" alt=""><h4>DevSecOps &amp; EU CRA Compliance Gate</h4></div>
+            <p>Runner-local Azure Pipelines task combining CycloneDX 1.6 / SPDX 2.3 SBOM &amp; .NET/NuGet auditing, Bicep/ARM/Terraform/K8s checks, and SARIF 2.1.0.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.devsecops-cra-gate">Azure DevOps</a> <a href="/privacy/azure-devsecops-cra-gate.html">Privacy</a></div>
+          </article>
 
-      <!-- 5. monday.com Apps -->
+          <article class="tool-card" data-eco="azure" data-state="live" data-search="sql db migration safety gate azure devops pipelines ef core dacpac t-sql flyway liquibase prisma m42 sql &amp; db migration safety gate">
+            <div class="tool-top"><span class="tool-runtime">Node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/azure-sql-migration-gate.png" width="38" height="38" loading="lazy" alt=""><h4>SQL &amp; DB Migration Safety Gate</h4></div>
+            <p>Runner-local Azure Pipelines task catching destructive DDL, blocking locks, and unguarded migrations across EF Core, Dacpac/T-SQL, Flyway, Liquibase, and Prisma.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.sql-migration-safety-gate">Azure DevOps</a> <a href="/privacy/azure-sql-migration-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="azure" data-state="live" data-search="api event schema breaking gate azure devops pipelines openapi swagger avro protobuf asyncapi owasp m43 api &amp; event schema breaking gate">
+            <div class="tool-top"><span class="tool-runtime">Node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/azure-api-event-schema-gate.png" width="38" height="38" loading="lazy" alt=""><h4>API &amp; Event Schema Breaking Gate</h4></div>
+            <p>Runner-local Azure Pipelines task enforcing OpenAPI, Swagger, Avro, Protobuf, and AsyncAPI wire-compatibility and OWASP API Top 10 checks with SARIF 2.1.0.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.api-event-schema-gate">Azure DevOps</a> <a href="/privacy/azure-api-event-schema-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="azure" data-state="live" data-search="x509 tls sc-081v3 compliance gate azure devops pipelines cert expiry bicep kubernetes nginx m44 x.509 &amp; tls sc-081v3 compliance gate">
+            <div class="tool-top"><span class="tool-runtime">Node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/azure-cert-tls-gate.png" width="38" height="38" loading="lazy" alt=""><h4>X.509 &amp; TLS SC-081v3 Compliance Gate</h4></div>
+            <p>Runner-local Azure Pipelines task enforcing CA/B Forum SC-081v3 certificate lifespan rules (200d/100d/47d) and Bicep/Kubernetes/Nginx TLS hygiene.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.cert-tls-sc081v3-gate">Azure DevOps</a> <a href="/privacy/azure-cert-tls-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="azure" data-state="live" data-search="gdpr hipaa soc2 pii phi gate azure devops pipelines residency sha256 audit m45 gdpr / hipaa / soc 2 pii gate">
+            <div class="tool-top"><span class="tool-runtime">Node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/azure-gdpr-pii-gate.png" width="38" height="38" loading="lazy" alt=""><h4>GDPR / HIPAA / SOC 2 PII Gate</h4></div>
+            <p>Runner-local Azure Pipelines task preventing PII/PHI logging, unencrypted storage, and cross-border residency drift with deterministic SHA-256 audit reports.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.gdpr-pii-compliance-gate">Azure DevOps</a> <a href="/privacy/azure-gdpr-pii-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="azure" data-state="live" data-search="azure bicep arm entra id rbac least privilege security gate m87 azure bicep, arm &amp; entra id rbac gate">
+            <div class="tool-top"><span class="tool-runtime">Node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/azure-bicep-entra-rbac-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>Azure Bicep, ARM &amp; Entra ID RBAC Gate</h4></div>
+            <p>Flags over-privileged Entra ID role assignments, public storage/network exposures, and insecure Bicep/ARM templates with SARIF 2.1.0 output.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.azure-bicep-entra-rbac-gate">Azure DevOps</a> <a href="/privacy/azure-bicep-entra-rbac-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="azure" data-state="live" data-search="dotnet nuget supply chain ef core performance security gate azure pipelines m88 .net, nuget supply-chain &amp; ef core gate">
+            <div class="tool-top"><span class="tool-runtime">Node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/azure-dotnet-nuget-efcore-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>.NET, NuGet Supply-Chain &amp; EF Core Gate</h4></div>
+            <p>Audits .csproj/NuGet lockfiles, copyleft risks, and EF Core N+1 / destructive migration anti-patterns directly inside Azure Pipelines.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.dotnet-nuget-efcore-gate">Azure DevOps</a> <a href="/privacy/azure-dotnet-nuget-efcore-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="azure" data-state="live" data-search="post-quantum pqc cbom cyclonedx cnsa 2.0 azure pipelines gate m89 post-quantum (pqc) &amp; cyclonedx cbom gate">
+            <div class="tool-top"><span class="tool-runtime">Node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/azure-pqc-cbom-readiness-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>Post-Quantum (PQC) &amp; CycloneDX CBOM Gate</h4></div>
+            <p>Scans Azure Pipelines repositories for quantum-vulnerable RSA/ECDSA/SHA-1 primitives and emits CycloneDX CBOM inventories for CNSA 2.0 readiness.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.pqc-cbom-readiness-gate">Azure DevOps</a> <a href="/privacy/azure-pqc-cbom-readiness-gate.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="azure" data-state="live" data-search="eu ai act azure openai llm sdk governance finops aibom azure pipelines gate m90 eu ai act, azure openai &amp; llm-sdk gate">
+            <div class="tool-top"><span class="tool-runtime">Node24 · MIT</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/azure-eu-ai-act-openai-gate.svg" width="38" height="38" loading="lazy" alt=""><h4>EU AI Act, Azure OpenAI &amp; LLM-SDK Gate</h4></div>
+            <p>Audits Azure OpenAI &amp; LLM-SDK deployments for retired model IDs, unbounded token costs, missing AI-BOM metadata, and EU AI Act Annex III gaps.</p>
+            <div class="tool-links"><a class="primary-link" href="https://marketplace.visualstudio.com/items?itemName=datadock-labs.eu-ai-act-openai-gate">Azure DevOps</a> <a href="/privacy/azure-eu-ai-act-openai-gate.html">Privacy</a></div>
+          </article>
+        </div>
+      </div>
+      <div class="eco-group" data-group="apify">
+        <div class="eco-header">
+          <div class="eco-title-row">
+            <h3>Apify Store Auto-MCP Actors</h3>
+            <span class="eco-spec">7/10 Live Free · 3 In Queue</span>
+          </div>
+          <a class="eco-link" href="https://apify.com/datadock-labs">Apify profile →</a>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card" data-eco="apify" data-state="live" data-search="website screenshot pdf api apify actor batch http cookie banners  website screenshot &amp; pdf api">
+            <div class="tool-top"><span class="tool-runtime">Apify Actor · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-screenshot-pdf.png" width="38" height="38" loading="lazy" alt=""><h4>Website Screenshot &amp; PDF API</h4></div>
+            <p>Clean screenshots and PDFs of web pages via API with cookie banners and ads removed. Supports batch runs or fast HTTP endpoints.</p>
+            <div class="tool-links"><a class="primary-link" href="https://apify.com/datadock-labs/website-screenshot-pdf">Open on Apify</a> <a href="/support.html">Support</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="apify" data-state="live" data-search="google sheets sync apify actor append replace upsert rows  google sheets sync">
+            <div class="tool-top"><span class="tool-runtime">Apify Actor · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-google-sheets-sync.png" width="38" height="38" loading="lazy" alt=""><h4>Google Sheets Sync</h4></div>
+            <p>Send exported dataset rows to Google Sheets: append, replace, or upsert rows cleanly, or import a sheet back into your pipeline.</p>
+            <div class="tool-links"><a class="primary-link" href="https://apify.com/datadock-labs/google-sheets-sync">Open on Apify</a> <a href="/support.html">Support</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="apify" data-state="live" data-search="apify tls x509 sc-081v3 post-quantum pqc domain auditor auto-mcp m91 tls / x.509 sc-081v3 &amp; pqc auditor">
+            <div class="tool-top"><span class="tool-runtime">Auto-MCP · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-tls-sc081v3-pqc-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>TLS / X.509 SC-081v3 &amp; PQC Auditor</h4></div>
+            <p>Browserless bulk domain auditor inspecting TLS versions, CA/B SC-081v3 (100d/47d) cert lifespan, and post-quantum key-exchange readiness.</p>
+            <div class="tool-links"><a class="primary-link" href="https://apify.com/datadock-labs/tls-sc081v3-pqc-auditor">Open on Apify</a> <a href="/privacy/apify-tls-sc081v3-pqc-auditor.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="apify" data-state="live" data-search="apify pci-dss 6.4.3 11.6.1 script sri csp security headers auditor auto-mcp m92 pci-dss 6.4.3 / 11.6.1 script sri auditor">
+            <div class="tool-top"><span class="tool-runtime">Auto-MCP · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-pci-dss-script-sri-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>PCI-DSS 6.4.3 / 11.6.1 Script SRI Auditor</h4></div>
+            <p>Fetches live checkout/site HTML and headers without a browser to flag missing SRI hashes, weak CSP directives, and script-integrity drift.</p>
+            <div class="tool-links"><a class="primary-link" href="https://apify.com/datadock-labs/pci-dss-script-sri-auditor">Open on Apify</a> <a href="/privacy/apify-pci-dss-script-sri-auditor.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="apify" data-state="live" data-search="apify ai crawler robots.txt llms.txt sitemap security.txt auditor auto-mcp m93 ai-crawler, llms.txt &amp; security.txt auditor">
+            <div class="tool-top"><span class="tool-runtime">Auto-MCP · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-ai-crawler-llms-txt-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>AI-Crawler, llms.txt &amp; security.txt Auditor</h4></div>
+            <p>Checks robots.txt AI bot policies, llms.txt, sitemap.xml, and /.well-known/security.txt across domains with deterministic JSON output.</p>
+            <div class="tool-links"><a class="primary-link" href="https://apify.com/datadock-labs/ai-crawler-llms-txt-auditor">Open on Apify</a> <a href="/privacy/apify-ai-crawler-llms-txt-auditor.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="apify" data-state="live" data-search="apify email domain auth compliance spf dkim dmarc mta-sts bimi caa auditor auto-mcp m94 email &amp; domain auth auditor (spf/dmarc)">
+            <div class="tool-top"><span class="tool-runtime">Auto-MCP · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-email-domain-auth-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>Email &amp; Domain Auth Auditor (SPF/DMARC)</h4></div>
+            <p>Bulk DNS auditor validating SPF, DKIM, DMARC, MTA-STS, TLS-RPT, BIMI, and CAA records with pass/warn/fail evidence per domain.</p>
+            <div class="tool-links"><a class="primary-link" href="https://apify.com/datadock-labs/email-domain-auth-auditor">Open on Apify</a> <a href="/privacy/apify-email-domain-auth-auditor.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="apify" data-state="live" data-search="apify tech stack eol dora nis2 third-party subprocessor fingerprinter auto-mcp m95 tech stack, eol &amp; dora subprocessor scan">
+            <div class="tool-top"><span class="tool-runtime">Auto-MCP · Free</span><span class="s-badge live">Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-tech-stack-dora-subprocessor.svg" width="38" height="38" loading="lazy" alt=""><h4>Tech Stack, EOL &amp; DORA Subprocessor Scan</h4></div>
+            <p>Fingerprints exposed frameworks, end-of-life server headers, and third-party CDN/analytics subprocessors for DORA &amp; NIS2 vendor inventories.</p>
+            <div class="tool-links"><a class="primary-link" href="https://apify.com/datadock-labs/tech-stack-dora-subprocessor">Open on Apify</a> <a href="/privacy/apify-tech-stack-dora-subprocessor.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="apify" data-state="review" data-search="apify eaa en 301 549 wcag 2.2 static html bulk accessibility auditor queue m96 eaa &amp; wcag 2.2 static html bulk auditor">
+            <div class="tool-top"><span class="tool-runtime">Built · Pending Pub</span><span class="s-badge queue">In Queue</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-eaa-wcag-static-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>EAA &amp; WCAG 2.2 Static HTML Bulk Auditor</h4></div>
+            <p>Browserless static HTML accessibility scanner for EN 301 549 &amp; WCAG 2.2 AA compliance across URL lists (built, awaiting Apify 24h publish cap).</p>
+            <div class="tool-links"><a href="/privacy/apify-eaa-wcag-static-auditor.html">Privacy</a> <a href="/support.html">Support</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="apify" data-state="review" data-search="apify gdpr eprivacy pre-consent cookie set-cookie tracker auditor queue m97 gdpr pre-consent cookie &amp; tracker auditor">
+            <div class="tool-top"><span class="tool-runtime">Built · Pending Pub</span><span class="s-badge queue">In Queue</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-gdpr-preconsent-cookie-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>GDPR Pre-Consent Cookie &amp; Tracker Auditor</h4></div>
+            <p>Inspects pre-consent Set-Cookie flags (Secure/HttpOnly/SameSite) and embedded tracker domains over HTTP (built, awaiting Apify 24h publish cap).</p>
+            <div class="tool-links"><a href="/privacy/apify-gdpr-preconsent-cookie-auditor.html">Privacy</a> <a href="/support.html">Support</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="apify" data-state="review" data-search="apify sbom vex lockfile ai slopsquatting osv.dev verifier queue m98 sbom / vex &amp; ai-slopsquatting verifier">
+            <div class="tool-top"><span class="tool-runtime">Built · Pending Pub</span><span class="s-badge queue">In Queue</span></div>
+            <div class="tool-head"><img src="/assets/icons/apify-sbom-vex-slopsquat-verifier.svg" width="38" height="38" loading="lazy" alt=""><h4>SBOM / VEX &amp; AI-Slopsquatting Verifier</h4></div>
+            <p>Cross-checks lockfiles and CycloneDX SBOM packages against live registry existence &amp; OSV.dev advisories (built, awaiting Apify 24h publish cap).</p>
+            <div class="tool-links"><a href="/privacy/apify-sbom-vex-slopsquat-verifier.html">Privacy</a> <a href="/support.html">Support</a></div>
+          </article>
+        </div>
+      </div>
+      <div class="eco-group" data-group="browser">
+        <div class="eco-header">
+          <div class="eco-title-row">
+            <h3>Browser Extensions (MV3 Local)</h3>
+            <span class="eco-spec">5 Live (Edge 5/6) · 1 In Review</span>
+          </div>
+          <span class="eco-link">Chrome · Edge · Firefox</span>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card" data-eco="browser" data-state="live" data-search="qa evidence packager browser extension chrome edge firefox bug bundle dom console a11y pii redaction m10 qa evidence packager">
+            <div class="tool-top"><span class="tool-runtime">Chrome · Edge · Firefox</span><span class="s-badge live">Live 3/3</span></div>
+            <div class="tool-head"><img src="/assets/icons/qa-evidence-packager.png" width="38" height="38" loading="lazy" alt=""><h4>QA Evidence Packager</h4></div>
+            <p>One-click 100% local bug and audit bundles (DOM, console errors, Resource Timing, a11y checks) with default-ON PII redaction and Jira/GitHub/JSON export.</p>
+            <div class="tool-links"><a class="primary-link" href="https://chromewebstore.google.com/detail/qa-evidence-packager-%E2%80%94-lo/dnkeinkjaghejhlgmplibedhahgenknp">Chrome</a> <a href="https://microsoftedge.microsoft.com/addons/detail/gcknphehgiifllighociemacnmgfdalm">Edge</a> <a href="https://addons.mozilla.org/firefox/addon/qa-evidence-packager/">Firefox</a> <a href="/privacy/qa-evidence-packager.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="browser" data-state="live" data-search="shadow ai prompt dlp guard browser extension edge chrome firefox pii jwt iban api key firewall m28 shadow-ai prompt dlp guard">
+            <div class="tool-top"><span class="tool-runtime">Chrome · Edge · AMO Rev</span><span class="s-badge live">Live 2/3</span></div>
+            <div class="tool-head"><img src="/assets/icons/shadow-ai-prompt-dlp.png" width="38" height="38" loading="lazy" alt=""><h4>Shadow-AI Prompt DLP Guard</h4></div>
+            <p>100% local browser prompt firewall masking API keys, JWTs, IBANs, and PII before sending to web AI tools with reversible copy-back and zero servers.</p>
+            <div class="tool-links"><a class="primary-link" href="https://chromewebstore.google.com/detail/middpbfjimahopjhjapodgghihikilkf">Chrome</a> <a href="https://microsoftedge.microsoft.com/addons/detail/gdhhliilhfjmoebgnpahahfigmoppbjc">Edge</a> <a href="/privacy/shadow-ai-prompt-dlp.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="browser" data-state="live" data-search="tidy screenshot full page pdf cookie banners browser extension chrome edge firefox 18 languages  tidy screenshot">
+            <div class="tool-top"><span class="tool-runtime">Chrome · Edge · Firefox</span><span class="s-badge live">Live 3/3</span></div>
+            <div class="tool-head"><img src="/assets/tidy-screenshot.png" width="38" height="38" loading="lazy" alt=""><h4>Tidy Screenshot</h4></div>
+            <p>Full-page screenshots and PDFs without cookie banners, chat bubbles, or ad gaps. Built-in editor with blur, 18 languages, zero tracking.</p>
+            <div class="tool-links"><a class="primary-link" href="/tidy-screenshot/">Overview</a> <a href="https://chromewebstore.google.com/detail/tidy-screenshot-full-page/hnphaoicacdffinbiahcbacaanooompa">Chrome</a> <a href="https://microsoftedge.microsoft.com/addons/detail/jlecccfnklojjjmgcpjckaiblgcnnkgg">Edge</a> <a href="https://addons.mozilla.org/firefox/addon/tidy-screenshot/">Firefox</a> <a href="/privacy/tidy-screenshot.html">Privacy</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="browser" data-state="review" data-search="eaa wcag 2.2 evidence auditor en 301 549 browser extension edge firefox m29 eaa &amp; wcag 2.2 evidence auditor">
+            <div class="tool-top"><span class="tool-runtime">Edge · AMO Rev · CWS Q</span><span class="s-badge review">In Review</span></div>
+            <div class="tool-head"><img src="/assets/icons/eaa-wcag-evidence-auditor.png" width="38" height="38" loading="lazy" alt=""><h4>EAA &amp; WCAG 2.2 Evidence Auditor</h4></div>
+            <p>100% local MV3 accessibility auditor generating EN 301 549 &amp; WCAG 2.1–2.2 AA SHA-256 evidence packs from the active browser tab (in store review).</p>
+            <div class="tool-links"><a href="/privacy/eaa-wcag-evidence-auditor.html">Privacy</a> <a href="/support.html">Support</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="browser" data-state="live" data-search="pci-dss 6.4.3 11.6.1 script sri csp checkout integrity browser extension edge firefox cgedndeinhjlobnolkiailcboenofjhg m99 pci-dss 6.4.3 / 11.6.1 script sri auditor">
+            <div class="tool-top"><span class="tool-runtime">Edge Live · AMO Rev</span><span class="s-badge live">Edge Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/pci-dss-script-sri-browser-auditor.svg" width="38" height="38" loading="lazy" alt=""><h4>PCI-DSS 6.4.3 / 11.6.1 Script SRI Auditor</h4></div>
+            <p>100% local MV3 checkout inspector checking third-party script Subresource Integrity (SRI), CSP headers, and runtime script changes (Edge 0.1.0 live; AMO in review).</p>
+            <div class="tool-links"><a class="primary-link" href="https://microsoftedge.microsoft.com/addons/detail/cgedndeinhjlobnolkiailcboenofjhg">Edge</a> <a href="/privacy/pci-dss-script-sri-browser-auditor.html">Privacy</a> <a href="/support.html">Support</a></div>
+          </article>
+
+          <article class="tool-card" data-eco="browser" data-state="live" data-search="sso saml oidc oauth 2.1 jwt graphql cors security inspector browser extension edge firefox gjigbahimfledgnhnpnhdpkomoobomli m100 sso (saml/oidc), jwt &amp; cors inspector">
+            <div class="tool-top"><span class="tool-runtime">Edge Live · AMO Rev</span><span class="s-badge live">Edge Live</span></div>
+            <div class="tool-head"><img src="/assets/icons/sso-saml-jwt-cors-inspector.svg" width="38" height="38" loading="lazy" alt=""><h4>SSO (SAML/OIDC), JWT &amp; CORS Inspector</h4></div>
+            <p>100% local MV3 inspector decoding SAML assertions, OIDC/OAuth 2.1 flows, JWT claims, GraphQL flags, and CORS headers with zero egress (Edge 0.1.0 live; AMO in review).</p>
+            <div class="tool-links"><a class="primary-link" href="https://microsoftedge.microsoft.com/addons/detail/gjigbahimfledgnhnpnhdpkomoobomli">Edge</a> <a href="/privacy/sso-saml-jwt-cors-inspector.html">Privacy</a> <a href="/support.html">Support</a></div>
+          </article>
+        </div>
+      </div>
       <div class="eco-group" data-group="monday">
         <div class="eco-header">
           <div class="eco-title-row">
             <h3>monday.com Apps (<code>monday code</code> EU)</h3>
-            <span class="eco-spec">4/4 Live Install &middot; Marketplace Review</span>
+            <span class="eco-spec">4/4 Live Install · Marketplace Review</span>
           </div>
-          <span class="eco-link">Stateless &middot; Sidekick Ready &middot; Zero PII</span>
+          <span class="eco-link">Stateless · Sidekick Ready · Zero PII</span>
         </div>
         <div class="tool-grid two-col">
-          <article class="tool-card" data-eco="monday" data-search="board rollup subitem totals monday.com bigint sum avg sidekick csv json">
-            <div class="tool-top"><span class="tool-runtime">monday code EU &middot; Sidekick</span><span>monday.com</span></div>
+          <article class="tool-card" data-eco="monday" data-state="live" data-search="board rollup subitem totals monday.com bigint sum avg sidekick csv json m5 board rollup &amp; subitem totals">
+            <div class="tool-top"><span class="tool-runtime">monday code EU · Sidekick</span><span class="s-badge live">EU Live · Rev</span></div>
             <div class="tool-head"><img src="/assets/icons/monday-board-rollup.png" width="38" height="38" loading="lazy" alt=""><h4>Board Rollup &amp; Subitem Totals</h4></div>
-            <p>Zero-PII cross-board and subitem numeric aggregation (SUM, AVG, MIN, MAX, COUNT, COMPLETION_PCT, WEIGHTED_AVG) with BigInt precision and monday Sidekick support.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://auth.monday.com/oauth2/authorize?client_id=730521d2c57dae0714bb7ef74489112f&amp;response_type=install">Add to monday.com</a>
-              <a href="/apps/monday-board-rollup/">Docs</a>
-              <a href="/apps/monday-board-rollup/demo.html">Demo</a>
-              <a href="/privacy/monday-board-rollup.html">Privacy</a>
-            </div>
+            <p>Zero-PII cross-board and subitem numeric aggregation (SUM, AVG, MIN, MAX, COUNT, COMPLETION_PCT, WEIGHTED_AVG) with BigInt precision and Sidekick.</p>
+            <div class="tool-links"><a class="primary-link" href="https://auth.monday.com/oauth2/authorize?client_id=730521d2c57dae0714bb7ef74489112f&amp;response_type=install">Install</a> <a href="/apps/monday-board-rollup/">Docs</a> <a href="/apps/monday-board-rollup/demo.html">Demo</a> <a href="/privacy/monday-board-rollup.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="monday" data-search="relative date subitem templates monday.com business days holiday dag schedule sidekick">
-            <div class="tool-top"><span class="tool-runtime">monday code EU &middot; Sidekick</span><span>monday.com</span></div>
+          <article class="tool-card" data-eco="monday" data-state="live" data-search="relative date subitem templates monday.com business days holiday dag schedule sidekick m6 relative-date subitem templates">
+            <div class="tool-top"><span class="tool-runtime">monday code EU · Sidekick</span><span class="s-badge live">EU Live · Rev</span></div>
             <div class="tool-head"><img src="/assets/icons/monday-subitem-templates.png" width="38" height="38" loading="lazy" alt=""><h4>Relative-Date Subitem Templates</h4></div>
-            <p>Deterministic business-day subitem scheduling with pre/post anchor offsets, holiday skipping, DAG dependency cycle protection, and monday Sidekick support.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://auth.monday.com/oauth2/authorize?client_id=a5703234ce446a56e066eecb86af1319&amp;response_type=install">Add to monday.com</a>
-              <a href="/apps/monday-subitem-templates/">Docs</a>
-              <a href="/apps/monday-subitem-templates/demo.html">Demo</a>
-              <a href="/privacy/monday-subitem-templates.html">Privacy</a>
-            </div>
+            <p>Deterministic business-day subitem scheduling with pre/post anchor offsets, holiday skipping, DAG cycle protection, and monday Sidekick support.</p>
+            <div class="tool-links"><a class="primary-link" href="https://auth.monday.com/oauth2/authorize?client_id=a5703234ce446a56e066eecb86af1319&amp;response_type=install">Install</a> <a href="/apps/monday-subitem-templates/">Docs</a> <a href="/apps/monday-subitem-templates/demo.html">Demo</a> <a href="/privacy/monday-subitem-templates.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="monday" data-search="multi step approval audit trail monday.com quorum sod sha256 soc2 iso27001 sidekick">
-            <div class="tool-top"><span class="tool-runtime">monday code EU &middot; Sidekick</span><span>monday.com</span></div>
+          <article class="tool-card" data-eco="monday" data-state="live" data-search="multi step approval audit trail monday.com quorum sod sha256 soc2 iso27001 sidekick m14 multi-step approval &amp; audit trail">
+            <div class="tool-top"><span class="tool-runtime">monday code EU · Sidekick</span><span class="s-badge live">EU Live · Rev</span></div>
             <div class="tool-head"><img src="/assets/icons/monday-approval-audit.png" width="38" height="38" loading="lazy" alt=""><h4>Multi-Step Approval &amp; Audit Trail</h4></div>
-            <p>Stateless sequential and N-of-M quorum approval workflows with Segregation of Duties (SoD), SHA-256 tamper-evident evidence chain, and monday Sidekick support.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://auth.monday.com/oauth2/authorize?client_id=f8fac3930812aeaf73adf2fd1e6c5e66&amp;response_type=install">Add to monday.com</a>
-              <a href="/apps/monday-approval-audit/">Docs</a>
-              <a href="/apps/monday-approval-audit/demo.html">Demo</a>
-              <a href="/privacy/monday-approval-audit.html">Privacy</a>
-            </div>
+            <p>Stateless sequential and N-of-M quorum approval workflows with Segregation of Duties (SoD), SHA-256 tamper-evident chain, and monday Sidekick support.</p>
+            <div class="tool-links"><a class="primary-link" href="https://auth.monday.com/oauth2/authorize?client_id=f8fac3930812aeaf73adf2fd1e6c5e66&amp;response_type=install">Install</a> <a href="/apps/monday-approval-audit/">Docs</a> <a href="/apps/monday-approval-audit/demo.html">Demo</a> <a href="/privacy/monday-approval-audit.html">Privacy</a></div>
           </article>
 
-          <article class="tool-card" data-eco="monday" data-search="sla timer budget variance guard monday.com escalation business hours bigint sidekick">
-            <div class="tool-top"><span class="tool-runtime">monday code EU &middot; Sidekick</span><span>monday.com</span></div>
+          <article class="tool-card" data-eco="monday" data-state="live" data-search="sla timer budget variance guard monday.com escalation business hours bigint sidekick m15 sla timer &amp; budget variance guard">
+            <div class="tool-top"><span class="tool-runtime">monday code EU · Sidekick</span><span class="s-badge live">EU Live · Rev</span></div>
             <div class="tool-head"><img src="/assets/icons/monday-sla-budget-guard.png" width="38" height="38" loading="lazy" alt=""><h4>SLA Timer &amp; Budget Variance Guard</h4></div>
-            <p>Stateless UTC business-hours SLA clocks with customer-wait pauses, L1&ndash;L3 escalations, exact BigInt budget variance tracking, and monday Sidekick support.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://auth.monday.com/oauth2/authorize?client_id=bf535a95aadd040a0919ac1f9d2b74cc&amp;response_type=install">Add to monday.com</a>
-              <a href="/apps/monday-sla-budget-guard/">Docs</a>
-              <a href="/apps/monday-sla-budget-guard/demo.html">Demo</a>
-              <a href="/privacy/monday-sla-budget-guard.html">Privacy</a>
-            </div>
+            <p>Stateless UTC business-hours SLA clocks with customer-wait pauses, L1–L3 escalations, exact BigInt budget variance tracking, and Sidekick support.</p>
+            <div class="tool-links"><a class="primary-link" href="https://auth.monday.com/oauth2/authorize?client_id=bf535a95aadd040a0919ac1f9d2b74cc&amp;response_type=install">Install</a> <a href="/apps/monday-sla-budget-guard/">Docs</a> <a href="/apps/monday-sla-budget-guard/demo.html">Demo</a> <a href="/privacy/monday-sla-budget-guard.html">Privacy</a></div>
           </article>
         </div>
       </div>
-
-      <!-- 6. Browser Extensions -->
-      <div class="eco-group" data-group="browser">
+      <div class="eco-group" data-group="workspace">
         <div class="eco-header">
           <div class="eco-title-row">
-            <h3>Browser Extensions</h3>
-            <span class="eco-spec">100% Local &middot; Zero Server</span>
+            <h3>Google Workspace Companion</h3>
+            <span class="eco-spec">1/1 Live · Non-Sensitive Scopes</span>
           </div>
-          <span class="eco-link">Chrome &middot; Microsoft Edge &middot; Firefox</span>
-        </div>
-        <div class="tool-grid">
-          <article class="tool-card" data-eco="browser" data-search="qa evidence packager browser extension chrome edge firefox bug bundle dom console a11y pii redaction">
-            <div class="tool-top"><span class="tool-runtime">Chrome &middot; Edge &middot; Firefox</span><span>Live 3/3</span></div>
-            <div class="tool-head"><img src="/assets/icons/qa-evidence-packager.png" width="38" height="38" loading="lazy" alt=""><h4>QA Evidence Packager</h4></div>
-            <p>One-click 100% local bug and audit bundles (DOM, console errors, Resource Timing, a11y checks) with default-ON PII redaction and Jira/GitHub/JSON export.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://chromewebstore.google.com/detail/qa-evidence-packager-%E2%80%94-lo/dnkeinkjaghejhlgmplibedhahgenknp">Chrome</a>
-              <a href="https://microsoftedge.microsoft.com/addons/detail/gcknphehgiifllighociemacnmgfdalm">Edge</a>
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/qa-evidence-packager/">Firefox</a>
-              <a href="/privacy/qa-evidence-packager.html">Privacy</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="browser" data-search="shadow ai prompt dlp guard browser extension edge chrome firefox pii jwt iban api key firewall">
-            <div class="tool-top"><span class="tool-runtime">Chrome &middot; Edge Live &middot; AMO Review</span><span>Browser DLP</span></div>
-            <div class="tool-head"><img src="/assets/icons/shadow-ai-prompt-dlp.png" width="38" height="38" loading="lazy" alt=""><h4>Shadow-AI Prompt DLP Guard</h4></div>
-            <p>100% local browser prompt firewall masking API keys, JWTs, IBANs, and PII before sending to web AI tools with reversible copy-back and zero external servers.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://chromewebstore.google.com/detail/middpbfjimahopjhjapodgghihikilkf">Chrome</a>
-              <a href="https://microsoftedge.microsoft.com/addons/detail/gdhhliilhfjmoebgnpahahfigmoppbjc">Edge</a>
-              <a href="/privacy/shadow-ai-prompt-dlp.html">Privacy</a>
-              <a href="/support.html">Support</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="browser" data-search="tidy screenshot full page pdf cookie banners browser extension chrome edge firefox 18 languages">
-            <div class="tool-top"><span class="tool-runtime">Chrome &middot; Edge &middot; Firefox</span><span>18 Languages</span></div>
-            <div class="tool-head"><img src="/assets/tidy-screenshot.png" width="38" height="38" loading="lazy" alt=""><h4>Tidy Screenshot</h4></div>
-            <p>Full-page screenshots and PDFs without cookie banners, chat bubbles, or ad gaps. Built-in editor with blur, no account, and nothing leaves your browser.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="/tidy-screenshot/">Overview</a>
-              <a href="https://chromewebstore.google.com/detail/tidy-screenshot-full-page/hnphaoicacdffinbiahcbacaanooompa">Chrome</a>
-              <a href="https://microsoftedge.microsoft.com/addons/detail/jlecccfnklojjjmgcpjckaiblgcnnkgg">Edge</a>
-              <a href="https://addons.mozilla.org/firefox/addon/tidy-screenshot/">Firefox</a>
-              <a href="/privacy/tidy-screenshot.html">Privacy</a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- 7. Atlassian Cloud, Google Workspace & Apify -->
-      <div class="eco-group" data-group="other">
-        <div class="eco-header">
-          <div class="eco-title-row">
-            <h3>Atlassian Cloud, Google Workspace &amp; API Actors</h3>
-            <span class="eco-spec review">Runs on Atlassian &middot; Workspace &middot; Apify</span>
-          </div>
-          <a class="eco-link" href="/search-tables/">Search Tables docs &rarr;</a>
+          <a class="eco-link" href="/apps/table-totals/">Table Totals docs →</a>
         </div>
         <div class="tool-grid two-col">
-          <article class="tool-card" data-eco="other" data-search="search tables confluence atlassian forge cql reports csv export connect eol">
-            <div class="tool-top"><span class="tool-runtime">Runs on Atlassian &middot; In Review</span><span>Confluence Cloud</span></div>
-            <div class="tool-head"><img src="/assets/icons/search-tables.png" width="38" height="38" loading="lazy" alt=""><h4>Search Tables for Confluence</h4></div>
-            <p>Search Confluence with simple filters or CQL, display results as a sortable table on any page, save searches, and export to CSV. Runs entirely on Atlassian.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="/search-tables/">Documentation</a>
-              <a href="/search-tables/cql-validator.html">Free CQL Validator</a>
-              <a href="/search-tables/privacy.html">Privacy</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="other" data-search="table totals csv export google docs workspace add-on sum average tsv">
-            <div class="tool-top"><span class="tool-runtime">Google Workspace &middot; Free</span><span>Google Docs</span></div>
+          <article class="tool-card" data-eco="workspace" data-state="live" data-search="table totals csv export google docs workspace add-on sum average tsv  table totals &amp; csv export">
+            <div class="tool-top"><span class="tool-runtime">Google Docs · Free</span><span class="s-badge live">Live</span></div>
             <div class="tool-head"><img src="/apps/table-totals/icon-48.png" width="38" height="38" loading="lazy" alt=""><h4>Table Totals &amp; CSV Export</h4></div>
-            <p>Totals (Sum, Average, Count, Min, Max) for tables in Google Docs&trade; and one-click CSV/TSV export directly from the right side panel.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://workspace.google.com/marketplace/app/table_totals_csv_export/374395998091">Workspace Marketplace</a>
-              <a href="/apps/table-totals/">Docs</a>
-              <a href="/apps/table-totals/privacy.html">Privacy</a>
-              <a href="/apps/table-totals/terms.html">Terms</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="other" data-search="website screenshot pdf api apify actor batch http cookie banners">
-            <div class="tool-top"><span class="tool-runtime">Apify Actor &middot; Free</span><span>Automation API</span></div>
-            <div class="tool-head"><img src="/assets/icons/apify-screenshot-pdf.png" width="38" height="38" loading="lazy" alt=""><h4>Website Screenshot &amp; PDF API</h4></div>
-            <p>Screenshots and PDFs of any web page through an API, with cookie banners and ads removed. Supports batch runs or a fast HTTP endpoint.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://apify.com/datadock-labs/website-screenshot-pdf">Open on Apify</a>
-              <a href="/support.html">Support</a>
-            </div>
-          </article>
-
-          <article class="tool-card" data-eco="other" data-search="google sheets sync apify actor append replace upsert rows">
-            <div class="tool-top"><span class="tool-runtime">Apify Actor &middot; Free</span><span>Automation API</span></div>
-            <div class="tool-head"><img src="/assets/icons/apify-google-sheets-sync.png" width="38" height="38" loading="lazy" alt=""><h4>Google Sheets Sync</h4></div>
-            <p>Send scraped or exported dataset rows to Google Sheets: append, replace, or upsert rows cleanly, or import a sheet back into your pipeline.</p>
-            <div class="tool-links">
-              <a class="primary-link" href="https://apify.com/datadock-labs/google-sheets-sync">Open on Apify</a>
-              <a href="/support.html">Support</a>
-            </div>
+            <p>Totals (Sum, Average, Count, Min, Max) for tables in Google Docs and one-click CSV/TSV export directly from the right side panel.</p>
+            <div class="tool-links"><a class="primary-link" href="https://workspace.google.com/marketplace/app/table_totals_csv_export/374395998091">Workspace</a> <a href="/apps/table-totals/">Docs</a> <a href="/apps/table-totals/privacy.html">Privacy</a> <a href="/apps/table-totals/terms.html">Terms</a></div>
           </article>
         </div>
       </div>
 
       <div id="catalog-empty" class="empty-state">
-        <p><strong>No tools match that filter.</strong> Try searching <code>CRA</code>, <code>SQL</code>, <code>OWASP</code>, <code>TLS</code>, <code>WCAG</code>, or <code>MCP</code>.</p>
+        <p><strong>No tools match that filter.</strong> Try searching <code>PQC</code>, <code>PCI</code>, <code>AI Act</code>, <code>RLS</code>, <code>SQL</code>, or <code>WCAG</code>.</p>
         <button type="button" class="dd-btn" id="catalog-reset">Reset filters</button>
       </div>
     </div>
@@ -1197,14 +1573,15 @@
 
       <div class="standards-row" aria-label="Standards and formats supported">
         <span class="std-chip">EU CRA (CycloneDX 1.6 / SPDX 2.3)</span>
+        <span class="std-chip">PQC / CBOM (CNSA 2.0)</span>
+        <span class="std-chip">EU AI Act (Annex III / AI-BOM)</span>
+        <span class="std-chip">PCI-DSS 6.4.3 &amp; 11.6.1</span>
         <span class="std-chip">CA/B Forum SC-081v3</span>
-        <span class="std-chip">OWASP API Top 10</span>
+        <span class="std-chip">DORA &amp; NIS2</span>
         <span class="std-chip">EAA / EN 301 549 &amp; WCAG 2.2</span>
         <span class="std-chip">GDPR / HIPAA / SOC 2</span>
-        <span class="std-chip">DORA &amp; NIS2</span>
-        <span class="std-chip">EU AI Act</span>
-        <span class="std-chip">SARIF 2.1.0</span>
-        <span class="std-chip">stdio MCP (JSON-RPC 2.0)</span>
+        <span class="std-chip">OWASP API Top 10 / OAuth 2.1</span>
+        <span class="std-chip">SARIF 2.1.0 &amp; stdio MCP</span>
       </div>
     </div>
   </section>
@@ -1248,7 +1625,7 @@
     <div class="dd-footer-grid">
       <div class="dd-footer-col">
         <a class="dd-brand" href="/"><img src="/assets/datadock.png" alt=""><span>DataDock Labs</span></a>
-        <p style="margin:12px 0 0;max-width:34ch;line-height:1.55">Independent B2B software publisher building deterministic, zero-egress security, compliance, and governance tools.</p>
+        <p style="margin:12px 0 0;max-width:34ch;line-height:1.55">Independent B2B software publisher building 100 deterministic, zero-egress security, compliance, and governance tools.</p>
       </div>
       <div class="dd-footer-col">
         <h4>Marketplaces</h4>
@@ -1257,6 +1634,7 @@
           <li><a href="https://open-vsx.org/namespace/datadock-labs">Open VSX Registry</a></li>
           <li><a href="https://plugins.jetbrains.com/vendor/datadock-labs">JetBrains Marketplace</a></li>
           <li><a href="https://github.com/datadock-labs">GitHub Marketplace &amp; OSS</a></li>
+          <li><a href="https://apify.com/datadock-labs">Apify Store</a></li>
         </ul>
       </div>
       <div class="dd-footer-col">
@@ -1272,7 +1650,7 @@
       <div class="dd-footer-col">
         <h4>Trust &amp; Contact</h4>
         <ul>
-          <li><a href="/support.html">Support &amp; 49 Privacy Policies</a></li>
+          <li><a href="/support.html">Support &amp; 101 Privacy Policies</a></li>
           <li><a href="/terms.html">Terms of Service</a></li>
           <li><a href="/license-mit.html">MIT License</a></li>
           <li><a href="/llms.txt">llms.txt</a></li>
@@ -1289,16 +1667,18 @@
 
 <script>
 (() => {
-  const buttons = Array.from(document.querySelectorAll('#eco-filters .filter-pill'));
+  const ecoButtons = Array.from(document.querySelectorAll('#eco-filters .filter-pill'));
+  const stateButtons = Array.from(document.querySelectorAll('#state-filters .state-pill'));
   const searchInput = document.getElementById('catalog-search');
   const groups = Array.from(document.querySelectorAll('.eco-group'));
   const cards = Array.from(document.querySelectorAll('.tool-card'));
   const statusEl = document.getElementById('catalog-status');
   const emptyEl = document.getElementById('catalog-empty');
   const resetBtn = document.getElementById('catalog-reset');
-  if (!buttons.length || !searchInput) return;
+  if (!ecoButtons.length || !searchInput) return;
 
-  let activeFilter = 'all';
+  let activeEco = 'all';
+  let activeState = 'all';
 
   function applyFilters() {
     const query = searchInput.value.trim().toLowerCase();
@@ -1307,10 +1687,12 @@
 
     for (const card of cards) {
       const eco = card.dataset.eco || '';
+      const st = card.dataset.state || 'live';
       const haystack = (card.dataset.search || '') + ' ' + card.textContent.toLowerCase();
-      const ecoMatch = activeFilter === 'all' || eco === activeFilter;
+      const ecoMatch = activeEco === 'all' || eco === activeEco;
+      const stateMatch = activeState === 'all' || st === activeState;
       const textMatch = terms.length === 0 || terms.every((t) => haystack.includes(t));
-      const show = ecoMatch && textMatch;
+      const show = ecoMatch && stateMatch && textMatch;
       card.hidden = !show;
       if (show) visibleCards += 1;
     }
@@ -1321,17 +1703,25 @@
     }
 
     emptyEl.classList.toggle('visible', visibleCards === 0);
-    if (activeFilter === 'all' && !query) {
+    if (activeEco === 'all' && activeState === 'all' && !query) {
       statusEl.textContent = '';
     } else {
       statusEl.textContent = `Showing ${visibleCards} of ${cards.length} tools`;
     }
   }
 
-  for (const btn of buttons) {
+  for (const btn of ecoButtons) {
     btn.addEventListener('click', () => {
-      activeFilter = btn.dataset.filter || 'all';
-      for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+      activeEco = btn.dataset.filter || 'all';
+      for (const b of ecoButtons) b.setAttribute('aria-pressed', String(b === btn));
+      applyFilters();
+    });
+  }
+
+  for (const btn of stateButtons) {
+    btn.addEventListener('click', () => {
+      activeState = btn.dataset.stateFilter || 'all';
+      for (const b of stateButtons) b.setAttribute('aria-pressed', String(b === btn));
       applyFilters();
     });
   }
@@ -1340,9 +1730,11 @@
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
-      activeFilter = 'all';
+      activeEco = 'all';
+      activeState = 'all';
       searchInput.value = '';
-      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === 'all'));
+      for (const b of ecoButtons) b.setAttribute('aria-pressed', String(b.dataset.filter === 'all'));
+      for (const b of stateButtons) b.setAttribute('aria-pressed', String(b.dataset.stateFilter === 'all'));
       applyFilters();
       searchInput.focus();
     });
